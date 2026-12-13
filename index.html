@@ -8,7 +8,7 @@
   <meta name="description" content="Webstract Studio is a 30-specialist digital, AI, and creative engineering studio building software, autonomous AI systems, and brand experiences that scale with precision." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@900&family=Instrument+Serif:ital@1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #07080D;
@@ -274,25 +274,6 @@
       overflow: hidden;
     }
 
-    .hero-watermark {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -56%);
-      font-size: clamp(5.5rem, 15.5vw, 14.5rem);
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      pointer-events: none;
-      user-select: none;
-      background: linear-gradient(180deg, rgba(253, 230, 138, 0.055) 0%, rgba(147, 197, 253, 0.015) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      z-index: 0;
-    }
-
     .hero-center, .hero > .container {
       position: relative;
       z-index: 2;
@@ -371,9 +352,10 @@
     }
 
     .footer-monument {
+      font-family: 'Fira Sans', var(--font-sans);
       font-size: clamp(2.4rem, 7.8vw, 6.8rem);
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-weight: 900;
+      letter-spacing: 0.06em;
       line-height: 0.98;
       text-transform: uppercase;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(253, 230, 138, 0.65) 58%, rgba(147, 197, 253, 0.12) 100%);
@@ -701,12 +683,12 @@
     }
 
     .hero-main {
-      max-width: 640px;
-      padding: 20px 0 40px;
+      max-width: 660px;
+      padding: 20px 0 40px clamp(0px, 2.5vw, 32px);
     }
 
     .hero-center {
-      margin: auto 0;
+      margin: auto;
       width: 100%;
     }
 
@@ -2545,7 +2527,6 @@
   <div class="page-shell" id="top">
     <!-- ================= SECTION 1: HERO ================= -->
     <section class="hero">
-      <div class="hero-watermark" id="hero-watermark" aria-hidden="true">WEBSTRACT</div>
       <div class="container hero-center" id="hero-parallax">
         <div class="hero-main">
           <div class="hero-brand-lockup">
