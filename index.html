@@ -2943,6 +2943,15 @@
           <button type="button" class="div-tab" data-audience="security">Security &amp; Speed Fix</button>
         </div>
 
+        <div class="card reveal" id="pricing-demo-bar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 18px;margin-bottom:20px;border-color:rgba(253,230,138,0.22);background:rgba(253,230,138,0.03);">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="work-live-dot" aria-hidden="true"></span>
+            <span style="font-size:0.86rem;color:var(--text-secondary);">Want to test this service before ordering?</span>
+            <strong id="pricing-demo-name" style="font-size:0.88rem;color:#FDE68A;">AETHER CORE CHRONO — Interactive 3D WebGL Launch</strong>
+          </div>
+          <button type="button" class="btn-secondary" id="pricing-demo-btn" style="height:36px;padding:0 16px;font-size:0.8rem;border-color:rgba(253,230,138,0.4);color:#FDE68A;">Launch Live Demo ↗</button>
+        </div>
+
         <div class="pricing-grid reveal" id="pricing-grid"></div>
 
         <!-- 50/50 Milestone Protection Strip -->
@@ -4342,6 +4351,35 @@
           btn.addEventListener('click', () => openCheckout(btn.getAttribute('data-checkout')));
         });
 
+        const SUITE_DEMO_MAP = {
+          business: 'aether-3d-launch',
+          marketing: 'pulse-growth-marketing',
+          social: 'pulse-growth-marketing',
+          ecommerce: 'noir-atelier-commerce',
+          creators: 'explainer-reel-theater',
+          audio: 'webstract-audio-dsp',
+          podcast: 'webstract-audio-dsp',
+          saas: 'vortex-os-saas',
+          ai: 'jarvis-neural-hud',
+          crm: 'aura-ai-booking',
+          courses: 'lumina-academy-lms',
+          portfolio: 'atelier-brand-deck',
+          motion: 'explainer-reel-theater',
+          branding: 'atelier-brand-deck',
+          data: 'vortex-os-saas',
+          kdp: 'noir-atelier-commerce',
+          games: 'hyper-drift-game',
+          security: 'aegis-security-audit'
+        };
+        const matchedGemId = SUITE_DEMO_MAP[activeAudience] || 'noir-atelier-commerce';
+        const matchedGem = (typeof PORTFOLIO_GEMS !== 'undefined' && PORTFOLIO_GEMS.find((g) => g.id === matchedGemId)) || (typeof PORTFOLIO_GEMS !== 'undefined' ? PORTFOLIO_GEMS[0] : null);
+        const demoNameEl = document.getElementById('pricing-demo-name');
+        const demoBtnEl = document.getElementById('pricing-demo-btn');
+        if (matchedGem && demoNameEl && demoBtnEl) {
+          demoNameEl.textContent = matchedGem.title;
+          demoBtnEl.onclick = () => openWorkModal(matchedGem);
+        }
+
         if (document.getElementById('checkout-modal').classList.contains('open')) {
           updateCheckoutDisplay();
         }
@@ -4785,6 +4823,7 @@
           if (Array.isArray(data) && data.length > 0) {
             PORTFOLIO_GEMS = data;
             renderWork();
+            renderPricing();
           }
         })
         .catch(() => {});

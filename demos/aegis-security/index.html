@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEGIS AUDIT — Live Security &amp; Core Web Vitals Intelligence | Webstract Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #06080E;
+      --bg-card: #0B0F1A;
+      --bg-card-elevated: #0F1524;
+      --bg-input: #080B13;
+      --border-subtle: rgba(148, 163, 184, 0.12);
+      --border-strong: rgba(148, 163, 184, 0.24);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --champagne: #FDE68A;
+      --emerald: #34D399;
+      --crimson: #F87171;
+      --sapphire: #60A5FA;
+      --amber: #FBBF24;
+      --emerald-dim: rgba(52, 211, 153, 0.12);
+      --crimson-dim: rgba(248, 113, 113, 0.12);
+      --sapphire-dim: rgba(96, 165, 250, 0.12);
+      --champagne-dim: rgba(253, 230, 138, 0.12);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 20px 50px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, var(--ambient-glow, rgba(248, 113, 113, 0.14)), transparent 65%),
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 44px 44px, 44px 44px;
+      transition: background-image 0.6s ease;
+      overflow-x: hidden;
+    }
+
+    body.mode-after {
+      --ambient-glow: rgba(52, 211, 153, 0.15);
+    }
+
+    body.mode-before {
+      --ambient-glow: rgba(248, 113, 113, 0.15);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Top Command Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(6, 8, 14, 0.82);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(253, 230, 138, 0.16), rgba(96, 165, 250, 0.12));
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 24px rgba(253, 230, 138, 0.12);
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--champagne);
+      text-transform: uppercase;
+    }
+
+    /* Domain Scanner Bar */
+    .scanner-form {
+      flex: 1;
+      min-width: 280px;
+      max-width: 580px;
+      display: flex;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 5px 5px 5px 14px;
+      gap: 10px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .scanner-form:focus-within {
+      border-color: var(--sapphire);
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
+    }
+
+    .scanner-prefix {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .scanner-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .scanner-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: 1px solid rgba(253, 230, 138, 0.45);
+      background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 100%);
+      color: #06080E;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px -6px rgba(253, 230, 138, 0.45);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: rgba(15, 21, 36, 0.9);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--champagne);
+      background: rgba(253, 230, 138, 0.08);
+      color: var(--champagne);
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Scan Overlay Bar */
+    .scan-progress-panel {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      box-shadow: 0 0 32px rgba(96, 165, 250, 0.12);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .scan-progress-panel.active {
+      display: block;
+      animation: fadeSlideIn 0.22s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .scan-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .scan-status-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--sapphire);
+      font-weight: 600;
+    }
+
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(96, 165, 250, 0.25);
+      border-top-color: var(--sapphire);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .scan-bar-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(148, 163, 184, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .scan-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sapphire), var(--champagne), var(--emerald));
+      transition: width 0.12s linear;
+    }
+
+    .scan-steps-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .scan-step {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s ease;
+    }
+
+    .scan-step.done {
+      color: var(--emerald);
+    }
+
+    .scan-step.running {
+      color: var(--champagne);
+    }
+
+    /* Hero Control Deck */
+    .hero-deck {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-deck::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0% 0%, rgba(253, 230, 138, 0.05), transparent 45%);
+      pointer-events: none;
+    }
+
+    .target-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-strong);
+      background: rgba(15, 21, 36, 0.8);
+      color: var(--text-secondary);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 10px var(--crimson);
+      animation: pulse 1.8s ease-in-out infinite;
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    body.mode-after .pulse-dot {
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    .target-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .target-domain {
+      font-family: var(--font-mono);
+      font-size: clamp(20px, 2.4vw, 28px);
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .grade-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.06em;
+      transition: all 0.35s ease;
+    }
+
+    .grade-badge.before {
+      background: var(--crimson-dim);
+      color: var(--crimson);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
+    .grade-badge.after {
+      background: var(--emerald-dim);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .target-subline {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Segmented Toggle: BEFORE vs AFTER */
+    .mode-toggle-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .mode-toggle-caption {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .segmented-toggle {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 5px;
+      border-radius: 14px;
+      background: #06080E;
+      border: 1px solid var(--border-strong);
+      position: relative;
+      gap: 4px;
+    }
+
+    .toggle-btn {
+      position: relative;
+      z-index: 2;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 11px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .toggle-btn.active-before {
+      background: linear-gradient(135deg, rgba(248, 113, 113, 0.22), rgba(248, 113, 113, 0.08));
+      border-color: rgba(248, 113, 113, 0.5);
+      color: #FCA5A5;
+      box-shadow: 0 0 24px rgba(248, 113, 113, 0.2);
+    }
+
+    .toggle-btn.active-after {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.24), rgba(52, 211, 153, 0.08));
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #6EE7B7;
+      box-shadow: 0 0 26px rgba(52, 211, 153, 0.24);
+    }
+
+    .toggle-score-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Executive Impact Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.3s ease;
+    }
+
+    .kpi-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .kpi-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-delta {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .kpi-delta.good { color: var(--emerald); }
+    .kpi-delta.bad { color: var(--crimson); }
+
+    /* Section Header */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .section-note {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* 4 Radial Lighthouse Gauges */
+    .gauges-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .gauge-card {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      transition: transform 0.25s ease, border-color 0.3s ease;
+    }
+
+    .gauge-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .gauge-svg-wrap {
+      position: relative;
+      width: 136px;
+      height: 136px;
+      display: grid;
+      place-items: center;
+    }
+
+    .gauge-svg {
+      width: 136px;
+      height: 136px;
+      transform: rotate(-90deg);
+      overflow: visible;
+    }
+
+    .gauge-track {
+      fill: none;
+      stroke: rgba(148, 163, 184, 0.12);
+      stroke-width: 9;
+    }
+
+    .gauge-arc {
+      fill: none;
+      stroke-width: 9;
+      stroke-linecap: round;
+      stroke-dasharray: 339.292;
+      stroke-dashoffset: 339.292;
+      transition: stroke-dashoffset 0.95s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.45s ease;
+    }
+
+    .gauge-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gauge-score {
+      font-family: var(--font-mono);
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      transition: color 0.35s ease;
+    }
+
+    .gauge-max {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .gauge-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .gauge-delta-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.08);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Two-column Split: Core Web Vitals + Waterfall */
+    .vitals-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    .vitals-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .vital-item {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .vital-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .vital-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vital-acronym {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(96, 165, 250, 0.12);
+      color: var(--sapphire);
+      border: 1px solid rgba(96, 165, 250, 0.25);
+    }
+
+    .vital-full {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .vital-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vital-reading {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      transition: color 0.35s ease;
+    }
+
+    .status-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .status-pill.poor {
+      background: var(--crimson-dim);
+      color: var(--crimson);
+      border: 1px solid rgba(248, 113, 113, 0.32);
+    }
+
+    .status-pill.good {
+      background: var(--emerald-dim);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+    }
+
+    .vital-bar-track {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.1);
+      overflow: hidden;
+    }
+
+    .vital-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
+    }
+
+    .vital-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Waterfall Visualizer */
+    .waterfall-card {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .waterfall-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .waterfall-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .waterfall-total {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--champagne);
+    }
+
+    .waterfall-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .wf-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .wf-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .wf-lane {
+      position: relative;
+      height: 18px;
+      border-radius: 5px;
+      background: rgba(6, 8, 14, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.08);
+      overflow: hidden;
+    }
+
+    .wf-bar {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      border-radius: 3px;
+      transition: left 0.8s cubic-bezier(0.22, 1, 0.36, 1), width 0.8s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
+    }
+
+    .wf-axis {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      border-top: 1px dashed rgba(148, 163, 184, 0.16);
+      padding-top: 8px;
+    }
+
+    .wf-callout {
+      background: rgba(6, 8, 14, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .wf-callout strong {
+      color: var(--text-primary);
+    }
+
+    /* OWASP Security Checklist */
+    .owasp-summary-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .owasp-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-elevated);
+    }
+
+    .checklist-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .finding-card {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .finding-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .finding-card.open {
+      border-color: rgba(253, 230, 138, 0.3);
+      box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.8);
+    }
+
+    .finding-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text-primary);
+    }
+
+    .finding-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .finding-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .finding-icon.before {
+      background: var(--crimson-dim);
+      color: var(--crimson);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+    }
+
+    .finding-icon.after {
+      background: var(--emerald-dim);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+
+    .finding-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .finding-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .finding-owasp-ref {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .finding-summary {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .finding-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .finding-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 5px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+    }
+
+    .finding-badge.critical {
+      background: var(--crimson-dim);
+      color: var(--crimson);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
+    .finding-badge.patched {
+      background: var(--emerald-dim);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .chevron {
+      color: var(--text-muted);
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    .finding-card.open .chevron {
+      transform: rotate(180deg);
+      color: var(--champagne);
+    }
+
+    .finding-body {
+      display: none;
+      padding: 0 20px 18px 70px;
+      border-top: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    .finding-card.open .finding-body {
+      display: block;
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    .finding-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .detail-box {
+      background: #06080E;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .detail-box-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+      font-weight: 700;
+    }
+
+    .detail-box-label.vuln { color: var(--crimson); }
+    .detail-box-label.fix { color: var(--emerald); }
+
+    .detail-box p {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .code-snippet {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.55;
+      color: #E2E8F0;
+      background: rgba(15, 21, 36, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 7px;
+      padding: 9px 11px;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Footer */
+    .footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      background: #0F1524;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: var(--text-primary);
+      padding: 12px 16px;
+      border-radius: 11px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.9);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .gauges-grid { grid-template-columns: repeat(2, 1fr); }
+      .vitals-layout { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 760px) {
+      .topbar-inner { padding: 12px 16px; }
+      .container { padding: 18px 16px 48px; }
+      .mode-toggle-wrap { align-items: flex-start; width: 100%; }
+      .segmented-toggle { width: 100%; grid-template-columns: 1fr; }
+      .scan-steps-row { grid-template-columns: repeat(2, 1fr); }
+      .finding-body { padding: 0 16px 16px 16px; }
+      .finding-detail-grid { grid-template-columns: 1fr; }
+      .finding-trigger { flex-direction: column; align-items: flex-start; }
+      .finding-right { width: 100%; justify-content: space-between; }
+    }
+
+    @media (max-width: 520px) {
+      .gauges-grid { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="mode-before">
+  <!-- Top Command Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FDE68A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="M9 12l2 2 4-4" stroke="#34D399"></path>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <span class="brand-name">AEGIS AUDIT</span>
+          <span class="brand-sub">Webstract Security &amp; Speed Engine v4.2</span>
+        </div>
+      </div>
+
+      <form id="auditForm" class="scanner-form" autocomplete="off">
+        <span class="scanner-prefix">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          https://
+        </span>
+        <input
+          id="domainInput"
+          class="scanner-input"
+          type="text"
+          value="client-storefront.com"
+          placeholder="enter-client-domain.com"
+          aria-label="Target domain to audit"
+        />
+        <button id="runAuditBtn" type="submit" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span id="runAuditLabel">Run Deep Audit</span>
+        </button>
+      </form>
+
+      <button id="exportBtn" type="button" class="btn-secondary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Export Audit Summary (.txt)
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Live 1.4s Scan Telemetry Panel -->
+    <section id="scanPanel" class="scan-progress-panel" aria-live="polite">
+      <div class="scan-top-row">
+        <div class="scan-status-label">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="scanHeadline">Initializing synthetic edge probes...</span>
+        </div>
+        <span id="scanPercent" class="mono" style="font-size:12px; color:var(--champagne); font-weight:700;">0%</span>
+      </div>
+      <div class="scan-bar-track">
+        <div id="scanBarFill" class="scan-bar-fill"></div>
+      </div>
+      <div class="scan-steps-row">
+        <div id="scanStep0" class="scan-step">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          TLS 1.3 &amp; DNSSEC Probe
+        </div>
+        <div id="scanStep1" class="scan-step">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          OWASP Top-10 Headers
+        </div>
+        <div id="scanStep2" class="scan-step">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Core Web Vitals Trace
+        </div>
+        <div id="scanStep3" class="scan-step">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Edge Payload &amp; Waterfall
+        </div>
+      </div>
+    </section>
+
+    <!-- Target Header & Killer BEFORE / AFTER Toggle -->
+    <section class="hero-deck">
+      <div class="target-meta">
+        <div class="live-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="postureBanner">UNOPTIMIZED PRODUCTION SNAPSHOT</span>
+        </div>
+        <div class="target-heading">
+          <h1 id="activeDomainTitle" class="target-domain">client-storefront.com</h1>
+          <span id="gradeBadge" class="grade-badge before">RISK GRADE: D- (41/100)</span>
+        </div>
+        <div class="target-subline">
+          <span class="meta-chip">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            Mobile 4G Throttled + Edge Node: <strong id="edgeNode" style="color:var(--text-primary);">Origin Direct (US-East)</strong>
+          </span>
+          <span class="meta-chip">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FDE68A" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            Last Audit: <strong id="auditTimestamp" style="color:var(--text-primary);">Just now</strong>
+          </span>
+        </div>
+      </div>
+
+      <div class="mode-toggle-wrap">
+        <span class="mode-toggle-caption">Interactive Remediation Comparison</span>
+        <div class="segmented-toggle" role="tablist" aria-label="Before and After Webstract Fix Toggle">
+          <button id="btnBefore" type="button" class="toggle-btn active-before" role="tab" aria-selected="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span>BEFORE (Unoptimized · 41/100)</span>
+          </button>
+          <button id="btnAfter" type="button" class="toggle-btn" role="tab" aria-selected="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+            <span>AFTER WEBSTRACT FIX (99/100)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Executive Telemetry KPI Strip -->
+    <section class="kpi-strip" aria-label="Executive Impact Metrics">
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span>Total Transfer Weight</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+        </div>
+        <div id="kpiWeight" class="kpi-value">6.84 MB</div>
+        <div id="kpiWeightSub" class="kpi-delta bad">142 unbundled HTTP requests</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span>Security Posture</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FDE68A" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </div>
+        <div id="kpiSecurity" class="kpi-value">6 Critical</div>
+        <div id="kpiSecuritySub" class="kpi-delta bad">Exposed to XSS, SQLi &amp; MITM</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span>Est. Bounce Risk</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F87171" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg>
+        </div>
+        <div id="kpiBounce" class="kpi-value">53.8%</div>
+        <div id="kpiBounceSub" class="kpi-delta bad">+106% abandonment over 3s LCP</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span>Edge Cache Hit Ratio</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+        </div>
+        <div id="kpiCache" class="kpi-value">11.4%</div>
+        <div id="kpiCacheSub" class="kpi-delta bad">Bypassing CDN on every hit</div>
+      </div>
+    </section>
+
+    <!-- 4 Animated SVG Radial Lighthouse Gauges -->
+    <section class="section-card">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+            LIGHTHOUSE PRO &amp; SECURITY SCORECARD
+          </div>
+          <h2 class="section-title">Composite Audit Gauges</h2>
+        </div>
+        <div class="section-note" id="gaugeModeNote">Showing baseline pre-remediation telemetry</div>
+      </div>
+
+      <div class="gauges-grid">
+        <!-- Gauge 1: Performance -->
+        <div class="gauge-card">
+          <div class="gauge-svg-wrap">
+            <svg class="gauge-svg" viewBox="0 0 128 128" aria-hidden="true">
+              <circle class="gauge-track" cx="64" cy="64" r="54"></circle>
+              <circle id="arc-performance" class="gauge-arc" cx="64" cy="64" r="54"></circle>
+            </svg>
+            <div class="gauge-center">
+              <span id="score-performance" class="gauge-score">41</span>
+              <span class="gauge-max">/ 100</span>
+            </div>
+          </div>
+          <div class="gauge-label">Performance</div>
+          <div id="delta-performance" class="gauge-delta-tag">Target: 99 (+58 pts)</div>
+        </div>
+
+        <!-- Gauge 2: Security -->
+        <div class="gauge-card">
+          <div class="gauge-svg-wrap">
+            <svg class="gauge-svg" viewBox="0 0 128 128" aria-hidden="true">
+              <circle class="gauge-track" cx="64" cy="64" r="54"></circle>
+              <circle id="arc-security" class="gauge-arc" cx="64" cy="64" r="54"></circle>
+            </svg>
+            <div class="gauge-center">
+              <span id="score-security" class="gauge-score">52</span>
+              <span class="gauge-max">/ 100</span>
+            </div>
+          </div>
+          <div class="gauge-label">Security</div>
+          <div id="delta-security" class="gauge-delta-tag">Target: 100 (+48 pts)</div>
+        </div>
+
+        <!-- Gauge 3: SEO -->
+        <div class="gauge-card">
+          <div class="gauge-svg-wrap">
+            <svg class="gauge-svg" viewBox="0 0 128 128" aria-hidden="true">
+              <circle class="gauge-track" cx="64" cy="64" r="54"></circle>
+              <circle id="arc-seo" class="gauge-arc" cx="64" cy="64" r="54"></circle>
+            </svg>
+            <div class="gauge-center">
+              <span id="score-seo" class="gauge-score">64</span>
+              <span class="gauge-max">/ 100</span>
+            </div>
+          </div>
+          <div class="gauge-label">SEO</div>
+          <div id="delta-seo" class="gauge-delta-tag">Target: 100 (+36 pts)</div>
+        </div>
+
+        <!-- Gauge 4: Best Practices -->
+        <div class="gauge-card">
+          <div class="gauge-svg-wrap">
+            <svg class="gauge-svg" viewBox="0 0 128 128" aria-hidden="true">
+              <circle class="gauge-track" cx="64" cy="64" r="54"></circle>
+              <circle id="arc-bestPractices" class="gauge-arc" cx="64" cy="64" r="54"></circle>
+            </svg>
+            <div class="gauge-center">
+              <span id="score-bestPractices" class="gauge-score">58</span>
+              <span class="gauge-max">/ 100</span>
+            </div>
+          </div>
+          <div class="gauge-label">Best Practices</div>
+          <div id="delta-bestPractices" class="gauge-delta-tag">Target: 98 (+40 pts)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Web Vitals & Waterfall Load Bar Comparison -->
+    <section class="section-card">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            CORE WEB VITALS &amp; CRITICAL RENDERING PATH
+          </div>
+          <h2 class="section-title">Real-User Timing &amp; Waterfall Load Comparison</h2>
+        </div>
+        <div class="section-note">Google CrUX Thresholds · 75th Percentile</div>
+      </div>
+
+      <div class="vitals-layout">
+        <!-- Left: 4 Animated Horizontal Vital Bars -->
+        <div class="vitals-list">
+          <div class="vital-item">
+            <div class="vital-top">
+              <div class="vital-name-wrap">
+                <span class="vital-acronym">LCP</span>
+                <span class="vital-full">Largest Contentful Paint</span>
+              </div>
+              <div class="vital-right">
+                <span id="val-lcp" class="vital-reading">6.4s</span>
+                <span id="badge-lcp" class="status-pill poor">POOR</span>
+              </div>
+            </div>
+            <div class="vital-bar-track">
+              <div id="bar-lcp" class="vital-bar-fill"></div>
+            </div>
+            <div class="vital-footer">
+              <span>Good threshold: &le; 2.5s</span>
+              <span id="delta-lcp">6.4s &rarr; 0.8s (87.5% faster)</span>
+            </div>
+          </div>
+
+          <div class="vital-item">
+            <div class="vital-top">
+              <div class="vital-name-wrap">
+                <span class="vital-acronym">INP</span>
+                <span class="vital-full">Interaction to Next Paint</span>
+              </div>
+              <div class="vital-right">
+                <span id="val-inp" class="vital-reading">410ms</span>
+                <span id="badge-inp" class="status-pill poor">POOR</span>
+              </div>
+            </div>
+            <div class="vital-bar-track">
+              <div id="bar-inp" class="vital-bar-fill"></div>
+            </div>
+            <div class="vital-footer">
+              <span>Good threshold: &le; 200ms</span>
+              <span id="delta-inp">410ms &rarr; 28ms (93.2% faster)</span>
+            </div>
+          </div>
+
+          <div class="vital-item">
+            <div class="vital-top">
+              <div class="vital-name-wrap">
+                <span class="vital-acronym">CLS</span>
+                <span class="vital-full">Cumulative Layout Shift</span>
+              </div>
+              <div class="vital-right">
+                <span id="val-cls" class="vital-reading">0.38</span>
+                <span id="badge-cls" class="status-pill poor">POOR</span>
+              </div>
+            </div>
+            <div class="vital-bar-track">
+              <div id="bar-cls" class="vital-bar-fill"></div>
+            </div>
+            <div class="vital-footer">
+              <span>Good threshold: &le; 0.10</span>
+              <span id="delta-cls">0.38 &rarr; 0.01 (97.4% stabler)</span>
+            </div>
+          </div>
+
+          <div class="vital-item">
+            <div class="vital-top">
+              <div class="vital-name-wrap">
+                <span class="vital-acronym">TTFB</span>
+                <span class="vital-full">Time to First Byte</span>
+              </div>
+              <div class="vital-right">
+                <span id="val-ttfb" class="vital-reading">1.9s</span>
+                <span id="badge-ttfb" class="status-pill poor">POOR</span>
+              </div>
+            </div>
+            <div class="vital-bar-track">
+              <div id="bar-ttfb" class="vital-bar-fill"></div>
+            </div>
+            <div class="vital-footer">
+              <span>Good threshold: &le; 200ms</span>
+              <span id="delta-ttfb">1.9s &rarr; 95ms (95.0% faster)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Waterfall Load Timeline -->
+        <div class="waterfall-card">
+          <div>
+            <div class="waterfall-title-row" style="margin-bottom: 16px;">
+              <span class="waterfall-title">Network Waterfall Timeline</span>
+              <span id="wfTotalTime" class="waterfall-total">Total LCP: 6,400 ms</span>
+            </div>
+            <div class="waterfall-rows" id="waterfallRows">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div>
+            <div class="wf-axis">
+              <span>0ms</span>
+              <span>1.6s</span>
+              <span>3.2s</span>
+              <span>4.8s</span>
+              <span>6.4s</span>
+            </div>
+            <div id="wfCallout" class="wf-callout" style="margin-top: 14px;">
+              <strong>Bottleneck Detected:</strong> Uncached origin PHP/DB roundtrips (1.9s TTFB) followed by 1.8 MB of render-blocking scripts and uncompressed PNG hero assets stall first paint past 6 seconds.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OWASP Security & Hardening Checklist -->
+    <section class="section-card">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            OWASP TOP-10 &amp; EDGE HARDENING CHECKLIST
+          </div>
+          <h2 class="section-title">Interactive Security &amp; Infrastructure Findings</h2>
+        </div>
+        <div class="owasp-summary-bar">
+          <span id="owaspStatusCounter" class="owasp-counter" style="color:var(--crimson);">6 Critical Findings Exposed</span>
+          <button id="toggleAllFindingsBtn" type="button" class="btn-secondary" style="padding: 6px 12px; font-size: 11.5px;">Expand All Details</button>
+        </div>
+      </div>
+
+      <div id="checklistContainer" class="checklist-grid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-bar">
+      <span>AEGIS AUDIT ENGINE · ENGINEERED BY WEBSTRACT STUDIO</span>
+      <span id="footerAuditId">AUDIT ID: WGS-8492-AEGIS · ZERO-TRACKING SYNTHETIC SANDBOX</span>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastText">Audit summary downloaded.</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var CIRCUMFERENCE = 2 * Math.PI * 54; // 339.292
+
+      var state = {
+        mode: 'before',
+        domain: 'client-storefront.com',
+        scanning: false,
+        allExpanded: false,
+        auditId: 'WGS-8492-AEGIS',
+        lastScanTime: new Date()
+      };
+
+      var METRICS = {
+        before: {
+          gauges: {
+            performance: 41,
+            security: 52,
+            seo: 64,
+            bestPractices: 58
+          },
+          vitals: {
+            lcp: { label: '6.4s', pct: 94, status: 'POOR', good: false },
+            inp: { label: '410ms', pct: 86, status: 'POOR', good: false },
+            cls: { label: '0.38', pct: 88, status: 'POOR', good: false },
+            ttfb: { label: '1.9s', pct: 91, status: 'POOR', good: false }
+          },
+          kpis: {
+            weight: '6.84 MB',
+            weightSub: '142 unbundled HTTP requests',
+            security: '6 Critical',
+            securitySub: 'Exposed to XSS, SQLi & MITM',
+            bounce: '53.8%',
+            bounceSub: '+106% abandonment over 3s LCP',
+            cache: '11.4%',
+            cacheSub: 'Bypassing CDN on every hit'
+          },
+          waterfallTotal: 'Total LCP: 6,400 ms',
+          waterfallCallout: '<strong>Bottleneck Detected:</strong> Uncached origin roundtrips (1.9s TTFB) followed by 1.8 MB of render-blocking scripts and uncompressed hero PNGs stall first paint past 6 seconds.',
+          waterfall: [
+            { name: 'DNS + TLS 1.2 Handshake', ms: '620 ms', left: 0, width: 10, color: '#FBBF24' },
+            { name: 'Origin Server TTFB (Uncached)', ms: '1,280 ms', left: 10, width: 20, color: '#F87171' },
+            { name: 'Render-Blocking JS & CSS (2.1 MB)', ms: '2,150 ms', left: 30, width: 34, color: '#F87171' },
+            { name: 'Uncompressed Hero Media (LCP)', ms: '1,940 ms', left: 64, width: 30, color: '#FB7185' },
+            { name: 'Main-Thread Hydration (INP 410ms)', ms: '410 ms', left: 93, width: 7, color: '#FBBF24' }
+          ],
+          banner: 'UNOPTIMIZED PRODUCTION SNAPSHOT',
+          grade: 'RISK GRADE: D- (41/100)',
+          edgeNode: 'Origin Direct (US-East)',
+          gaugeNote: 'Showing baseline pre-remediation telemetry'
+        },
+        after: {
+          gauges: {
+            performance: 99,
+            security: 100,
+            seo: 100,
+            bestPractices: 98
+          },
+          vitals: {
+            lcp: { label: '0.8s', pct: 14, status: 'GOOD', good: true },
+            inp: { label: '28ms', pct: 9, status: 'GOOD', good: true },
+            cls: { label: '0.01', pct: 5, status: 'GOOD', good: true },
+            ttfb: { label: '95ms', pct: 8, status: 'GOOD', good: true }
+          },
+          kpis: {
+            weight: '412 KB',
+            weightSub: '19 edge-bundled HTTP/3 requests (-94%)',
+            security: '0 Exposed',
+            securitySub: '6/6 OWASP & Edge controls verified',
+            bounce: '14.2%',
+            bounceSub: '-39.6 pts drop · Instant sub-second load',
+            cache: '99.4%',
+            cacheSub: '310+ Global Edge PoPs active'
+          },
+          waterfallTotal: 'Total LCP: 800 ms (-87.5%)',
+          waterfallCallout: '<strong>Webstract Edge Active:</strong> HTTP/3 0-RTT + Cloudflare Edge cache serves HTML in 95ms TTFB, with critical CSS inlined, AVIF hero preloaded, and zero main-thread blocking.',
+          waterfall: [
+            { name: 'DNS + TLS 1.3 0-RTT Handshake', ms: '32 ms', left: 0, width: 2.5, color: '#60A5FA' },
+            { name: 'Edge Worker TTFB (Cache HIT)', ms: '63 ms', left: 2.5, width: 3.5, color: '#34D399' },
+            { name: 'Critical CSS + Deferred ES Modules', ms: '185 ms', left: 6, width: 6, color: '#34D399' },
+            { name: 'Preloaded AVIF Hero Image (LCP)', ms: '492 ms', left: 6, width: 10, color: '#34D399' },
+            { name: 'Instant Idle Hydration (INP 28ms)', ms: '28 ms', left: 16, width: 2, color: '#FDE68A' }
+          ],
+          banner: 'WEBSTRACT HARDENED & EDGE-ACCELERATED',
+          grade: 'VERIFIED GRADE: A+ (99/100)',
+          edgeNode: 'Cloudflare Anycast Edge (HTTP/3)',
+          gaugeNote: 'Showing post-Webstract hardened production telemetry'
+        }
+      };
+
+      var FINDINGS = [
+        {
+          id: 'csp',
+          title: 'CSP Headers',
+          owasp: 'OWASP A05:2021 · Security Misconfiguration',
+          summaryBefore: 'Missing Content-Security-Policy allows arbitrary third-party script injection and clickjacking.',
+          summaryAfter: 'Strict nonce-based Content-Security-Policy enforced at Edge with frame-ancestors none.',
+          vulnDesc: 'No CSP or X-Frame-Options header detected on document response. Attackers can inject unauthorized scripts or embed checkout pages in malicious iframes.',
+          vulnCode: 'HTTP/1.1 200 OK\nContent-Security-Policy: <MISSING>\nX-Frame-Options: <MISSING>\nX-Content-Type-Options: <MISSING>',
+          fixDesc: 'Deployed strict Edge CSP with cryptographic nonces, upgrade-insecure-requests, and clickjacking protection.',
+          fixCode: 'HTTP/3 200 OK\nContent-Security-Policy: default-src \'self\'; script-src \'self\' \'nonce-a9f4\'; frame-ancestors \'none\';\nX-Content-Type-Options: nosniff\nReferrer-Policy: strict-origin-when-cross-origin'
+        },
+        {
+          id: 'tls',
+          title: 'TLS 1.3 HSTS',
+          owasp: 'OWASP A02:2021 · Cryptographic Failures',
+          summaryBefore: 'Legacy TLS 1.1/1.2 ciphers active with no HSTS preload directive; vulnerable to SSL stripping.',
+          summaryAfter: 'TLS 1.3 enforced exclusively with 2-year HSTS Preload and OCSP Stapling.',
+          vulnDesc: 'Origin accepts deprecated CBC cipher suites and lacks Strict-Transport-Security, permitting downgrade attacks on public Wi-Fi networks.',
+          vulnCode: 'Protocol: TLSv1.2 (TLS_RSA_WITH_AES_128_CBC_SHA)\nStrict-Transport-Security: <MISSING>\nHTTP -> HTTPS Redirect: 302 Temporary (2 hops)',
+          fixDesc: 'Enforced minimum TLS 1.3 with AEAD ciphers, 0-RTT resumption, and HSTS preload across all subdomains.',
+          fixCode: 'Protocol: TLSv1.3 (TLS_AES_256_GCM_SHA384)\nStrict-Transport-Security: max-age=63072000; includeSubDomains; preload\nHTTP -> HTTPS Redirect: 301 Permanent (Edge 0-hop)'
+        },
+        {
+          id: 'xss',
+          title: 'XSS Sanitization',
+          owasp: 'OWASP A03:2021 · Cross-Site Scripting',
+          summaryBefore: 'Reflected query parameters rendered via raw innerHTML without HttpOnly session cookies.',
+          summaryAfter: 'Context-aware output encoding, DOMPurify sanitization, and HttpOnly/SameSite=Strict cookies.',
+          vulnDesc: 'Search and filter parameters reflect unsanitized markup into DOM sinks while session tokens remain readable via document.cookie.',
+          vulnCode: '// Vulnerable sink\nresultsEl.innerHTML = "Showing: " + params.get("q");\nSet-Cookie: sid=89a7f1; Path=/',
+          fixDesc: 'Replaced raw HTML injection with textContent/sanitized templates and locked authentication cookies.',
+          fixCode: '// Hardened output\nresultsEl.textContent = "Showing: " + sanitizeInput(q);\nSet-Cookie: __Host-sid=89a7f1; Secure; HttpOnly; SameSite=Strict'
+        },
+        {
+          id: 'sqli',
+          title: 'SQLi Parameterization',
+          owasp: 'OWASP A03:2021 · Injection Defense',
+          summaryBefore: 'Dynamic string-concatenated query patterns and verbose database stack traces exposed.',
+          summaryAfter: '100% parameterized prepared statements backed by OWASP CRS Managed Edge WAF.',
+          vulnDesc: 'Catalog API endpoints interpolate untrusted query strings and leak SQL engine syntax errors on malformed payloads.',
+          vulnCode: '// Vulnerable query pattern\nconst sql = "SELECT * FROM items WHERE slug = \'" + req.query.slug + "\'";\n// Response: 500 SQLSTATE[42000] syntax error near...',
+          fixDesc: 'Migrated all queries to strict prepared statements, typed Zod validation, and Edge WAF anomaly scoring.',
+          fixCode: '// Parameterized prepared statement + Edge WAF\nconst slug = SlugSchema.parse(req.query.slug);\nconst rows = await db.query("SELECT id, name FROM items WHERE slug = $1", [slug]);'
+        },
+        {
+          id: 'cdn',
+          title: 'Edge CDN Caching',
+          owasp: 'PERF-01 · Origin Latency & DDoS Resilience',
+          summaryBefore: 'Cache-Control: no-store forces every visitor globally to hit a single origin server (1.9s TTFB).',
+          summaryAfter: 'Global Edge Anycast caching with stale-while-revalidate cuts TTFB to 95ms (99.4% HIT).',
+          vulnDesc: 'Static bundles and cacheable catalog HTML bypass CDN PoPs, saturating origin CPU during traffic spikes.',
+          vulnCode: 'CF-Cache-Status: DYNAMIC (MISS)\nCache-Control: no-cache, no-store, must-revalidate\nOrigin TTFB: 1,900 ms',
+          fixDesc: 'Configured immutable hashed asset caching and Edge HTML stale-while-revalidate with instant webhook purge.',
+          fixCode: 'CF-Cache-Status: HIT (Edge PoP)\nCache-Control: public, s-maxage=86400, stale-while-revalidate=604800\nEdge TTFB: 95 ms'
+        },
+        {
+          id: 'compression',
+          title: 'Asset Compression',
+          owasp: 'PERF-02 · Payload & Media Optimization',
+          summaryBefore: '6.84 MB page payload with uncompressed PNGs, unminified JS bundles, and zero Brotli encoding.',
+          summaryAfter: 'Brotli-11 compression, AVIF/WebP hero transcoding, and tree-shaken bundles (412 KB total).',
+          vulnDesc: 'Oversized 3.4 MB hero PNG and legacy polyfill bundles block main-thread parsing on mobile 4G devices.',
+          vulnCode: 'Content-Encoding: identity (uncompressed)\nhero-banner.png: 3,420 KB\nvendor-bundle.js: 1,890 KB (render-blocking)',
+          fixDesc: 'Enabled Edge Brotli level-11, automated AVIF responsive srcsets, and code-split async modules.',
+          fixCode: 'Content-Encoding: br (Brotli-11)\nhero-banner.avif: 68 KB (-98.0%)\napp-core.mjs: 74 KB (deferred, tree-shaken)'
+        }
+      ];
+
+      // DOM Refs
+      var bodyEl = document.body;
+      var auditForm = document.getElementById('auditForm');
+      var domainInput = document.getElementById('domainInput');
+      var runAuditBtn = document.getElementById('runAuditBtn');
+      var runAuditLabel = document.getElementById('runAuditLabel');
+      var exportBtn = document.getElementById('exportBtn');
+      var scanPanel = document.getElementById('scanPanel');
+      var scanHeadline = document.getElementById('scanHeadline');
+      var scanPercent = document.getElementById('scanPercent');
+      var scanBarFill = document.getElementById('scanBarFill');
+      var activeDomainTitle = document.getElementById('activeDomainTitle');
+      var gradeBadge = document.getElementById('gradeBadge');
+      var postureBanner = document.getElementById('postureBanner');
+      var edgeNode = document.getElementById('edgeNode');
+      var auditTimestamp = document.getElementById('auditTimestamp');
+      var gaugeModeNote = document.getElementById('gaugeModeNote');
+      var btnBefore = document.getElementById('btnBefore');
+      var btnAfter = document.getElementById('btnAfter');
+      var checklistContainer = document.getElementById('checklistContainer');
+      var owaspStatusCounter = document.getElementById('owaspStatusCounter');
+      var toggleAllFindingsBtn = document.getElementById('toggleAllFindingsBtn');
+      var waterfallRows = document.getElementById('waterfallRows');
+      var wfTotalTime = document.getElementById('wfTotalTime');
+      var wfCallout = document.getElementById('wfCallout');
+      var toast = document.getElementById('toast');
+      var toastText = document.getElementById('toastText');
+
+      var currentGaugeValues = {
+        performance: 0,
+        security: 0,
+        seo: 0,
+        bestPractices: 0
+      };
+
+      var gaugeAnimFrames = {};
+
+      function sanitizeDomain(raw) {
+        var cleaned = String(raw || '').trim().toLowerCase();
+        cleaned = cleaned.replace(/^https?:\/\//, '');
+        cleaned = cleaned.replace(/^www\./, '');
+        cleaned = cleaned.replace(/\/.*$/, '');
+        cleaned = cleaned.replace(/[^a-z0-9.-]/g, '');
+        return cleaned || 'client-storefront.com';
+      }
+
+      function scoreColor(score) {
+        if (score >= 90) return '#34D399';
+        if (score >= 60) return '#FBBF24';
+        return '#F87171';
+      }
+
+      function animateGauge(key, targetScore) {
+        var arcEl = document.getElementById('arc-' + key);
+        var scoreEl = document.getElementById('score-' + key);
+        if (!arcEl || !scoreEl) return;
+
+        var color = scoreColor(targetScore);
+        var offset = CIRCUMFERENCE * (1 - targetScore / 100);
+        arcEl.style.stroke = color;
+        arcEl.style.strokeDashoffset = String(offset);
+        scoreEl.style.color = color;
+
+        if (gaugeAnimFrames[key]) {
+          cancelAnimationFrame(gaugeAnimFrames[key]);
+        }
+
+        var startVal = currentGaugeValues[key];
+        var startTime = performance.now();
+        var duration = 750;
+
+        function tick(now) {
+          var elapsed = now - startTime;
+          var progress = Math.min(elapsed / duration, 1);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          var val = Math.round(startVal + (targetScore - startVal) * eased);
+          scoreEl.textContent = String(val);
+          currentGaugeValues[key] = val;
+          if (progress < 1) {
+            gaugeAnimFrames[key] = requestAnimationFrame(tick);
+          } else {
+            currentGaugeValues[key] = targetScore;
+            scoreEl.textContent = String(targetScore);
+          }
+        }
+
+        gaugeAnimFrames[key] = requestAnimationFrame(tick);
+      }
+
+      function renderWaterfall(items) {
+        waterfallRows.innerHTML = '';
+        items.forEach(function (item) {
+          var row = document.createElement('div');
+          row.className = 'wf-row';
+
+          var head = document.createElement('div');
+          head.className = 'wf-row-head';
+          var nameSpan = document.createElement('span');
+          nameSpan.textContent = item.name;
+          var msSpan = document.createElement('span');
+          msSpan.textContent = item.ms;
+          msSpan.style.color = '#F8FAFC';
+          head.appendChild(nameSpan);
+          head.appendChild(msSpan);
+
+          var lane = document.createElement('div');
+          lane.className = 'wf-lane';
+          var bar = document.createElement('div');
+          bar.className = 'wf-bar';
+          bar.style.left = item.left + '%';
+          bar.style.width = item.width + '%';
+          bar.style.background = item.color;
+          lane.appendChild(bar);
+
+          row.appendChild(head);
+          row.appendChild(lane);
+          waterfallRows.appendChild(row);
+        });
+      }
+
+      function buildChecklist() {
+        checklistContainer.innerHTML = '';
+        FINDINGS.forEach(function (item, idx) {
+          var card = document.createElement('div');
+          card.className = 'finding-card' + (idx === 0 ? ' open' : '');
+          card.setAttribute('data-finding-id', item.id);
+
+          var trigger = document.createElement('button');
+          trigger.type = 'button';
+          trigger.className = 'finding-trigger';
+          trigger.setAttribute('aria-expanded', idx === 0 ? 'true' : 'false');
+
+          trigger.innerHTML =
+            '<div class="finding-left">' +
+              '<div class="finding-icon before" data-role="icon">' +
+                '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+                  '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>' +
+                  '<line x1="12" y1="8" x2="12" y2="12"></line>' +
+                  '<line x1="12" y1="16" x2="12.01" y2="16"></line>' +
+                '</svg>' +
+              '</div>' +
+              '<div class="finding-titles">' +
+                '<div class="finding-name">' +
+                  '<span>' + item.title + '</span>' +
+                  '<span class="finding-owasp-ref">' + item.owasp + '</span>' +
+                '</div>' +
+                '<div class="finding-summary" data-role="summary">' + item.summaryBefore + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="finding-right">' +
+              '<span class="finding-badge critical" data-role="badge">CRITICAL</span>' +
+              '<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+                '<polyline points="6 9 12 15 18 9"></polyline>' +
+              '</svg>' +
+            '</div>';
+
+          var body = document.createElement('div');
+          body.className = 'finding-body';
+          body.innerHTML =
+            '<div class="finding-detail-grid">' +
+              '<div class="detail-box">' +
+                '<div class="detail-box-label vuln">BEFORE · EXPOSED STATE</div>' +
+                '<p>' + item.vulnDesc + '</p>' +
+                '<pre class="code-snippet"></pre>' +
+              '</div>' +
+              '<div class="detail-box">' +
+                '<div class="detail-box-label fix">AFTER · WEBSTRACT REMEDIATION</div>' +
+                '<p>' + item.fixDesc + '</p>' +
+                '<pre class="code-snippet"></pre>' +
+              '</div>' +
+            '</div>';
+
+          var preBlocks = body.querySelectorAll('pre.code-snippet');
+          preBlocks[0].textContent = item.vulnCode;
+          preBlocks[1].textContent = item.fixCode;
+
+          trigger.addEventListener('click', function () {
+            var isOpen = card.classList.toggle('open');
+            trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          });
+
+          card.appendChild(trigger);
+          card.appendChild(body);
+          checklistContainer.appendChild(card);
+        });
+      }
+
+      function updateChecklistMode(mode) {
+        var isAfter = mode === 'after';
+        var cards = checklistContainer.querySelectorAll('.finding-card');
+
+        cards.forEach(function (card, index) {
+          var item = FINDINGS[index];
+          var iconEl = card.querySelector('[data-role="icon"]');
+          var summaryEl = card.querySelector('[data-role="summary"]');
+          var badgeEl = card.querySelector('[data-role="badge"]');
+
+          if (isAfter) {
+            iconEl.className = 'finding-icon after';
+            iconEl.innerHTML =
+              '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' +
+                '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>' +
+                '<polyline points="9 12 11 14 15 10"></polyline>' +
+              '</svg>';
+            summaryEl.textContent = item.summaryAfter;
+            badgeEl.className = 'finding-badge patched';
+            badgeEl.textContent = 'PATCHED & VERIFIED';
+          } else {
+            iconEl.className = 'finding-icon before';
+            iconEl.innerHTML =
+              '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+                '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>' +
+                '<line x1="12" y1="8" x2="12" y2="12"></line>' +
+                '<line x1="12" y1="16" x2="12.01" y2="16"></line>' +
+              '</svg>';
+            summaryEl.textContent = item.summaryBefore;
+            badgeEl.className = 'finding-badge critical';
+            badgeEl.textContent = 'CRITICAL';
+          }
+        });
+
+        if (isAfter) {
+          owaspStatusCounter.textContent = '6 / 6 Controls Patched & Verified';
+          owaspStatusCounter.style.color = '#34D399';
+        } else {
+          owaspStatusCounter.textContent = '6 Critical Findings Exposed';
+          owaspStatusCounter.style.color = '#F87171';
+        }
+      }
+
+      function applyMode(mode) {
+        state.mode = mode;
+        var data = METRICS[mode];
+        var isAfter = mode === 'after';
+
+        bodyEl.classList.toggle('mode-after', isAfter);
+        bodyEl.classList.toggle('mode-before', !isAfter);
+
+        btnBefore.classList.toggle('active-before', !isAfter);
+        btnBefore.setAttribute('aria-selected', !isAfter ? 'true' : 'false');
+        btnAfter.classList.toggle('active-after', isAfter);
+        btnAfter.setAttribute('aria-selected', isAfter ? 'true' : 'false');
+
+        postureBanner.textContent = data.banner;
+        gradeBadge.textContent = data.grade;
+        gradeBadge.className = 'grade-badge ' + (isAfter ? 'after' : 'before');
+        edgeNode.textContent = data.edgeNode;
+        gaugeModeNote.textContent = data.gaugeNote;
+
+        // KPIs
+        document.getElementById('kpiWeight').textContent = data.kpis.weight;
+        var wSub = document.getElementById('kpiWeightSub');
+        wSub.textContent = data.kpis.weightSub;
+        wSub.className = 'kpi-delta ' + (isAfter ? 'good' : 'bad');
+
+        document.getElementById('kpiSecurity').textContent = data.kpis.security;
+        var sSub = document.getElementById('kpiSecuritySub');
+        sSub.textContent = data.kpis.securitySub;
+        sSub.className = 'kpi-delta ' + (isAfter ? 'good' : 'bad');
+
+        document.getElementById('kpiBounce').textContent = data.kpis.bounce;
+        var bSub = document.getElementById('kpiBounceSub');
+        bSub.textContent = data.kpis.bounceSub;
+        bSub.className = 'kpi-delta ' + (isAfter ? 'good' : 'bad');
+
+        document.getElementById('kpiCache').textContent = data.kpis.cache;
+        var cSub = document.getElementById('kpiCacheSub');
+        cSub.textContent = data.kpis.cacheSub;
+        cSub.className = 'kpi-delta ' + (isAfter ? 'good' : 'bad');
+
+        // 4 Radial Gauges
+        animateGauge('performance', data.gauges.performance);
+        animateGauge('security', data.gauges.security);
+        animateGauge('seo', data.gauges.seo);
+        animateGauge('bestPractices', data.gauges.bestPractices);
+
+        // Delta tags
+        document.getElementById('delta-performance').textContent = isAfter ? 'Verified +58 pts lift' : 'Target: 99 (+58 pts)';
+        document.getElementById('delta-security').textContent = isAfter ? 'Verified +48 pts lift' : 'Target: 100 (+48 pts)';
+        document.getElementById('delta-seo').textContent = isAfter ? 'Verified +36 pts lift' : 'Target: 100 (+36 pts)';
+        document.getElementById('delta-bestPractices').textContent = isAfter ? 'Verified +40 pts lift' : 'Target: 98 (+40 pts)';
+
+        // Core Web Vitals
+        ['lcp', 'inp', 'cls', 'ttfb'].forEach(function (key) {
+          var v = data.vitals[key];
+          var valEl = document.getElementById('val-' + key);
+          var badgeEl = document.getElementById('badge-' + key);
+          var barEl = document.getElementById('bar-' + key);
+
+          valEl.textContent = v.label;
+          valEl.style.color = v.good ? '#34D399' : '#F87171';
+          badgeEl.textContent = v.status;
+          badgeEl.className = 'status-pill ' + (v.good ? 'good' : 'poor');
+          barEl.style.width = v.pct + '%';
+          barEl.style.background = v.good
+            ? 'linear-gradient(90deg, #34D399, #60A5FA)'
+            : 'linear-gradient(90deg, #FBBF24, #F87171)';
+        });
+
+        // Waterfall
+        wfTotalTime.textContent = data.waterfallTotal;
+        wfCallout.innerHTML = data.waterfallCallout;
+        renderWaterfall(data.waterfall);
+
+        // OWASP Checklist
+        updateChecklistMode(mode);
+      }
+
+      function showToast(message) {
+        toastText.textContent = message;
+        toast.classList.add('show');
+        window.clearTimeout(showToast._timer);
+        showToast._timer = window.setTimeout(function () {
+          toast.classList.remove('show');
+        }, 3200);
+      }
+
+      function runDeepAudit(e) {
+        if (e) e.preventDefault();
+        if (state.scanning) return;
+
+        var cleanDomain = sanitizeDomain(domainInput.value);
+        domainInput.value = cleanDomain;
+        state.domain = cleanDomain;
+        state.scanning = true;
+
+        runAuditBtn.disabled = true;
+        runAuditLabel.textContent = 'Scanning...';
+        scanPanel.classList.add('active');
+        scanBarFill.style.width = '0%';
+        scanPercent.textContent = '0%';
+
+        var stepEls = [
+          document.getElementById('scanStep0'),
+          document.getElementById('scanStep1'),
+          document.getElementById('scanStep2'),
+          document.getElementById('scanStep3')
+        ];
+        stepEls.forEach(function (el) { el.className = 'scan-step'; });
+
+        var phases = [
+          { at: 0, text: 'Probing TLS 1.3 handshake & DNSSEC for ' + cleanDomain + '...' },
+          { at: 350, text: 'Inspecting OWASP Top-10 response headers & cookie flags...' },
+          { at: 720, text: 'Running synthetic Core Web Vitals trace (LCP, INP, CLS, TTFB)...' },
+          { at: 1080, text: 'Compiling edge waterfall & remediation blueprint...' }
+        ];
+
+        var duration = 1400;
+        var start = performance.now();
+
+        function frame(now) {
+          var elapsed = now - start;
+          var pct = Math.min(Math.round((elapsed / duration) * 100), 100);
+          scanBarFill.style.width = pct + '%';
+          scanPercent.textContent = pct + '%';
+
+          var activeIdx = 0;
+          for (var i = 0; i < phases.length; i++) {
+            if (elapsed >= phases[i].at) {
+              activeIdx = i;
+            }
+          }
+          scanHeadline.textContent = phases[activeIdx].text;
+
+          stepEls.forEach(function (el, idx) {
+            if (idx < activeIdx || pct === 100) {
+              el.className = 'scan-step done';
+            } else if (idx === activeIdx) {
+              el.className = 'scan-step running';
+            } else {
+              el.className = 'scan-step';
+            }
+          });
+
+          if (elapsed < duration) {
+            requestAnimationFrame(frame);
+          } else {
+            state.scanning = false;
+            state.lastScanTime = new Date();
+            state.auditId = 'WGS-' + String(Math.floor(1000 + Math.random() * 9000)) + '-AEGIS';
+
+            activeDomainTitle.textContent = cleanDomain;
+            auditTimestamp.textContent = state.lastScanTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            document.getElementById('footerAuditId').textContent = 'AUDIT ID: ' + state.auditId + ' · ZERO-TRACKING SYNTHETIC SANDBOX';
+
+            runAuditBtn.disabled = false;
+            runAuditLabel.textContent = 'Run Deep Audit';
+
+            // Reset gauges briefly to 0 then animate smoothly into current mode
+            currentGaugeValues = { performance: 0, security: 0, seo: 0, bestPractices: 0 };
+            applyMode(state.mode);
+
+            window.setTimeout(function () {
+              scanPanel.classList.remove('active');
+            }, 380);
+
+            showToast('Deep audit complete for ' + cleanDomain);
+          }
+        }
+
+        requestAnimationFrame(frame);
+      }
+
+      function exportAuditSummary() {
+        var nowIso = state.lastScanTime.toISOString();
+        var activeModeLabel = state.mode === 'after' ? 'AFTER WEBSTRACT FIX (99/100)' : 'BEFORE (Unoptimized · 41/100)';
+        var lines = [
+          '====================================================================',
+          'AEGIS AUDIT — EXECUTIVE SECURITY & CORE WEB VITALS SUMMARY',
+          'Engineered by Webstract Studio',
+          '====================================================================',
+          'Target Domain : https://' + state.domain,
+          'Audit ID      : ' + state.auditId,
+          'Generated At  : ' + nowIso,
+          'Active View   : ' + activeModeLabel,
+          '',
+          '1. LIGHTHOUSE PRO & SECURITY SCORECARD (BEFORE -> AFTER WEBSTRACT)',
+          '--------------------------------------------------------------------',
+          '  Performance    : 41 / 100  ->  99 / 100  (+58 pts)',
+          '  Security       : 52 / 100  -> 100 / 100  (+48 pts)',
+          '  SEO            : 64 / 100  -> 100 / 100  (+36 pts)',
+          '  Best Practices : 58 / 100  ->  98 / 100  (+40 pts)',
+          '',
+          '2. CORE WEB VITALS & PAYLOAD TELEMETRY',
+          '--------------------------------------------------------------------',
+          '  LCP (Largest Contentful Paint) : 6.4s   -> 0.8s   (87.5% faster)',
+          '  INP (Interaction to Next Paint): 410ms  -> 28ms   (93.2% faster)',
+          '  CLS (Cumulative Layout Shift)  : 0.38   -> 0.01   (97.4% stabler)',
+          '  TTFB (Time to First Byte)      : 1.9s   -> 95ms   (95.0% faster)',
+          '  Total Page Weight              : 6.84MB -> 412KB  (94.0% lighter)',
+          '  Edge Cache Hit Ratio           : 11.4%  -> 99.4%',
+          '',
+          '3. OWASP SECURITY & EDGE HARDENING CHECKLIST',
+          '--------------------------------------------------------------------'
+        ];
+
+        FINDINGS.forEach(function (f, i) {
+          var status = state.mode === 'after' ? 'PATCHED & VERIFIED' : 'CRITICAL (UNPATCHED)';
+          lines.push('  [' + (i + 1) + '] ' + f.title + ' (' + f.owasp + ')');
+          lines.push('      Current Status : ' + status);
+          lines.push('      Before         : ' + f.summaryBefore);
+          lines.push('      After Webstract: ' + f.summaryAfter);
+          lines.push('');
+        });
+
+        lines.push('====================================================================');
+        lines.push('END OF AEGIS AUDIT REPORT — https://' + state.domain);
+        lines.push('====================================================================');
+
+        var blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'aegis-audit-' + state.domain.replace(/[^a-z0-9.-]/g, '_') + '.txt';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        showToast('Exported aegis-audit-' + state.domain + '.txt');
+      }
+
+      // Event Listeners
+      auditForm.addEventListener('submit', runDeepAudit);
+      btnBefore.addEventListener('click', function () { applyMode('before'); });
+      btnAfter.addEventListener('click', function () { applyMode('after'); });
+      exportBtn.addEventListener('click', exportAuditSummary);
+
+      toggleAllFindingsBtn.addEventListener('click', function () {
+        state.allExpanded = !state.allExpanded;
+        var cards = checklistContainer.querySelectorAll('.finding-card');
+        cards.forEach(function (card) {
+          card.classList.toggle('open', state.allExpanded);
+          var btn = card.querySelector('.finding-trigger');
+          if (btn) btn.setAttribute('aria-expanded', state.allExpanded ? 'true' : 'false');
+        });
+        toggleAllFindingsBtn.textContent = state.allExpanded ? 'Collapse All Details' : 'Expand All Details';
+      });
+
+      // Initialize
+      buildChecklist();
+      window.setTimeout(function () {
+        applyMode('before');
+      }, 60);
+    })();
+  </script>
+</body>
+</html>

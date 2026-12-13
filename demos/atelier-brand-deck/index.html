@@ -1,0 +1,2841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER — Investor Pitch Deck &amp; Brand Identity Book</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #06070B;
+      --bg-surface: #0D1018;
+      --bg-elevated: #121622;
+      --bg-glass: rgba(13, 16, 24, 0.78);
+      --border-subtle: rgba(226, 232, 240, 0.08);
+      --border-medium: rgba(226, 232, 240, 0.14);
+      --border-gold: rgba(253, 230, 138, 0.34);
+      --gold: #FDE68A;
+      --gold-dim: rgba(253, 230, 138, 0.14);
+      --gold-deep: #D4AF37;
+      --platinum: #E2E8F0;
+      --platinum-muted: #94A3B8;
+      --platinum-faint: #64748B;
+      --sapphire: #60A5FA;
+      --sapphire-dim: rgba(96, 165, 250, 0.14);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--platinum);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(900px 520px at 14% -8%, rgba(253, 230, 138, 0.065), transparent 62%),
+        radial-gradient(760px 480px at 88% 8%, rgba(96, 165, 250, 0.065), transparent 60%),
+        linear-gradient(180deg, rgba(6, 7, 11, 0) 0%, #06070B 100%);
+      z-index: 0;
+    }
+
+    /* Architectural subtle grid overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(226, 232, 240, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.022) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 20%, transparent 100%);
+      z-index: 0;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 28px;
+      background: rgba(6, 7, 11, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      user-select: none;
+    }
+
+    .brand-mark-wrap {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, rgba(253, 230, 138, 0.14), rgba(13, 16, 24, 0.9));
+      border: 1px solid var(--border-gold);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 24px rgba(253, 230, 138, 0.08);
+    }
+
+    .brand-name {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      color: var(--platinum);
+    }
+
+    .brand-edition {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--platinum-faint);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* Dual-Mode Segmented Switcher */
+    .mode-switcher {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-radius: 999px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .mode-btn {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--platinum-muted);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: color 240ms var(--ease-out), background 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .mode-btn:hover {
+      color: var(--platinum);
+    }
+
+    .mode-btn.active {
+      color: #06070B;
+      background: linear-gradient(135deg, #FEF0B2 0%, #FDE68A 55%, #E7C86E 100%);
+      font-weight: 600;
+      box-shadow: 0 4px 18px rgba(253, 230, 138, 0.24);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(253, 230, 138, 0.06);
+      border: 1px solid rgba(253, 230, 138, 0.22);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      color: var(--platinum);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 200ms ease, background 200ms ease, transform 180ms ease;
+    }
+
+    .ghost-btn:hover {
+      border-color: var(--border-gold);
+      background: rgba(253, 230, 138, 0.07);
+      transform: translateY(-1px);
+    }
+
+    /* Main Workspace Container */
+    .main-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 24px 28px 48px;
+    }
+
+    .view-panel {
+      display: none;
+      animation: panelFadeIn 420ms var(--ease-out) both;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       MODE 1: INVESTOR PITCH DECK (16:9 WIDESCREEN STAGE)
+       ============================================================ */
+    .deck-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .deck-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .slide-counter-badge {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      padding: 6px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+    }
+
+    .deck-slide-label {
+      font-size: 13px;
+      color: var(--platinum-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kbd-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--platinum-faint);
+      margin-right: 8px;
+    }
+
+    .kbd-key {
+      display: inline-grid;
+      place-items: center;
+      min-width: 24px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 5px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      color: var(--platinum-muted);
+      font-size: 10px;
+    }
+
+    .nav-arrow-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      color: var(--platinum);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 200ms var(--ease-out);
+    }
+
+    .nav-arrow-btn:hover:not(:disabled) {
+      border-color: var(--border-gold);
+      color: var(--gold);
+      background: rgba(253, 230, 138, 0.08);
+    }
+
+    .nav-arrow-btn:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+    }
+
+    /* 16:9 Stage Frame */
+    .stage-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 540px;
+      background: linear-gradient(155deg, #0D1018 0%, #07090F 55%, #0A0D16 100%);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow:
+        0 32px 90px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(253, 230, 138, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    /* Subtle corner registration hairlines */
+    .stage-hairline {
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(226, 232, 240, 0.045);
+      border-radius: 12px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .stage-progress-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--sapphire) 100%);
+      transition: width 420ms var(--ease-out);
+      z-index: 10;
+    }
+
+    .slides-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 46px 56px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(28px) scale(0.992);
+      transition:
+        opacity 420ms var(--ease-out),
+        transform 480ms var(--ease-out),
+        visibility 420ms;
+      z-index: 1;
+      overflow-y: auto;
+    }
+
+    .slide.prev-exit {
+      transform: translateX(-28px) scale(0.992);
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0) scale(1);
+      z-index: 3;
+    }
+
+    /* Slide Shared Typography & Chroming */
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+
+    .slide-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .slide-kicker::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .slide-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--platinum-faint);
+    }
+
+    .slide-heading {
+      font-family: var(--font-sans);
+      font-size: clamp(26px, 3vw, 42px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.028em;
+      color: var(--platinum);
+      margin-bottom: 10px;
+    }
+
+    .serif-accent {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold);
+      letter-spacing: 0.005em;
+      font-size: 1.12em;
+    }
+
+    .slide-lead {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--platinum-muted);
+      max-width: 720px;
+    }
+
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      color: var(--platinum-faint);
+      text-transform: uppercase;
+      margin-top: 18px;
+    }
+
+    /* Slide 01: Vision */
+    .vision-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      flex: 1;
+    }
+
+    .vision-title {
+      font-family: var(--font-sans);
+      font-size: clamp(38px, 4.7vw, 64px);
+      font-weight: 500;
+      line-height: 1.01;
+      letter-spacing: -0.035em;
+      color: #F8FAFC;
+      margin: 18px 0 22px;
+    }
+
+    .vision-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-medium);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--platinum-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .meta-pill strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .vision-monolith {
+      position: relative;
+      height: 100%;
+      min-height: 300px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(253, 230, 138, 0.14), transparent 62%),
+        linear-gradient(160deg, rgba(18, 22, 34, 0.95) 0%, rgba(6, 7, 11, 0.98) 100%);
+      border: 1px solid rgba(253, 230, 138, 0.24);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      overflow: hidden;
+    }
+
+    .vision-monolith::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px dashed rgba(253, 230, 138, 0.18);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    /* Slide 02: Broken Market */
+    .stat-triptych {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 24px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .editorial-card {
+      background: linear-gradient(180deg, rgba(18, 22, 34, 0.84) 0%, rgba(13, 16, 24, 0.92) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 240ms ease, transform 240ms ease;
+    }
+
+    .editorial-card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-2px);
+    }
+
+    .card-index {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--platinum-faint);
+      letter-spacing: 0.14em;
+    }
+
+    .big-stat {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(42px, 4.4vw, 58px);
+      line-height: 1;
+      color: var(--gold);
+      margin: 14px 0 12px;
+    }
+
+    .big-stat.sapphire {
+      color: var(--sapphire);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--platinum);
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--platinum-muted);
+    }
+
+    /* Slide 03: The Product */
+    .product-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 24px;
+      margin-top: 20px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .pillar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pillar-item {
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: rgba(18, 22, 34, 0.72);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .pillar-item.highlight {
+      border-color: var(--border-gold);
+      background: linear-gradient(135deg, rgba(253, 230, 138, 0.08), rgba(18, 22, 34, 0.85));
+    }
+
+    .pillar-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(253, 230, 138, 0.1);
+      border: 1px solid rgba(253, 230, 138, 0.25);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+
+    .product-canvas-mock {
+      border-radius: 16px;
+      background: linear-gradient(160deg, #101420 0%, #080A11 100%);
+      border: 1px solid var(--border-medium);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mock-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--platinum-muted);
+    }
+
+    .mock-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mock-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(226, 232, 240, 0.16);
+    }
+
+    .mock-dots span:first-child { background: var(--gold); }
+
+    .mock-nodes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .mock-node {
+      padding: 14px;
+      border-radius: 10px;
+      background: rgba(6, 7, 11, 0.72);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .mock-node-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--sapphire);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .mock-node-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--platinum);
+    }
+
+    .mock-node-sub {
+      font-size: 11px;
+      color: var(--platinum-faint);
+      margin-top: 4px;
+    }
+
+    .mock-code-strip {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(6, 7, 11, 0.9);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--platinum-muted);
+      line-height: 1.6;
+    }
+
+    /* Slide 04: Traction & Animated SVG Bar Chart */
+    .traction-layout {
+      display: grid;
+      grid-template-columns: 0.82fr 1.38fr;
+      gap: 24px;
+      margin-top: 18px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .kpi-tile {
+      padding: 18px;
+      border-radius: 12px;
+      background: rgba(18, 22, 34, 0.8);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--platinum-faint);
+    }
+
+    .kpi-value {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 36px;
+      line-height: 1.05;
+      color: var(--gold);
+      margin: 8px 0 4px;
+    }
+
+    .kpi-delta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--sapphire);
+    }
+
+    .chart-card {
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(18, 22, 34, 0.86) 0%, rgba(9, 11, 18, 0.94) 100%);
+      border: 1px solid var(--border-medium);
+      padding: 20px 24px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--platinum);
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--platinum-muted);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      margin-right: 5px;
+    }
+
+    .arr-bar {
+      transform-box: fill-box;
+      transform-origin: bottom;
+      transform: scaleY(0);
+      transition: transform 780ms var(--ease-out);
+    }
+
+    .slide.active .arr-bar {
+      transform: scaleY(1);
+    }
+
+    .arr-label {
+      opacity: 0;
+      transition: opacity 420ms ease 460ms;
+    }
+
+    .slide.active .arr-label {
+      opacity: 1;
+    }
+
+    /* Slide 05: Business Model */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+      flex: 1;
+    }
+
+    .tier-card {
+      padding: 22px;
+      border-radius: 14px;
+      background: rgba(18, 22, 34, 0.78);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tier-card.featured {
+      background: linear-gradient(165deg, rgba(253, 230, 138, 0.1) 0%, rgba(18, 22, 34, 0.92) 48%);
+      border-color: var(--border-gold);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .tier-price {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 40px;
+      color: var(--platinum);
+      margin: 10px 0 4px;
+    }
+
+    .tier-card.featured .tier-price {
+      color: var(--gold);
+    }
+
+    .tier-list {
+      list-style: none;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--platinum-muted);
+    }
+
+    .tier-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tier-list li::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .economics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(6, 7, 11, 0.78);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .econ-item span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--platinum-faint);
+      text-transform: uppercase;
+    }
+
+    .econ-item strong {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--platinum);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* Slide 06: Competitive Moat */
+    .moat-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      margin-top: 18px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .quadrant-box {
+      border-radius: 16px;
+      background: rgba(9, 11, 18, 0.9);
+      border: 1px solid var(--border-medium);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .moat-pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .moat-card {
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: rgba(18, 22, 34, 0.78);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .moat-card h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+
+    .moat-card p {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--platinum-muted);
+    }
+
+    /* Slide 07: Roadmap */
+    .roadmap-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 26px;
+      position: relative;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .roadmap-card {
+      padding: 20px;
+      border-radius: 14px;
+      background: rgba(18, 22, 34, 0.78);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .roadmap-card.current {
+      border-color: var(--border-gold);
+      background: linear-gradient(175deg, rgba(253, 230, 138, 0.09) 0%, rgba(18, 22, 34, 0.9) 55%);
+    }
+
+    .roadmap-phase {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--sapphire);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .roadmap-card.current .roadmap-phase {
+      color: var(--gold);
+    }
+
+    .phase-badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-medium);
+      color: var(--platinum-muted);
+    }
+
+    .roadmap-card.current .phase-badge {
+      background: rgba(253, 230, 138, 0.15);
+      border-color: var(--border-gold);
+      color: var(--gold);
+    }
+
+    /* Slide 08: The Ask ($2.5M Seed) */
+    .ask-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      margin-top: 18px;
+      flex: 1;
+      align-items: center;
+    }
+
+    .ask-amount {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(54px, 6vw, 82px);
+      line-height: 0.95;
+      color: var(--gold);
+      margin: 12px 0 14px;
+    }
+
+    .allocation-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .alloc-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .alloc-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--platinum);
+    }
+
+    .alloc-head span:last-child {
+      font-family: var(--font-mono);
+      color: var(--gold);
+    }
+
+    .alloc-bar-bg {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(226, 232, 240, 0.08);
+      overflow: hidden;
+    }
+
+    .alloc-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold) 0%, #D4AF37 100%);
+    }
+
+    .alloc-bar-fill.sapphire {
+      background: linear-gradient(90deg, var(--sapphire) 0%, #3B82F6 100%);
+    }
+
+    .alloc-bar-fill.platinum {
+      background: linear-gradient(90deg, #E2E8F0 0%, #94A3B8 100%);
+    }
+
+    .ask-cta-panel {
+      padding: 26px;
+      border-radius: 16px;
+      background: linear-gradient(155deg, rgba(253, 230, 138, 0.08) 0%, rgba(13, 16, 24, 0.96) 65%);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .primary-gold-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 20px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #FEF0B2 0%, #FDE68A 55%, #E7C86E 100%);
+      color: #06070B;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+    }
+
+    .primary-gold-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(253, 230, 138, 0.25);
+    }
+
+    /* Bottom Thumbnail Strip */
+    .thumb-strip {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .thumb-btn {
+      text-align: left;
+      padding: 10px 11px;
+      border-radius: 11px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: all 220ms var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .thumb-btn:hover {
+      border-color: var(--border-medium);
+      background: var(--bg-elevated);
+      transform: translateY(-2px);
+    }
+
+    .thumb-btn.active {
+      border-color: var(--gold);
+      background: linear-gradient(160deg, rgba(253, 230, 138, 0.12), rgba(13, 16, 24, 0.96));
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .thumb-num {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--platinum-faint);
+      letter-spacing: 0.1em;
+    }
+
+    .thumb-btn.active .thumb-num {
+      color: var(--gold);
+    }
+
+    .thumb-title {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--platinum);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .thumb-mini-bars {
+      display: flex;
+      gap: 3px;
+      align-items: flex-end;
+      height: 12px;
+      opacity: 0.55;
+    }
+
+    .thumb-mini-bars span {
+      display: block;
+      height: 100%;
+      flex: 1;
+      border-radius: 2px;
+      background: rgba(226, 232, 240, 0.14);
+    }
+
+    .thumb-btn.active .thumb-mini-bars span:first-child {
+      background: var(--gold);
+    }
+
+    /* ============================================================
+       MODE 2: INTERACTIVE BRAND IDENTITY GUIDELINES
+       ============================================================ */
+    .brand-hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 10px 0 28px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .brand-hero h1 {
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-top: 10px;
+    }
+
+    .brand-section {
+      margin-bottom: 38px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--platinum);
+    }
+
+    /* Live Type Specimen Playground */
+    .type-playground {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .type-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 24px;
+      background: rgba(6, 7, 11, 0.72);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .type-input-wrap {
+      flex: 1 1 320px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .type-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-medium);
+      color: var(--platinum);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .type-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(253, 230, 138, 0.12);
+    }
+
+    .preset-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .preset-chip {
+      padding: 7px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      color: var(--platinum-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 180ms ease;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--border-gold);
+      color: var(--gold);
+    }
+
+    .slider-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--platinum-muted);
+    }
+
+    .slider-group input[type="range"] {
+      accent-color: var(--gold);
+      width: 110px;
+      cursor: pointer;
+    }
+
+    .specimen-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .specimen-row {
+      padding: 28px 28px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .specimen-row:last-child {
+      border-bottom: none;
+    }
+
+    .specimen-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .specimen-family {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--platinum);
+    }
+
+    .specimen-role {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .specimen-specs {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--platinum-faint);
+      line-height: 1.5;
+    }
+
+    .specimen-preview {
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      transition: font-size 120ms ease;
+    }
+
+    .preview-serif {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--gold);
+      line-height: 1.05;
+    }
+
+    .preview-sans {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--platinum);
+      line-height: 1.08;
+    }
+
+    .preview-mono {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sapphire);
+      line-height: 1.3;
+    }
+
+    /* 1-Click Color System */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+
+    .swatch-card {
+      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 220ms var(--ease-out), border-color 220ms ease, box-shadow 220ms ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .swatch-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-gold);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .swatch-chip {
+      height: 112px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .swatch-copy-badge {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      background: rgba(6, 7, 11, 0.72);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: all 180ms ease;
+    }
+
+    .swatch-card:hover .swatch-copy-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .swatch-info {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .swatch-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--platinum);
+    }
+
+    .swatch-hex {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+    }
+
+    .swatch-role {
+      font-size: 11px;
+      color: var(--platinum-faint);
+      margin-top: 2px;
+    }
+
+    /* Logo Clearspace & Surface Architecture */
+    .logo-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .logo-surface-card {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-medium);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-stage {
+      position: relative;
+      height: 270px;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      overflow: hidden;
+    }
+
+    .logo-stage.surface-dark {
+      background: #06070B;
+    }
+
+    .logo-stage.surface-light {
+      background: #F4F5F7;
+    }
+
+    .logo-stage.surface-gold {
+      background: linear-gradient(135deg, #F6DC8C 0%, #E7C363 45%, #C99D3B 100%);
+    }
+
+    .logo-stage.show-grid::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(96, 165, 250, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(96, 165, 250, 0.16) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    .logo-stage.surface-light.show-grid::before,
+    .logo-stage.surface-gold.show-grid::before {
+      background-image:
+        linear-gradient(to right, rgba(6, 7, 11, 0.1) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 7, 11, 0.1) 1px, transparent 1px);
+    }
+
+    .clearspace-box {
+      position: relative;
+      padding: 28px 34px;
+      border: 1px dashed transparent;
+      transition: border-color 220ms ease;
+    }
+
+    .logo-stage.show-grid .clearspace-box {
+      border-color: rgba(96, 165, 250, 0.72);
+    }
+
+    .logo-stage.surface-light.show-grid .clearspace-box,
+    .logo-stage.surface-gold.show-grid .clearspace-box {
+      border-color: rgba(6, 7, 11, 0.45);
+    }
+
+    .clearspace-tag {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--sapphire);
+      opacity: 0;
+      transition: opacity 220ms ease;
+      pointer-events: none;
+    }
+
+    .logo-stage.surface-light .clearspace-tag,
+    .logo-stage.surface-gold .clearspace-tag {
+      color: #06070B;
+    }
+
+    .logo-stage.show-grid .clearspace-tag {
+      opacity: 1;
+    }
+
+    .clearspace-tag.top { top: 6px; left: 50%; transform: translateX(-50%); }
+    .clearspace-tag.left { left: 8px; top: 50%; transform: translateY(-50%); }
+
+    .logo-meta-bar {
+      padding: 14px 18px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .logo-meta-bar span:last-child {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--platinum-faint);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      right: 26px;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: rgba(13, 16, 24, 0.96);
+      border: 1px solid var(--border-gold);
+      color: var(--platinum);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      transform: translateY(14px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 240ms var(--ease-out), transform 260ms var(--ease-out);
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .toast-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: var(--gold);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 1120px) {
+      .swatch-grid { grid-template-columns: repeat(3, 1fr); }
+      .thumb-strip { grid-template-columns: repeat(4, 1fr); }
+      .stage-wrapper { aspect-ratio: auto; min-height: 620px; }
+    }
+
+    @media (max-width: 860px) {
+      .topbar { grid-template-columns: 1fr; justify-items: center; padding: 14px 16px; }
+      .topbar-right { display: none; }
+      .slide { padding: 28px 24px; }
+      .vision-grid, .product-layout, .traction-layout, .moat-layout, .ask-layout, .stat-triptych, .pricing-grid, .roadmap-track, .logo-grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .specimen-row { grid-template-columns: 1fr; gap: 12px; }
+      .economics-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP EDITORIAL NAVIGATION -->
+  <header class="topbar">
+    <div class="brand-lockup">
+      <div class="brand-mark-wrap" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+          <path d="M16 3L29 27H23.2L16 13.4L8.8 27H3L16 3Z" fill="#FDE68A" />
+          <path d="M12.2 22.5H19.8L16 15.6L12.2 22.5Z" fill="#60A5FA" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">ATELIER</div>
+        <div class="brand-edition">Brand System &amp; Seed Deck // 2026</div>
+      </div>
+    </div>
+
+    <nav class="mode-switcher" role="tablist" aria-label="Workspace Mode">
+      <button id="tab-deck" class="mode-btn active" role="tab" aria-selected="true" data-mode="deck">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="3" width="20" height="14" rx="2" />
+          <line x1="8" y1="21" x2="16" y2="21" />
+          <line x1="12" y1="17" x2="12" y2="21" />
+        </svg>
+        Investor Pitch Deck
+      </button>
+      <button id="tab-brand" class="mode-btn" role="tab" aria-selected="false" data-mode="brand">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" />
+          <path d="M2 17l10 5 10-5" />
+          <path d="M2 12l10 5 10-5" />
+        </svg>
+        Brand Identity Book
+      </button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        SERIES SEED &bull; $2.5M
+      </div>
+      <button id="copy-deck-link" class="ghost-btn" type="button">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+        </svg>
+        Share Deck
+      </button>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- ============================================================
+         MODE 1: INVESTOR PITCH DECK
+         ============================================================ -->
+    <section id="view-deck" class="view-panel active" aria-label="Investor Pitch Deck">
+      <div class="deck-header-bar">
+        <div class="deck-meta">
+          <div id="slide-counter" class="slide-counter-badge">01 / 08</div>
+          <div id="slide-current-name" class="deck-slide-label">01. Vision &mdash; Category Thesis</div>
+        </div>
+        <div class="deck-controls">
+          <div class="kbd-hint">
+            <span>Navigate</span>
+            <span class="kbd-key">&larr;</span>
+            <span class="kbd-key">&rarr;</span>
+          </div>
+          <button id="prev-slide" class="nav-arrow-btn" type="button" aria-label="Previous slide">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <button id="next-slide" class="nav-arrow-btn" type="button" aria-label="Next slide">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 16:9 Presentation Stage -->
+      <div class="stage-wrapper">
+        <div id="stage-progress" class="stage-progress-bar" style="width: 12.5%;"></div>
+        <div class="stage-hairline"></div>
+
+        <div class="slides-viewport">
+          <!-- SLIDE 01: VISION -->
+          <article class="slide active" data-index="0" data-title="01. Vision — Category Thesis">
+            <div class="slide-top">
+              <span class="slide-kicker">01 // Vision</span>
+              <span class="slide-tag">Confidential &bull; Seed Presentation 2026</span>
+            </div>
+            <div class="vision-grid">
+              <div>
+                <h1 class="vision-title">
+                  The Operating System for <span class="serif-accent">Living Brand Equity.</span>
+                </h1>
+                <p class="slide-lead">
+                  ATELIER transforms static PDF brand guidelines into a programmable design intelligence engine &mdash; enabling global enterprises to generate, govern, and ship Pentagram-caliber assets at machine velocity.
+                </p>
+                <div class="vision-pills">
+                  <span class="meta-pill">ARR <strong>$1.84M</strong></span>
+                  <span class="meta-pill">YoY Growth <strong>4.2x</strong></span>
+                  <span class="meta-pill">Enterprise Pilots <strong>38</strong></span>
+                  <span class="meta-pill">HQ <strong>San Francisco &amp; London</strong></span>
+                </div>
+              </div>
+              <div class="vision-monolith">
+                <svg width="124" height="124" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <circle cx="60" cy="60" r="54" stroke="rgba(253,230,138,0.22)" stroke-width="1" stroke-dasharray="4 4" />
+                  <circle cx="60" cy="60" r="38" stroke="rgba(96,165,250,0.28)" stroke-width="1" />
+                  <path d="M60 16L100 92H81.5L60 50.8L38.5 92H20L60 16Z" fill="url(#goldGrad)" />
+                  <path d="M47 78H73L60 54L47 78Z" fill="#60A5FA" fill-opacity="0.92" />
+                  <defs>
+                    <linearGradient id="goldGrad" x1="20" y1="16" x2="100" y2="92" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FEF3C7" />
+                      <stop offset="0.55" stop-color="#FDE68A" />
+                      <stop offset="1" stop-color="#C9A23F" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div style="margin-top: 22px; text-align: center;">
+                  <div style="font-family: var(--font-sans); font-size: 16px; font-weight: 600; letter-spacing: 0.34em; color: var(--platinum);">ATELIER</div>
+                  <div style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; color: var(--platinum-faint); margin-top: 6px; text-transform: uppercase;">Autonomous Identity Architecture</div>
+                </div>
+              </div>
+            </div>
+            <div class="slide-footer">
+              <span>ATELIER Technologies Inc.</span>
+              <span>01 / 08 &bull; Press Right Arrow to Advance</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 02: THE BROKEN MARKET -->
+          <article class="slide" data-index="1" data-title="02. The Broken Market — $420B Creative Drift">
+            <div class="slide-top">
+              <span class="slide-kicker">02 // The Broken Market</span>
+              <span class="slide-tag">Problem Statement</span>
+            </div>
+            <div>
+              <h2 class="slide-heading">
+                Brand books are <span class="serif-accent">dead PDFs</span> in an AI-speed world.
+              </h2>
+              <p class="slide-lead">
+                Companies spend millions crafting an iconic identity, then watch it fracture across 40+ channels the moment marketing teams and generic AI tools start shipping assets.
+              </p>
+            </div>
+            <div class="stat-triptych">
+              <div class="editorial-card">
+                <div class="card-index">FRICTION 01 // VELOCITY</div>
+                <div class="big-stat">6.4 mo</div>
+                <div>
+                  <div class="card-title">Glacial Agency Bottlenecks</div>
+                  <p class="card-desc">Traditional brand retainers charge $250K+ and take quarters to deliver static guidelines that cannot update dynamically across campaigns.</p>
+                </div>
+              </div>
+              <div class="editorial-card">
+                <div class="card-index">FRICTION 02 // INTEGRITY</div>
+                <div class="big-stat sapphire">68%</div>
+                <div>
+                  <div class="card-title">Off-Brand Asset Drift</div>
+                  <p class="card-desc">Enterprise audits reveal two-thirds of regional decks, ads, and web pages violate typography, contrast, or logo clearspace rules.</p>
+                </div>
+              </div>
+              <div class="editorial-card">
+                <div class="card-index">FRICTION 03 // CAPITAL WASTE</div>
+                <div class="big-stat">$180B</div>
+                <div>
+                  <div class="card-title">Annual Creative Rework</div>
+                  <p class="card-desc">Generic AI generators hallucinate off-brand aesthetics, forcing senior creative directors to spend 40% of their week policing revisions.</p>
+                </div>
+              </div>
+            </div>
+            <div class="slide-footer">
+              <span>Source: Gartner CMO Spend Survey &amp; ATELIER Enterprise Audit (n=140)</span>
+              <span>02 / 08</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 03: THE PRODUCT -->
+          <article class="slide" data-index="2" data-title="03. The Product — Programmable Brand Engine">
+            <div class="slide-top">
+              <span class="slide-kicker">03 // The Product</span>
+              <span class="slide-tag">Architecture Overview</span>
+            </div>
+            <div>
+              <h2 class="slide-heading">
+                One <span class="serif-accent">Identity Graph.</span> Infinite on-brand execution.
+              </h2>
+              <p class="slide-lead">
+                ATELIER compiles typography, optical grids, color math, and voice tokens into a deterministic design engine connected directly to Figma, web codebases, and campaign pipelines.
+              </p>
+            </div>
+            <div class="product-layout">
+              <div class="pillar-stack">
+                <div class="pillar-item highlight">
+                  <div class="pillar-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                      <polyline points="2 17 12 22 22 17" />
+                      <polyline points="2 12 12 17 22 12" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="card-title" style="margin-bottom: 4px;">Living Identity Graph</div>
+                    <p class="card-desc">Encodes optical kerning, color contrast ratios, and clearspace constraints as machine-readable design tokens.</p>
+                  </div>
+                </div>
+                <div class="pillar-item">
+                  <div class="pillar-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                      <path d="M9 3v18" />
+                      <path d="M15 9l3 3-3 3" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="card-title" style="margin-bottom: 4px;">Deterministic Asset Compiler</div>
+                    <p class="card-desc">Generates investor decks, landing pages, and ad suites with zero hallucinated fonts or broken layouts.</p>
+                  </div>
+                </div>
+                <div class="pillar-item">
+                  <div class="pillar-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="card-title" style="margin-bottom: 4px;">Real-Time Compliance Sentinel</div>
+                    <p class="card-desc">Automated PR &amp; Figma linting catches off-palette colors and logo misuse before anything ships.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="product-canvas-mock">
+                <div class="mock-bar">
+                  <div class="mock-dots"><span></span><span></span><span></span></div>
+                  <span>ATELIER ENGINE v2.4 // LIVE GRAPH</span>
+                  <span style="color: var(--gold);">99.94% FIDELITY</span>
+                </div>
+                <div class="mock-nodes">
+                  <div class="mock-node">
+                    <div class="mock-node-label">Tokens</div>
+                    <div class="mock-node-val">142 Rules</div>
+                    <div class="mock-node-sub">Synced 4ms ago</div>
+                  </div>
+                  <div class="mock-node">
+                    <div class="mock-node-label">Targets</div>
+                    <div class="mock-node-val">Web &bull; Deck &bull; Ad</div>
+                    <div class="mock-node-sub">Multi-format out</div>
+                  </div>
+                  <div class="mock-node">
+                    <div class="mock-node-label">Audit Score</div>
+                    <div class="mock-node-val" style="color: var(--gold);">100 / 100</div>
+                    <div class="mock-node-sub">Zero drift detected</div>
+                  </div>
+                </div>
+                <div class="mock-code-strip">
+                  <span style="color: var(--gold);">compile</span>(<span style="color: var(--sapphire);">"q4-board-deck"</span>, { grid: <span style="color: #E2E8F0;">"swiss-12"</span>, palette: <span style="color: #E2E8F0;">"obsidian-gold"</span> })<br />
+                  &rarr; <span style="color: #94A3B8;">Verified 8 slides, 34 typographic locks, WCAG AAA contrast in 180ms.</span>
+                </div>
+              </div>
+            </div>
+            <div class="slide-footer">
+              <span>Native Integrations: Figma, Linear, GitHub, Webflow, Canva Enterprise</span>
+              <span>03 / 08</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 04: TRACTION & METRICS (ANIMATED SVG BAR CHART) -->
+          <article class="slide" data-index="3" data-title="04. Traction & Metrics — 4.2x YoY Momentum">
+            <div class="slide-top">
+              <span class="slide-kicker">04 // Traction &amp; Metrics</span>
+              <span class="slide-tag">Audited Q4 2026 Performance</span>
+            </div>
+            <div>
+              <h2 class="slide-heading">
+                Explosive pull from <span class="serif-accent">category-defining</span> design teams.
+              </h2>
+            </div>
+            <div class="traction-layout">
+              <div class="kpi-grid">
+                <div class="kpi-tile">
+                  <div class="kpi-label">Annual Recurring Rev</div>
+                  <div class="kpi-value">$1.84M</div>
+                  <div class="kpi-delta">+4.2x YoY Velocity</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-label">Net Dollar Retention</div>
+                  <div class="kpi-value">142%</div>
+                  <div class="kpi-delta">Top Decile SaaS</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-label">Enterprise Logos</div>
+                  <div class="kpi-value">38</div>
+                  <div class="kpi-delta">$48.4K Avg ACV</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-label">Assets Compiled</div>
+                  <div class="kpi-value">1.9M+</div>
+                  <div class="kpi-delta">98.4% Logo Retention</div>
+                </div>
+              </div>
+
+              <div class="chart-card">
+                <div class="chart-header">
+                  <div>
+                    <div class="chart-title">Quarterly ARR Progression ($K)</div>
+                    <div style="font-size: 11.5px; color: var(--platinum-faint); margin-top: 2px;">Compounding 38% average QoQ net-new expansion</div>
+                  </div>
+                  <div class="chart-legend">
+                    <span><i class="legend-dot" style="background: var(--sapphire);"></i>Early Beta</span>
+                    <span><i class="legend-dot" style="background: var(--gold);"></i>Enterprise Scale</span>
+                  </div>
+                </div>
+
+                <!-- Animated SVG Bar Chart -->
+                <svg viewBox="0 0 560 225" width="100%" height="215" role="img" aria-label="Quarterly ARR bar chart from $180K to $1,840K">
+                  <defs>
+                    <linearGradient id="barGold" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FEF0B2" />
+                      <stop offset="55%" stop-color="#FDE68A" />
+                      <stop offset="100%" stop-color="#C8A23F" />
+                    </linearGradient>
+                    <linearGradient id="barSapphire" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#93C5FD" />
+                      <stop offset="100%" stop-color="#3B82F6" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Grid lines -->
+                  <line x1="36" y1="30" x2="544" y2="30" stroke="rgba(226,232,240,0.08)" stroke-dasharray="3 4" />
+                  <line x1="36" y1="75" x2="544" y2="75" stroke="rgba(226,232,240,0.08)" stroke-dasharray="3 4" />
+                  <line x1="36" y1="120" x2="544" y2="120" stroke="rgba(226,232,240,0.08)" stroke-dasharray="3 4" />
+                  <line x1="36" y1="165" x2="544" y2="165" stroke="rgba(226,232,240,0.08)" stroke-dasharray="3 4" />
+                  <line x1="36" y1="196" x2="544" y2="196" stroke="rgba(226,232,240,0.2)" />
+
+                  <!-- Y Axis Labels -->
+                  <text x="28" y="34" text-anchor="end" fill="#64748B" font-family="JetBrains Mono" font-size="9.5">2.0M</text>
+                  <text x="28" y="79" text-anchor="end" fill="#64748B" font-family="JetBrains Mono" font-size="9.5">1.5M</text>
+                  <text x="28" y="124" text-anchor="end" fill="#64748B" font-family="JetBrains Mono" font-size="9.5">1.0M</text>
+                  <text x="28" y="169" text-anchor="end" fill="#64748B" font-family="JetBrains Mono" font-size="9.5">0.5M</text>
+
+                  <!-- 8 Bars (Q1 25 - Q4 26) -->
+                  <g>
+                    <rect class="arr-bar" style="transition-delay: 40ms;" x="54" y="180" width="42" height="16" rx="4" fill="url(#barSapphire)" />
+                    <text class="arr-label" x="75" y="173" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">$180K</text>
+                    <text x="75" y="214" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono" font-size="10">Q1 25</text>
+
+                    <rect class="arr-bar" style="transition-delay: 100ms;" x="116" y="170" width="42" height="26" rx="4" fill="url(#barSapphire)" />
+                    <text class="arr-label" x="137" y="163" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">$290K</text>
+                    <text x="137" y="214" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono" font-size="10">Q2 25</text>
+
+                    <rect class="arr-bar" style="transition-delay: 160ms;" x="178" y="156" width="42" height="40" rx="4" fill="url(#barSapphire)" />
+                    <text class="arr-label" x="199" y="149" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">$440K</text>
+                    <text x="199" y="214" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono" font-size="10">Q3 25</text>
+
+                    <rect class="arr-bar" style="transition-delay: 220ms;" x="240" y="139" width="42" height="57" rx="4" fill="url(#barSapphire)" />
+                    <text class="arr-label" x="261" y="132" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">$620K</text>
+                    <text x="261" y="214" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono" font-size="10">Q4 25</text>
+
+                    <rect class="arr-bar" style="transition-delay: 280ms;" x="302" y="116" width="42" height="80" rx="4" fill="url(#barGold)" />
+                    <text class="arr-label" x="323" y="109" text-anchor="middle" fill="#FDE68A" font-family="JetBrains Mono" font-size="10">$880K</text>
+                    <text x="323" y="214" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">Q1 26</text>
+
+                    <rect class="arr-bar" style="transition-delay: 340ms;" x="364" y="92" width="42" height="104" rx="4" fill="url(#barGold)" />
+                    <text class="arr-label" x="385" y="85" text-anchor="middle" fill="#FDE68A" font-family="JetBrains Mono" font-size="10">$1.14M</text>
+                    <text x="385" y="214" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">Q2 26</text>
+
+                    <rect class="arr-bar" style="transition-delay: 400ms;" x="426" y="65" width="42" height="131" rx="4" fill="url(#barGold)" />
+                    <text class="arr-label" x="447" y="58" text-anchor="middle" fill="#FDE68A" font-family="JetBrains Mono" font-size="10">$1.46M</text>
+                    <text x="447" y="214" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">Q3 26</text>
+
+                    <rect class="arr-bar" style="transition-delay: 460ms;" x="488" y="34" width="42" height="162" rx="4" fill="url(#barGold)" />
+                    <text class="arr-label" x="509" y="26" text-anchor="middle" fill="#FEF3C7" font-family="JetBrains Mono" font-size="10.5" font-weight="600">$1.84M</text>
+                    <text x="509" y="214" text-anchor="middle" fill="#FDE68A" font-family="JetBrains Mono" font-size="10" font-weight="600">Q4 26</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="slide-footer">
+              <span>Zero paid marketing spend to date &bull; 100% inbound &amp; design-leader referral</span>
+              <span>04 / 08</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 05: BUSINESS MODEL -->
+          <article class="slide" data-index="4" data-title="05. Business Model — High-Margin SaaS">
+            <div class="slide-top">
+              <span class="slide-kicker">05 // Business Model</span>
+              <span class="slide-tag">Unit Economics &amp; Packaging</span>
+            </div>
+            <div>
+              <h2 class="slide-heading">
+                Land with Design Ops. <span class="serif-accent">Expand across every brand.</span>
+              </h2>
+            </div>
+            <div class="pricing-grid">
+              <div class="tier-card">
+                <div>
+                  <div class="card-index">TIER 01 // STUDIO</div>
+                  <div class="tier-price">$1,500<span style="font-family: var(--font-mono); font-size: 12px; color: var(--platinum-faint);">/mo</span></div>
+                  <p class="card-desc">For Series A&ndash;B startups and boutique agencies shipping flagship launches.</p>
+                  <ul class="tier-list">
+                    <li>1 Living Identity Graph</li>
+                    <li>Figma &amp; Web Token Sync</li>
+                    <li>Up to 15 Creator Seats</li>
+                  </ul>
+                </div>
+                <div style="font-family: var(--font-mono); font-size: 11px; color: var(--platinum-faint); margin-top: 14px;">22% OF CURRENT ARR</div>
+              </div>
+
+              <div class="tier-card featured">
+                <div>
+                  <div class="card-index" style="color: var(--gold);">TIER 02 // ENTERPRISE</div>
+                  <div class="tier-price">$4,200<span style="font-family: var(--font-mono); font-size: 12px; color: var(--platinum-muted);">/mo</span></div>
+                  <p class="card-desc">For global multi-product brands automating decks, web, and campaign pipelines.</p>
+                  <ul class="tier-list">
+                    <li>Unlimited Sub-Brands &amp; Locales</li>
+                    <li>CI/CD &amp; PR Brand Sentinel</li>
+                    <li>SSO, SOC2 &amp; Dedicated API</li>
+                  </ul>
+                </div>
+                <div style="font-family: var(--font-mono); font-size: 11px; color: var(--gold); margin-top: 14px;">64% OF CURRENT ARR</div>
+              </div>
+
+              <div class="tier-card">
+                <div>
+                  <div class="card-index">TIER 03 // SOVEREIGN</div>
+                  <div class="tier-price">$120K+<span style="font-family: var(--font-mono); font-size: 12px; color: var(--platinum-faint);">/yr</span></div>
+                  <p class="card-desc">Dedicated VPC deployment for luxury conglomerates and Fortune 500 houses.</p>
+                  <ul class="tier-list">
+                    <li>Private Model Fine-Tuning</li>
+                    <li>Custom Typography Foundry SDK</li>
+                    <li>24/7 Design Systems Architect</li>
+                  </ul>
+                </div>
+                <div style="font-family: var(--font-mono); font-size: 11px; color: var(--sapphire); margin-top: 14px;">14% OF CURRENT ARR</div>
+              </div>
+            </div>
+            <div class="economics-strip">
+              <div class="econ-item"><span>Gross Margin</span><strong style="color: var(--gold);">84.6%</strong></div>
+              <div class="econ-item"><span>Blended ACV</span><strong>$48,400</strong></div>
+              <div class="econ-item"><span>CAC Payback</span><strong>4.1 Months</strong></div>
+              <div class="econ-item"><span>LTV / CAC</span><strong style="color: var(--sapphire);">9.8x</strong></div>
+            </div>
+            <div class="slide-footer">
+              <span>Annual upfront billing on 92% of Enterprise contracts</span>
+              <span>05 / 08</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 06: COMPETITIVE MOAT -->
+          <article class="slide" data-index="5" data-title="06. Competitive Moat — Unfair Advantage">
+            <div class="slide-top">
+              <span class="slide-kicker">06 // Competitive Moat</span>
+              <span class="slide-tag">Market Positioning</span>
+            </div>
+            <div>
+              <h2 class="slide-heading">
+                Agency-grade <span class="serif-accent">taste</span> meets software-grade scale.
+              </h2>
+            </div>
+            <div class="moat-layout">
+              <div class="quadrant-box">
+                <svg viewBox="0 0 420 270" width="100%" height="260" role="img" aria-label="Competitive positioning quadrant">
+                  <!-- Axes -->
+                  <line x1="40" y1="135" x2="395" y2="135" stroke="rgba(226,232,240,0.18)" stroke-width="1" />
+                  <line x1="215" y1="20" x2="215" y2="250" stroke="rgba(226,232,240,0.18)" stroke-width="1" />
+                  <!-- Axis labels -->
+                  <text x="215" y="14" text-anchor="middle" fill="#FDE68A" font-family="JetBrains Mono" font-size="9.5" letter-spacing="1.2">HIGH DESIGN RIGOR &amp; CRAFT</text>
+                  <text x="215" y="264" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono" font-size="9" letter-spacing="1">GENERIC / TEMPLATE OUTPUT</text>
+                  <text x="44" y="128" text-anchor="start" fill="#64748B" font-family="JetBrains Mono" font-size="9">MANUAL &amp; SLOW</text>
+                  <text x="392" y="128" text-anchor="end" fill="#60A5FA" font-family="JetBrains Mono" font-size="9">AUTONOMOUS SCALE</text>
+
+                  <!-- Competitors -->
+                  <circle cx="110" cy="64" r="7" fill="#94A3B8" fill-opacity="0.55" />
+                  <text x="110" y="84" text-anchor="middle" fill="#94A3B8" font-family="Inter" font-size="11">Legacy Brand Agencies</text>
+
+                  <circle cx="118" cy="192" r="7" fill="#64748B" fill-opacity="0.55" />
+                  <text x="118" y="212" text-anchor="middle" fill="#64748B" font-family="Inter" font-size="11">Static PDF / DAM Tools</text>
+
+                  <circle cx="322" cy="198" r="7" fill="#60A5FA" fill-opacity="0.6" />
+                  <text x="322" y="218" text-anchor="middle" fill="#94A3B8" font-family="Inter" font-size="11">Generic AI Wrappers</text>
+
+                  <!-- ATELIER Zenith -->
+                  <circle cx="332" cy="62" r="24" fill="rgba(253,230,138,0.14)" stroke="#FDE68A" stroke-width="1" stroke-dasharray="3 3" />
+                  <circle cx="332" cy="62" r="9" fill="#FDE68A" />
+                  <text x="332" y="102" text-anchor="middle" fill="#FDE68A" font-family="Inter" font-size="12.5" font-weight="600" letter-spacing="2">ATELIER</text>
+                </svg>
+              </div>
+
+              <div class="moat-pillars">
+                <div class="moat-card">
+                  <h4>01. Proprietary Constraint Compiler</h4>
+                  <p>Unlike prompt-based AI tools, our deterministic layout solver enforces exact grids, optical margins, and brand math with zero drift.</p>
+                </div>
+                <div class="moat-card">
+                  <h4>02. Deep Workflow Lock-In</h4>
+                  <p>Once a company's Identity Graph powers their Figma libraries, investor decks, and React tokens, switching costs compound quarterly.</p>
+                </div>
+                <div class="moat-card">
+                  <h4>03. Networked Taste Dataset</h4>
+                  <p>Every creative director approval trains private brand preference weights &mdash; creating an uncopyable moat per enterprise.</p>
+                </div>
+              </div>
+            </div>
+            <div class="slide-footer">
+              <span>2 Pending Patents on Deterministic Brand-Token Layout Compilation</span>
+              <span>06 / 08</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 07: ROADMAP -->
+          <article class="slide" data-index="6" data-title="07. Roadmap — 18-Month Execution Plan">
+            <div class="slide-top">
+              <span class="slide-kicker">07 // Roadmap</span>
+              <span class="slide-tag">Product &amp; Go-To-Market Sequence</span>
+            </div>
+            <div>
+              <h2 class="slide-heading">
+                Disciplined execution toward <span class="serif-accent">$6M ARR</span> and Series A.
+              </h2>
+            </div>
+            <div class="roadmap-track">
+              <div class="roadmap-card">
+                <div>
+                  <div class="roadmap-phase">Q1&ndash;Q2 2026 <span class="phase-badge">SHIPPED</span></div>
+                  <div class="card-title">Identity Graph v2</div>
+                  <p class="card-desc">Launched deterministic typography engine, Figma bidirectional sync, and automated WCAG contrast verification.</p>
+                </div>
+                <div style="font-family: var(--font-mono); font-size: 11px; color: var(--platinum-faint); margin-top: 16px;">MILESTONE: $1.14M ARR</div>
+              </div>
+
+              <div class="roadmap-card current">
+                <div>
+                  <div class="roadmap-phase">Q3&ndash;Q4 2026 <span class="phase-badge">ACTIVE</span></div>
+                  <div class="card-title">Interactive Deck &amp; Web Compiler</div>
+                  <p class="card-desc">Live 1-click generation of investor decks, interactive brand books, and production React component kits.</p>
+                </div>
+                <div style="font-family: var(--font-mono); font-size: 11px; color: var(--gold); margin-top: 16px;">MILESTONE: $1.84M ARR</div>
+              </div>
+
+              <div class="roadmap-card">
+                <div>
+                  <div class="roadmap-phase">Q1&ndash;Q2 2027 <span class="phase-badge">NEXT</span></div>
+                  <div class="card-title">Sovereign Enterprise Cloud</div>
+                  <p class="card-desc">Private VPC deployment, motion-system compilation, and global agency partner marketplace launch.</p>
+                </div>
+                <div style="font-family: var(--font-mono); font-size: 11px; color: var(--sapphire); margin-top: 16px;">TARGET: $3.8M ARR</div>
+              </div>
+
+              <div class="roadmap-card">
+                <div>
+                  <div class="roadmap-phase">Q3&ndash;Q4 2027 <span class="phase-badge">SCALE</span></div>
+                  <div class="card-title">Autonomous Campaign OS</div>
+                  <p class="card-desc">Real-time localization across 30+ languages and automated multi-channel creative optimization.</p>
+                </div>
+                <div style="font-family: var(--font-mono); font-size: 11px; color: var(--platinum-muted); margin-top: 16px;">TARGET: $6.2M ARR &bull; SERIES A</div>
+              </div>
+            </div>
+            <div class="slide-footer">
+              <span>18-Month Runway with 2.4x Capital Efficiency Ratio</span>
+              <span>07 / 08</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 08: THE ASK ($2.5M SEED) -->
+          <article class="slide" data-index="7" data-title="08. The Ask — $2.5M Seed Round">
+            <div class="slide-top">
+              <span class="slide-kicker">08 // The Ask</span>
+              <span class="slide-tag">Seed Financing Terms</span>
+            </div>
+            <div class="ask-layout">
+              <div>
+                <h2 class="slide-heading">Raising to define the <span class="serif-accent">category standard.</span></h2>
+                <div class="ask-amount">$2.5M Seed</div>
+                <p class="slide-lead">
+                  Fueling 18 months of compounding product velocity and enterprise GTM to reach $6M+ ARR and unlock a Tier-1 Series A.
+                </p>
+
+                <div class="allocation-list">
+                  <div class="alloc-row">
+                    <div class="alloc-head"><span>Core AI &amp; Layout Compiler Engineering</span><span>50% // $1.25M</span></div>
+                    <div class="alloc-bar-bg"><div class="alloc-bar-fill" style="width: 50%;"></div></div>
+                  </div>
+                  <div class="alloc-row">
+                    <div class="alloc-head"><span>Enterprise GTM &amp; Design Partnerships</span><span>25% // $625K</span></div>
+                    <div class="alloc-bar-bg"><div class="alloc-bar-fill sapphire" style="width: 25%;"></div></div>
+                  </div>
+                  <div class="alloc-row">
+                    <div class="alloc-head"><span>Brand Systems, Security &amp; SOC2 Type II</span><span>15% // $375K</span></div>
+                    <div class="alloc-bar-bg"><div class="alloc-bar-fill platinum" style="width: 15%;"></div></div>
+                  </div>
+                  <div class="alloc-row">
+                    <div class="alloc-head"><span>Operations &amp; Strategic Reserve</span><span>10% // $250K</span></div>
+                    <div class="alloc-bar-bg"><div class="alloc-bar-fill platinum" style="width: 10%; opacity: 0.6;"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ask-cta-panel">
+                <div style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; color: var(--gold); text-transform: uppercase;">
+                  18-Month Seed Milestones
+                </div>
+                <ul class="tier-list" style="margin-top: 0;">
+                  <li>Scale from $1.84M to $6.2M ARR (+3.3x)</li>
+                  <li>Grow Enterprise roster from 38 to 115+ global brands</li>
+                  <li>Ship Sovereign VPC &amp; Motion Compiler v1</li>
+                  <li>Maintain &gt;82% Gross Margin and &gt;135% NRR</li>
+                </ul>
+                <div style="height: 1px; background: var(--border-subtle); margin: 4px 0;"></div>
+                <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--platinum-muted);">
+                  <span>FOUNDERS@ATELIER.DESIGN</span>
+                  <span style="color: var(--gold);">DATA ROOM READY</span>
+                </div>
+                <button id="request-dataroom-btn" class="primary-gold-btn" type="button">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  Copy Investor Data Room Access Key
+                </button>
+              </div>
+            </div>
+            <div class="slide-footer">
+              <span>ATELIER // Built for Category Leaders</span>
+              <span>08 / 08</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Clickable Bottom Slide Thumbnail Strip -->
+      <div id="thumb-strip" class="thumb-strip" role="navigation" aria-label="Slide Thumbnails">
+        <button class="thumb-btn active" type="button" data-slide="0">
+          <span class="thumb-num">01</span>
+          <span class="thumb-title">Vision</span>
+          <span class="thumb-mini-bars"><span style="height: 100%;"></span><span style="height: 55%;"></span><span style="height: 30%;"></span></span>
+        </button>
+        <button class="thumb-btn" type="button" data-slide="1">
+          <span class="thumb-num">02</span>
+          <span class="thumb-title">Broken Market</span>
+          <span class="thumb-mini-bars"><span style="height: 70%;"></span><span style="height: 70%;"></span><span style="height: 70%;"></span></span>
+        </button>
+        <button class="thumb-btn" type="button" data-slide="2">
+          <span class="thumb-num">03</span>
+          <span class="thumb-title">The Product</span>
+          <span class="thumb-mini-bars"><span style="height: 45%;"></span><span style="height: 95%;"></span><span style="height: 60%;"></span></span>
+        </button>
+        <button class="thumb-btn" type="button" data-slide="3">
+          <span class="thumb-num">04</span>
+          <span class="thumb-title">Traction</span>
+          <span class="thumb-mini-bars"><span style="height: 25%;"></span><span style="height: 55%;"></span><span style="height: 100%;"></span></span>
+        </button>
+        <button class="thumb-btn" type="button" data-slide="4">
+          <span class="thumb-num">05</span>
+          <span class="thumb-title">Business Model</span>
+          <span class="thumb-mini-bars"><span style="height: 60%;"></span><span style="height: 100%;"></span><span style="height: 60%;"></span></span>
+        </button>
+        <button class="thumb-btn" type="button" data-slide="5">
+          <span class="thumb-num">06</span>
+          <span class="thumb-title">Moat</span>
+          <span class="thumb-mini-bars"><span style="height: 40%;"></span><span style="height: 85%;"></span><span style="height: 95%;"></span></span>
+        </button>
+        <button class="thumb-btn" type="button" data-slide="6">
+          <span class="thumb-num">07</span>
+          <span class="thumb-title">Roadmap</span>
+          <span class="thumb-mini-bars"><span style="height: 35%;"></span><span style="height: 60%;"></span><span style="height: 80%;"></span></span>
+        </button>
+        <button class="thumb-btn" type="button" data-slide="7">
+          <span class="thumb-num">08</span>
+          <span class="thumb-title">The Ask ($2.5M)</span>
+          <span class="thumb-mini-bars"><span style="height: 100%;"></span><span style="height: 75%;"></span><span style="height: 45%;"></span></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MODE 2: INTERACTIVE BRAND IDENTITY GUIDELINES
+         ============================================================ -->
+    <section id="view-brand" class="view-panel" aria-label="Interactive Brand Identity Guidelines">
+      <div class="brand-hero">
+        <div>
+          <span class="section-num">ATELIER DESIGN SYSTEM // EDITION 04</span>
+          <h1>Interactive <span class="serif-accent">Brand Identity</span> Book</h1>
+        </div>
+        <p class="slide-lead" style="max-width: 460px;">
+          A living specification of our typographic voice, obsidian-and-gold color architecture, and geometric clearspace geometry.
+        </p>
+      </div>
+
+      <!-- 01. LIVE TYPE SPECIMEN PLAYGROUND -->
+      <div class="brand-section">
+        <div class="section-header">
+          <div>
+            <span class="section-num">01 // TYPOGRAPHY</span>
+            <h2 class="section-title">Live Type Specimen Playground</h2>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 11px; color: var(--platinum-faint);">TYPE ANY BRAND NAME OR HEADLINE BELOW</span>
+        </div>
+
+        <div class="type-playground">
+          <div class="type-controls-bar">
+            <div class="type-input-wrap">
+              <input id="specimen-input" class="type-input" type="text" value="Crafted for Category Leaders." maxlength="72" aria-label="Live type specimen input" placeholder="Type any brand name or headline..." />
+            </div>
+            <div class="preset-chips">
+              <button class="preset-chip" type="button" data-preset="ATELIER">ATELIER</button>
+              <button class="preset-chip" type="button" data-preset="Obsidian &amp; Gold">Obsidian &amp; Gold</button>
+              <button class="preset-chip" type="button" data-preset="Sequoia-Caliber Craft">Sequoia-Caliber Craft</button>
+              <button class="preset-chip" type="button" data-preset="AURELIA STUDIO">AURELIA STUDIO</button>
+            </div>
+            <div class="slider-group">
+              <label for="specimen-size">SIZE</label>
+              <input id="specimen-size" type="range" min="28" max="72" value="52" />
+              <span id="specimen-size-val">52px</span>
+            </div>
+          </div>
+
+          <div class="specimen-grid">
+            <div class="specimen-row">
+              <div class="specimen-meta">
+                <span class="specimen-role">Display Serif</span>
+                <span class="specimen-family">Instrument Serif Italic</span>
+                <span class="specimen-specs">Weight: 400 Italic<br />Line Height: 1.05<br />Use: Editorial Emphasis</span>
+              </div>
+              <div id="preview-serif" class="specimen-preview preview-serif" style="font-size: 52px;">
+                Crafted for Category Leaders.
+              </div>
+            </div>
+
+            <div class="specimen-row">
+              <div class="specimen-meta">
+                <span class="specimen-role">Editorial Sans</span>
+                <span class="specimen-family">Inter Medium</span>
+                <span class="specimen-specs">Weight: 500 &ndash; 600<br />Tracking: -0.03em<br />Use: Headlines &amp; UI</span>
+              </div>
+              <div id="preview-sans" class="specimen-preview preview-sans" style="font-size: 46px;">
+                Crafted for Category Leaders.
+              </div>
+            </div>
+
+            <div class="specimen-row">
+              <div class="specimen-meta">
+                <span class="specimen-role">Monospace Lockup</span>
+                <span class="specimen-family">JetBrains Mono</span>
+                <span class="specimen-specs">Weight: 500 Uppercase<br />Tracking: +0.14em<br />Use: Telemetry &amp; Indices</span>
+              </div>
+              <div id="preview-mono" class="specimen-preview preview-mono" style="font-size: 26px;">
+                Crafted for Category Leaders.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02. 1-CLICK COLOR SYSTEM -->
+      <div class="brand-section">
+        <div class="section-header">
+          <div>
+            <span class="section-num">02 // CHROMATIC ARCHITECTURE</span>
+            <h2 class="section-title">1-Click Color System</h2>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 11px; color: var(--platinum-faint);">CLICK ANY SWATCH TO COPY EXACT HEX</span>
+        </div>
+
+        <div class="swatch-grid">
+          <button class="swatch-card" type="button" data-hex="#06070B" data-name="Obsidian Canvas">
+            <div class="swatch-chip" style="background: #06070B;">
+              <span class="swatch-copy-badge">COPY HEX</span>
+            </div>
+            <div class="swatch-info">
+              <span class="swatch-name">Obsidian Canvas</span>
+              <span class="swatch-hex">#06070B</span>
+              <span class="swatch-role">Primary void background</span>
+            </div>
+          </button>
+
+          <button class="swatch-card" type="button" data-hex="#0D1018" data-name="Nocturne Surface">
+            <div class="swatch-chip" style="background: #0D1018;">
+              <span class="swatch-copy-badge">COPY HEX</span>
+            </div>
+            <div class="swatch-info">
+              <span class="swatch-name">Nocturne Surface</span>
+              <span class="swatch-hex">#0D1018</span>
+              <span class="swatch-role">Elevated editorial cards</span>
+            </div>
+          </button>
+
+          <button class="swatch-card" type="button" data-hex="#FDE68A" data-name="Champagne Gold">
+            <div class="swatch-chip" style="background: #FDE68A;">
+              <span class="swatch-copy-badge">COPY HEX</span>
+            </div>
+            <div class="swatch-info">
+              <span class="swatch-name">Champagne Gold</span>
+              <span class="swatch-hex">#FDE68A</span>
+              <span class="swatch-role">Signature prestige accent</span>
+            </div>
+          </button>
+
+          <button class="swatch-card" type="button" data-hex="#E2E8F0" data-name="Platinum Mist">
+            <div class="swatch-chip" style="background: #E2E8F0;">
+              <span class="swatch-copy-badge">COPY HEX</span>
+            </div>
+            <div class="swatch-info">
+              <span class="swatch-name">Platinum Mist</span>
+              <span class="swatch-hex">#E2E8F0</span>
+              <span class="swatch-role">Primary high-contrast ink</span>
+            </div>
+          </button>
+
+          <button class="swatch-card" type="button" data-hex="#60A5FA" data-name="Sapphire Signal">
+            <div class="swatch-chip" style="background: #60A5FA;">
+              <span class="swatch-copy-badge">COPY HEX</span>
+            </div>
+            <div class="swatch-info">
+              <span class="swatch-name">Sapphire Signal</span>
+              <span class="swatch-hex">#60A5FA</span>
+              <span class="swatch-role">Data telemetry &amp; grid lines</span>
+            </div>
+          </button>
+
+          <button class="swatch-card" type="button" data-hex="#94A3B8" data-name="Architectural Slate">
+            <div class="swatch-chip" style="background: #94A3B8;">
+              <span class="swatch-copy-badge">COPY HEX</span>
+            </div>
+            <div class="swatch-info">
+              <span class="swatch-name">Architectural Slate</span>
+              <span class="swatch-hex">#94A3B8</span>
+              <span class="swatch-role">Secondary editorial copy</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 03. LOGO CLEARSPACE & GRID ARCHITECTURE -->
+      <div class="brand-section" style="margin-bottom: 12px;">
+        <div class="section-header">
+          <div>
+            <span class="section-num">03 // MARK &amp; GEOMETRY</span>
+            <h2 class="section-title">Logo Clearspace &amp; Grid Architecture</h2>
+          </div>
+          <button id="toggle-grid-btn" class="ghost-btn" type="button" aria-pressed="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" />
+              <line x1="3" y1="9" x2="21" y2="9" />
+              <line x1="3" y1="15" x2="21" y2="15" />
+              <line x1="9" y1="3" x2="9" y2="21" />
+              <line x1="15" y1="3" x2="15" y2="21" />
+            </svg>
+            Clearspace Guides: ON
+          </button>
+        </div>
+
+        <div class="logo-grid-3">
+          <!-- Dark Obsidian Surface -->
+          <div class="logo-surface-card">
+            <div class="logo-stage surface-dark show-grid">
+              <div class="clearspace-box">
+                <span class="clearspace-tag top">1.5x</span>
+                <span class="clearspace-tag left">1.5x</span>
+                <div style="display: flex; align-items: center; gap: 14px;">
+                  <svg width="42" height="42" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 3L29 27H23.2L16 13.4L8.8 27H3L16 3Z" fill="#FDE68A" />
+                    <path d="M12.2 22.5H19.8L16 15.6L12.2 22.5Z" fill="#60A5FA" />
+                  </svg>
+                  <span style="font-family: var(--font-sans); font-size: 22px; font-weight: 600; letter-spacing: 0.3em; color: #F8FAFC;">ATELIER</span>
+                </div>
+              </div>
+            </div>
+            <div class="logo-meta-bar">
+              <span>Primary Dark Lockup</span>
+              <span>ON #06070B // MIN 120PX</span>
+            </div>
+          </div>
+
+          <!-- Light Alabaster Surface -->
+          <div class="logo-surface-card">
+            <div class="logo-stage surface-light show-grid">
+              <div class="clearspace-box">
+                <span class="clearspace-tag top">1.5x</span>
+                <span class="clearspace-tag left">1.5x</span>
+                <div style="display: flex; align-items: center; gap: 14px;">
+                  <svg width="42" height="42" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 3L29 27H23.2L16 13.4L8.8 27H3L16 3Z" fill="#06070B" />
+                    <path d="M12.2 22.5H19.8L16 15.6L12.2 22.5Z" fill="#2563EB" />
+                  </svg>
+                  <span style="font-family: var(--font-sans); font-size: 22px; font-weight: 600; letter-spacing: 0.3em; color: #06070B;">ATELIER</span>
+                </div>
+              </div>
+            </div>
+            <div class="logo-meta-bar">
+              <span>Editorial Light Lockup</span>
+              <span>ON #F4F5F7 // PRINT READY</span>
+            </div>
+          </div>
+
+          <!-- Gold-Foil Surface -->
+          <div class="logo-surface-card">
+            <div class="logo-stage surface-gold show-grid">
+              <div class="clearspace-box">
+                <span class="clearspace-tag top">1.5x</span>
+                <span class="clearspace-tag left">1.5x</span>
+                <div style="display: flex; align-items: center; gap: 14px;">
+                  <svg width="42" height="42" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 3L29 27H23.2L16 13.4L8.8 27H3L16 3Z" fill="#06070B" />
+                    <path d="M12.2 22.5H19.8L16 15.6L12.2 22.5Z" fill="#FDE68A" />
+                  </svg>
+                  <span style="font-family: var(--font-sans); font-size: 22px; font-weight: 600; letter-spacing: 0.3em; color: #06070B;">ATELIER</span>
+                </div>
+              </div>
+            </div>
+            <div class="logo-meta-bar">
+              <span>Gold-Foil Prestige Stamp</span>
+              <span>METALLIC FOIL // PACKAGING</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toast-swatch" class="toast-swatch"></span>
+    <span id="toast-msg">Copied to clipboard</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- State ---
+      var currentMode = 'deck';
+      var currentSlide = 0;
+      var totalSlides = 8;
+      var gridVisible = true;
+      var toastTimer = null;
+
+      // --- DOM Elements ---
+      var modeButtons = document.querySelectorAll('.mode-btn');
+      var viewDeck = document.getElementById('view-deck');
+      var viewBrand = document.getElementById('view-brand');
+
+      var slides = document.querySelectorAll('.slide');
+      var thumbButtons = document.querySelectorAll('.thumb-btn');
+      var prevBtn = document.getElementById('prev-slide');
+      var nextBtn = document.getElementById('next-slide');
+      var slideCounter = document.getElementById('slide-counter');
+      var slideCurrentName = document.getElementById('slide-current-name');
+      var stageProgress = document.getElementById('stage-progress');
+
+      var specimenInput = document.getElementById('specimen-input');
+      var specimenSize = document.getElementById('specimen-size');
+      var specimenSizeVal = document.getElementById('specimen-size-val');
+      var previewSerif = document.getElementById('preview-serif');
+      var previewSans = document.getElementById('preview-sans');
+      var previewMono = document.getElementById('preview-mono');
+      var presetChips = document.querySelectorAll('.preset-chip');
+
+      var swatchCards = document.querySelectorAll('.swatch-card');
+      var toggleGridBtn = document.getElementById('toggle-grid-btn');
+      var logoStages = document.querySelectorAll('.logo-stage');
+
+      var copyDeckLinkBtn = document.getElementById('copy-deck-link');
+      var requestDataroomBtn = document.getElementById('request-dataroom-btn');
+
+      var toastEl = document.getElementById('toast');
+      var toastMsg = document.getElementById('toast-msg');
+      var toastSwatch = document.getElementById('toast-swatch');
+
+      // --- Toast Utility ---
+      function showToast(message, swatchColor) {
+        toastMsg.textContent = message;
+        toastSwatch.style.background = swatchColor || '#FDE68A';
+        toastEl.classList.add('visible');
+        if (toastTimer) {
+          clearTimeout(toastTimer);
+        }
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('visible');
+        }, 2400);
+      }
+
+      // --- Clipboard Helper ---
+      function copyText(text, successMsg, color) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg, color);
+          }).catch(function () {
+            fallbackCopy(text, successMsg, color);
+          });
+        } else {
+          fallbackCopy(text, successMsg, color);
+        }
+      }
+
+      function fallbackCopy(text, successMsg, color) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg, color);
+        } catch (err) {
+          showToast('Copied: ' + text, color);
+        }
+        document.body.removeChild(area);
+      }
+
+      // --- Dual-Mode Switcher ---
+      function setMode(mode) {
+        currentMode = mode;
+        modeButtons.forEach(function (btn) {
+          var isActive = btn.getAttribute('data-mode') === mode;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+        viewDeck.classList.toggle('active', mode === 'deck');
+        viewBrand.classList.toggle('active', mode === 'brand');
+      }
+
+      modeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setMode(btn.getAttribute('data-mode'));
+        });
+      });
+
+      // --- Pitch Deck Navigation ---
+      function formatSlideNum(index) {
+        var n = index + 1;
+        return (n < 10 ? '0' + n : String(n)) + ' / 0' + totalSlides;
+      }
+
+      function goToSlide(targetIndex) {
+        if (targetIndex < 0 || targetIndex >= totalSlides || targetIndex === currentSlide) {
+          return;
+        }
+        var goingForward = targetIndex > currentSlide;
+        slides.forEach(function (slide, idx) {
+          slide.classList.remove('active', 'prev-exit');
+          if (idx === currentSlide && goingForward) {
+            slide.classList.add('prev-exit');
+          }
+        });
+
+        currentSlide = targetIndex;
+        var activeSlide = slides[currentSlide];
+        activeSlide.classList.add('active');
+
+        thumbButtons.forEach(function (btn, idx) {
+          btn.classList.toggle('active', idx === currentSlide);
+        });
+
+        slideCounter.textContent = formatSlideNum(currentSlide);
+        slideCurrentName.textContent = activeSlide.getAttribute('data-title') || '';
+        stageProgress.style.width = (((currentSlide + 1) / totalSlides) * 100) + '%';
+
+        prevBtn.disabled = currentSlide === 0;
+        nextBtn.disabled = currentSlide === totalSlides - 1;
+      }
+
+      prevBtn.addEventListener('click', function () {
+        goToSlide(currentSlide - 1);
+      });
+
+      nextBtn.addEventListener('click', function () {
+        goToSlide(currentSlide + 1);
+      });
+
+      thumbButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var idx = parseInt(btn.getAttribute('data-slide'), 10);
+          if (!isNaN(idx)) {
+            goToSlide(idx);
+          }
+        });
+      });
+
+      // Keyboard Left / Right Navigation
+      document.addEventListener('keydown', function (e) {
+        if (currentMode !== 'deck') {
+          return;
+        }
+        var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea') {
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+          e.preventDefault();
+          goToSlide(currentSlide + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goToSlide(currentSlide - 1);
+        }
+      });
+
+      // Initialize Deck Controls
+      prevBtn.disabled = true;
+      nextBtn.disabled = false;
+
+      // --- Live Type Specimen Playground ---
+      function updateSpecimenText(value) {
+        var display = value && value.trim().length > 0 ? value : 'ATELIER';
+        previewSerif.textContent = display;
+        previewSans.textContent = display;
+        previewMono.textContent = display;
+      }
+
+      function updateSpecimenSize(px) {
+        var size = parseInt(px, 10) || 52;
+        specimenSizeVal.textContent = size + 'px';
+        previewSerif.style.fontSize = size + 'px';
+        previewSans.style.fontSize = Math.max(22, Math.round(size * 0.88)) + 'px';
+        previewMono.style.fontSize = Math.max(15, Math.round(size * 0.5)) + 'px';
+      }
+
+      specimenInput.addEventListener('input', function (e) {
+        updateSpecimenText(e.target.value);
+      });
+
+      specimenSize.addEventListener('input', function (e) {
+        updateSpecimenSize(e.target.value);
+      });
+
+      presetChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var preset = chip.getAttribute('data-preset') || 'ATELIER';
+          specimenInput.value = preset;
+          updateSpecimenText(preset);
+        });
+      });
+
+      // --- 1-Click Color Swatch Copy ---
+      swatchCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          var hex = card.getAttribute('data-hex');
+          var name = card.getAttribute('data-name');
+          copyText(hex, 'Copied ' + hex + ' (' + name + ')', hex);
+        });
+      });
+
+      // --- Logo Clearspace Grid Toggle ---
+      toggleGridBtn.addEventListener('click', function () {
+        gridVisible = !gridVisible;
+        logoStages.forEach(function (stage) {
+          stage.classList.toggle('show-grid', gridVisible);
+        });
+        toggleGridBtn.setAttribute('aria-pressed', gridVisible ? 'true' : 'false');
+        toggleGridBtn.lastChild.textContent = gridVisible ? ' Clearspace Guides: ON' : ' Clearspace Guides: OFF';
+      });
+
+      // --- Share & Data Room Actions ---
+      copyDeckLinkBtn.addEventListener('click', function () {
+        var url = window.location.href || 'https://atelier.design/seed-2026';
+        copyText(url, 'Deck link copied to clipboard', '#60A5FA');
+      });
+
+      requestDataroomBtn.addEventListener('click', function () {
+        copyText('ATELIER-SEED-2026-VIP', 'Copied Data Room Key: ATELIER-SEED-2026-VIP', '#FDE68A');
+      });
+    })();
+  </script>
+</body>
+</html>
