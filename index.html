@@ -2077,10 +2077,10 @@
       <div class="container">
         <div class="pricing-header-row reveal">
           <div class="section-header">
-            <div class="mono-label">Transparent Pricing</div>
-            <h2 class="section-title">Fixed-scope sprints built for <span class="serif-accent">clarity.</span></h2>
+            <div class="mono-label">Tailored Plans · 6 Audiences</div>
+            <h2 class="section-title">Fixed-scope plans built for <span class="serif-accent">your craft.</span></h2>
             <p class="section-subtitle">
-              No hidden retainers or hourly surprises. Start every engagement with a 50% milestone kickoff deposit.
+              Choose your track—from businesses and SaaS founders to content creators and audio artists. Every plan includes 50/50 milestone protection.
             </p>
           </div>
 
@@ -2090,71 +2090,16 @@
           </div>
         </div>
 
-        <div class="pricing-grid reveal">
-          <!-- Tier 1 -->
-          <article class="card price-card">
-            <div>
-              <div class="tier-name">Starter Sprint</div>
-              <div class="tier-turnaround">3–5 DAYS DELIVERY</div>
-              <div class="tier-price-row">
-                <span class="tier-price" id="price-starter">$149</span>
-              </div>
-              <div class="tier-deposit" id="deposit-starter">50% kickoff deposit: $74.50</div>
-              <p class="tier-summary">Landing page, UI revamp, automation flow, or 3-pack motion/brand kit.</p>
-              <ul class="tier-features">
-                <li>High-converting landing page or UI overhaul</li>
-                <li>OR custom AI / Zapier workflow automation</li>
-                <li>OR 3-pack brand identity &amp; motion kit</li>
-                <li>Responsive QA &amp; production handoff</li>
-                <li>Direct Slack / WhatsApp sprint lead</li>
-              </ul>
-            </div>
-            <button type="button" class="btn-tier outline" data-checkout="starter">Start Starter Sprint →</button>
-          </article>
-
-          <!-- Tier 2 -->
-          <article class="card price-card featured">
-            <span class="popular-tag">Most Popular</span>
-            <div>
-              <div class="tier-name">Growth Engine</div>
-              <div class="tier-turnaround">7–10 DAYS DELIVERY</div>
-              <div class="tier-price-row">
-                <span class="tier-price" id="price-growth">$399</span>
-              </div>
-              <div class="tier-deposit" id="deposit-growth">50% kickoff deposit: $199.50</div>
-              <p class="tier-summary">Full business website/web app + AI chatbot + CRM &amp; growth launch kit.</p>
-              <ul class="tier-features">
-                <li>Multi-page custom website or full web app</li>
-                <li>24/7 trained AI sales &amp; support concierge</li>
-                <li>CRM pipeline, lead capture &amp; email automation</li>
-                <li>Technical SEO + launch creative assets</li>
-                <li>30 days post-launch priority support</li>
-              </ul>
-            </div>
-            <button type="button" class="btn-tier primary" data-checkout="growth">Start Growth Engine →</button>
-          </article>
-
-          <!-- Tier 3 -->
-          <article class="card price-card">
-            <div>
-              <div class="tier-name">Full App / SaaS Pod</div>
-              <div class="tier-turnaround">14–21 DAYS DELIVERY</div>
-              <div class="tier-price-row">
-                <span class="tier-price" id="price-saas">$899</span>
-              </div>
-              <div class="tier-deposit" id="deposit-saas">50% kickoff deposit: $449.50</div>
-              <p class="tier-summary">Native Android/iOS or full-stack SaaS + AI agents + security audit + launch media.</p>
-              <ul class="tier-features">
-                <li>Full-stack SaaS or iOS/Android application</li>
-                <li>Custom autonomous AI agents &amp; API backend</li>
-                <li>Security hardening &amp; cloud deployment</li>
-                <li>Product launch film, 3D visuals &amp; brand kit</li>
-                <li>Full IP transfer &amp; source ownership</li>
-              </ul>
-            </div>
-            <button type="button" class="btn-tier outline" data-checkout="saas">Start Full Pod →</button>
-          </article>
+        <div class="division-tabs reveal" id="audience-tabs" role="tablist" aria-label="Audience plans" style="margin-bottom: 28px;">
+          <button type="button" class="div-tab active" data-audience="business">Businesses</button>
+          <button type="button" class="div-tab" data-audience="creators">Content Creators</button>
+          <button type="button" class="div-tab" data-audience="audio">Sound Mixing &amp; Mastering</button>
+          <button type="button" class="div-tab" data-audience="saas">Apps &amp; SaaS</button>
+          <button type="button" class="div-tab" data-audience="ai">AI &amp; Automation</button>
+          <button type="button" class="div-tab" data-audience="motion">3D &amp; Motion</button>
         </div>
+
+        <div class="pricing-grid reveal" id="pricing-grid"></div>
 
         <!-- 50/50 Milestone Protection Strip -->
         <div class="card milestone-strip reveal">
@@ -2811,11 +2756,115 @@
         { id: '30', div: 'Strategy & Ops', name: 'Fractional CTO & Scale Advisory', desc: 'Ongoing executive engineering leadership, hiring reviews, and architecture governance.', timeline: 'Monthly' }
       ];
 
-      const PRICING = {
-        starter: { name: 'Starter Sprint', usd: 149, bdt: 17900, turnaround: '3–5 days' },
-        growth: { name: 'Growth Engine', usd: 399, bdt: 47900, turnaround: '7–10 days' },
-        saas: { name: 'Full App / SaaS Pod', usd: 899, bdt: 107900, turnaround: '14–21 days' }
+      const AUDIENCE_PLANS = {
+        business: [
+          {
+            key: 'biz-starter', name: 'Business Starter', usd: 149, bdt: 17900, turnaround: '3–5 DAYS DELIVERY', featured: false,
+            summary: 'High-converting landing page, UI refresh, or lead-capture funnel for growing businesses.',
+            features: ['Custom responsive landing page or revamp', 'Direct WhatsApp, booking & lead capture', 'Brand typography & clean visual polish', 'Speed optimization & live hosting setup', 'Direct Slack / WhatsApp sprint lead']
+          },
+          {
+            key: 'biz-growth', name: 'Business Growth Engine', usd: 399, bdt: 47900, turnaround: '7–10 DAYS DELIVERY', featured: true,
+            summary: 'Complete multi-page business site + 24/7 AI sales concierge + CRM & SEO launch kit.',
+            features: ['Multi-page custom website or storefront', '24/7 trained AI sales & support chatbot', 'CRM pipeline & automated email follow-ups', 'Technical SEO + social launch creatives', '30 days post-launch priority support']
+          },
+          {
+            key: 'biz-scale', name: 'Complete Business Pod', usd: 899, bdt: 107900, turnaround: '14–21 DAYS DELIVERY', featured: false,
+            summary: 'Full web/mobile ecosystem, AI operations, security hardening, and commercial media.',
+            features: ['Full-stack web platform or mobile app', 'Custom AI agents & workflow automation', 'Security audit & cloud auto-scaling', 'Brand kit + commercial explainer video', 'Full IP transfer & source ownership']
+          }
+        ],
+        creators: [
+          {
+            key: 'cr-starter', name: 'Creator Sprint', usd: 79, bdt: 9500, turnaround: '2–4 DAYS DELIVERY', featured: false,
+            summary: 'High-retention editing & thumbnail pack built to boost watch time and CTR immediately.',
+            features: ['5 viral Reels/Shorts OR 2 YouTube videos', '3 high-CTR custom thumbnails (A/B ready)', 'Dynamic captions, pacing & sound FX', 'Hook optimization & retention cut', 'Delivered in 4K / 1080p ready to post']
+          },
+          {
+            key: 'cr-growth', name: 'Creator Growth Pack', usd: 249, bdt: 29900, turnaround: '7–14 DAYS / MONTHLY', featured: true,
+            summary: 'Consistent multi-platform content engine with scripting, editing, thumbnails & YouTube SEO.',
+            features: ['12 short-form Reels/Shorts + 4 long-form edits', 'Custom thumbnail suite & title/SEO pack', 'Script & hook structuring for retention', 'Clean audio mastering & color grading', 'Dedicated creator producer on WhatsApp']
+          },
+          {
+            key: 'cr-studio', name: 'Full Channel Studio', usd: 599, bdt: 71900, turnaround: 'MONTHLY PRODUCTION POD', featured: false,
+            summary: 'Your complete off-camera production team: scripting, motion graphics, editing & sponsor kit.',
+            features: ['25+ Reels/Shorts + 8 flagship YouTube edits', 'Custom 2D/3D motion graphics & intro kit', 'Full channel SEO, analytics & posting ops', 'Creator portfolio / merch landing page', 'Priority 24–48h express turnaround']
+          }
+        ],
+        audio: [
+          {
+            key: 'aud-single', name: 'Single Track / Episode', usd: 49, bdt: 5900, turnaround: '24–48 HOURS DELIVERY', featured: false,
+            summary: 'Release-ready vocal/song mixing & mastering or crystal-clear podcast cleanup.',
+            features: ['Full vocal tuning, EQ, compression & balance', 'Noise, room reverb & breath removal', 'Streaming-loudness master (-14 LUFS / club)', 'WAV 24-bit + 320kbps MP3 deliverables', '2 precision revision rounds included']
+          },
+          {
+            key: 'aud-ep', name: 'EP / 4-Episode Bundle', usd: 149, bdt: 17900, turnaround: '3–5 DAYS DELIVERY', featured: true,
+            summary: 'Cohesive sonic polish for a 4-track EP, 4 podcast episodes, or commercial ad campaign.',
+            features: ['Up to 4 full tracks or podcast episodes', 'Multi-track stem mixing & analog-warm master', 'Custom transitions, jingles & SFX polish', 'Consistent loudness across Spotify/YouTube', 'Instrumental + acapella + mastered stems']
+          },
+          {
+            key: 'aud-album', name: 'Album / Sonic Brand Pod', usd: 349, bdt: 41900, turnaround: '7–10 DAYS DELIVERY', featured: false,
+            summary: 'Full 10-track album mastering, custom brand sonic identity, or monthly podcast post-production.',
+            features: ['Up to 10 tracks or monthly podcast suite', 'Bespoke sonic logo, UI sounds & scoring', 'Dolby/Apple Digital & Spotify-ready masters', 'Dedicated senior audio engineer direct line', 'Unlimited polish until release sign-off']
+          }
+        ],
+        saas: [
+          {
+            key: 'saas-mvp', name: 'MVP Prototype & UI', usd: 299, bdt: 35900, turnaround: '5–8 DAYS DELIVERY', featured: false,
+            summary: 'Investor-ready Figma product system, interactive prototype, and technical architecture.',
+            features: ['Complete UI/UX flows & design system', 'Clickable investor / user-testing prototype', 'Database ERD, API & billing blueprint', 'Landing page with waitlist & analytics', 'Ready-to-code engineering handoff']
+          },
+          {
+            key: 'saas-app', name: 'Native App / SaaS Launch', usd: 699, bdt: 83900, turnaround: '12–18 DAYS DELIVERY', featured: true,
+            summary: 'Production Flutter Android/iOS app or full-stack SaaS with auth, billing & cloud deploy.',
+            features: ['Flutter mobile app OR Next.js/Node SaaS', 'Auth, role permissions & Stripe billing', 'Admin dashboard & real-time database', 'Automated QA + Play Store / cloud deploy', 'Full GitHub repository & IP ownership']
+          },
+          {
+            key: 'saas-ent', name: 'Enterprise Product Pod', usd: 1499, bdt: 179900, turnaround: '21–30 DAYS DELIVERY', featured: false,
+            summary: 'Web + mobile ecosystem with embedded AI agents, OWASP security audit & launch film.',
+            features: ['Web SaaS + native iOS & Android apps', 'Embedded AI copilot & custom RAG pipelines', 'Penetration testing & cloud hardening', '60s product launch film & 3D hero visuals', '45 days dedicated post-launch SLA']
+          }
+        ],
+        ai: [
+          {
+            key: 'ai-flow', name: 'Workflow Automation', usd: 149, bdt: 17900, turnaround: '2–4 DAYS DELIVERY', featured: false,
+            summary: 'Eliminate repetitive manual tasks across CRM, email, Sheets, Slack, WhatsApp & Telegram.',
+            features: ['Up to 3 automated end-to-end workflows', 'Zapier, Make, n8n, or custom Python scripts', 'Error alerting & webhook reliability guards', 'Clean documentation & team walkthrough', 'Instant ROI in saved weekly hours']
+          },
+          {
+            key: 'ai-agent', name: '24/7 AI Sales & RAG Agent', usd: 399, bdt: 47900, turnaround: '5–8 DAYS DELIVERY', featured: true,
+            summary: 'Custom AI concierge trained on your business docs—qualifies leads & books calls 24/7.',
+            features: ['Web, WhatsApp, or Telegram AI agent', 'Trained on your PDFs, catalog & FAQs (RAG)', 'Auto-qualifies leads & syncs directly to CRM', 'Human handoff alerts & transcript dashboard', '30 days prompt tuning & monitoring']
+          },
+          {
+            key: 'ai-suite', name: 'Autonomous AI Operations', usd: 799, bdt: 95900, turnaround: '10–14 DAYS DELIVERY', featured: false,
+            summary: 'Multi-agent AI workforce integrated into your internal tools, BI dashboards & APIs.',
+            features: ['Multi-agent orchestration with tool access', 'Private self-hosted or cloud LLM routing', 'Live executive KPI & automation dashboard', 'Security guardrails & audit logging', 'Full source ownership & team training']
+          }
+        ],
+        motion: [
+          {
+            key: 'mot-pack', name: 'Brand & Social Visual Kit', usd: 129, bdt: 15500, turnaround: '3–5 DAYS DELIVERY', featured: false,
+            summary: 'Logo refresh, high-impact ad posters, banners, and clean motion social templates.',
+            features: ['Logo suite & color/typography brand sheet', '5 high-converting social banners & posters', '2 animated promo loops for Reels/Ads', 'Editable source files (Figma/PSD/MP4)', 'Fast 2-round revision workflow']
+          },
+          {
+            key: 'mot-film', name: 'Explainer & 3D Product Film', usd: 349, bdt: 41900, turnaround: '6–10 DAYS DELIVERY', featured: true,
+            summary: 'Studio-grade 30–60s animated explainer, 3D product render reel, or SaaS launch video.',
+            features: ['Script, storyboard & art direction', 'Smooth 2D/3D animation or UI motion design', 'Pro voiceover + custom sound design & mix', '16:9 widescreen + 9:16 vertical cuts', 'Commercial rights & 4K master delivery']
+          },
+          {
+            key: 'mot-webgl', name: 'Flagship 3D / WebGL World', usd: 749, bdt: 89900, turnaround: '10–16 DAYS DELIVERY', featured: false,
+            summary: 'Interactive Three.js 3D product experience paired with a full commercial launch campaign.',
+            features: ['Custom Three.js / WebGL interactive showcase', 'Photorealistic 3D product models & lighting', 'Flagship launch film + 5 social ad cuts', '60fps desktop & mobile optimization', 'Full source code & 3D asset delivery']
+          }
+        ]
       };
+
+      const PRICING = {};
+      Object.values(AUDIENCE_PLANS).forEach((plans) => {
+        plans.forEach((p) => { PRICING[p.key] = p; });
+      });
 
       const METHOD_NOTES = {
         'Stripe / Card': 'Secure international Visa, Mastercard, or Amex checkout via Stripe invoice link issued immediately upon confirmation.',
@@ -2828,10 +2877,11 @@
 
       /* ================= 3. STATE & HELPERS ================= */
       let activeCurrency = 'USD';
+      let activeAudience = 'business';
       let activeScenario = 'complete';
       let activeStep = 0;
       let activeDivision = 'Engineering';
-      let activeCheckoutTier = 'growth';
+      let activeCheckoutTier = 'biz-growth';
       let activePaymentMethod = 'Stripe / Card';
 
       function formatMoney(usd, bdt, curr, isHalf) {
@@ -3025,17 +3075,49 @@
       serviceSearch.addEventListener('input', renderServices);
 
       /* ================= 8. PRICING & 50/50 CHECKOUT MODAL ================= */
+      const pricingGrid = document.getElementById('pricing-grid');
+
       function renderPricing() {
-        ['starter', 'growth', 'saas'].forEach((key) => {
-          const t = PRICING[key];
-          document.getElementById('price-' + key).textContent = formatMoney(t.usd, t.bdt, activeCurrency, false);
-          document.getElementById('deposit-' + key).textContent =
-            '50% kickoff deposit: ' + formatMoney(t.usd, t.bdt, activeCurrency, true);
+        const plans = AUDIENCE_PLANS[activeAudience] || AUDIENCE_PLANS.business;
+        pricingGrid.innerHTML = plans
+          .map((t) => {
+            const priceText = formatMoney(t.usd, t.bdt, activeCurrency, false);
+            const depText = formatMoney(t.usd, t.bdt, activeCurrency, true);
+            const featHtml = t.features.map((f) => '<li>' + f + '</li>').join('');
+            return (
+              '<article class="card price-card' + (t.featured ? ' featured' : '') + '">' +
+                (t.featured ? '<span class="popular-tag">Most Popular</span>' : '') +
+                '<div>' +
+                  '<div class="tier-name">' + t.name + '</div>' +
+                  '<div class="tier-turnaround">' + t.turnaround + '</div>' +
+                  '<div class="tier-price-row"><span class="tier-price">' + priceText + '</span></div>' +
+                  '<div class="tier-deposit">50% kickoff deposit: ' + depText + '</div>' +
+                  '<p class="tier-summary">' + t.summary + '</p>' +
+                  '<ul class="tier-features">' + featHtml + '</ul>' +
+                '</div>' +
+                '<button type="button" class="btn-tier ' + (t.featured ? 'primary' : 'outline') + '" data-checkout="' + t.key + '">Start ' + t.name + ' →</button>' +
+              '</article>'
+            );
+          })
+          .join('');
+
+        pricingGrid.querySelectorAll('[data-checkout]').forEach((btn) => {
+          btn.addEventListener('click', () => openCheckout(btn.getAttribute('data-checkout')));
         });
+
         if (document.getElementById('checkout-modal').classList.contains('open')) {
           updateCheckoutDisplay();
         }
       }
+
+      document.querySelectorAll('#audience-tabs .div-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('#audience-tabs .div-tab').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          activeAudience = tab.getAttribute('data-audience');
+          renderPricing();
+        });
+      });
 
       document.querySelectorAll('.curr-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -3050,7 +3132,7 @@
       const checkoutReceipt = document.getElementById('checkout-receipt');
 
       function updateCheckoutDisplay() {
-        const tier = PRICING[activeCheckoutTier];
+        const tier = PRICING[activeCheckoutTier] || AUDIENCE_PLANS.business[1];
         document.getElementById('checkout-modal-title').textContent = tier.name + ' — 50/50 Kickoff';
         document.getElementById('checkout-modal-sub').textContent =
           'Estimated delivery: ' + tier.turnaround + ' · 50% deposit locks your dedicated pod.';
@@ -3068,10 +3150,6 @@
       function closeCheckout() {
         checkoutModal.classList.remove('open');
       }
-
-      document.querySelectorAll('[data-checkout]').forEach((btn) => {
-        btn.addEventListener('click', () => openCheckout(btn.getAttribute('data-checkout')));
-      });
 
       document.getElementById('checkout-close').addEventListener('click', closeCheckout);
       checkoutModal.addEventListener('click', (e) => {
