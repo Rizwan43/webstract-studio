@@ -513,7 +513,6 @@
           <div class="screen" id="video-stage" role="button" tabindex="0" aria-label="Toggle video playback">
             <video
               id="vid"
-              src="../../assets/Webstract_Commercial_Ad.mp4?v=2"
               poster="../../assets/work_commercial_ad_v2.jpg"
               playsinline
               preload="auto"
@@ -663,7 +662,32 @@
       const ICON_VOL_ON = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>';
       const ICON_VOL_MUTE = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
 
+      const VIDEO_URL = '../../assets/Webstract_Commercial_Ad.mp4?v=4';
       let isDragging = false;
+      let videoReady = false;
+
+      // Download full ~1.1MB MP4 into local memory Blob so GitHub Pages range requests can NEVER stall or buffer mid-play
+      (async function preloadVideoBlob() {
+        if (window.location.protocol === 'file:') {
+          vid.src = VIDEO_URL;
+          videoReady = true;
+          return;
+        }
+        try {
+          playLabel.textContent = 'Loading Ad...';
+          const resp = await fetch(VIDEO_URL, { cache: 'force-cache' });
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const blob = await resp.blob();
+          vid.src = URL.createObjectURL(blob);
+          vid.load();
+          videoReady = true;
+          syncPlayUI();
+        } catch (err) {
+          vid.src = VIDEO_URL;
+          videoReady = true;
+          syncPlayUI();
+        }
+      })();
 
       function fmtTime(sec) {
         const safe = Number.isFinite(sec) && sec >= 0 ? sec : 0;
