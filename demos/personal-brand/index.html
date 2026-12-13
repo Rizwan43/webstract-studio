@@ -1,0 +1,2200 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VANCE — Alexander Vance | AI Systems Architect, Keynote Speaker & Venture Advisor</title>
+  <meta name="description" content="Alexander Vance — AI Systems Architect, Keynote Speaker & Venture Advisor. Essays, global keynotes, venture thesis, and executive advisory." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-obsidian: #06070A;
+      --bg-elevated: #0E1016;
+      --bg-surface: #13161F;
+      --bg-surface-hover: #181C27;
+      --champagne: #FDE68A;
+      --champagne-muted: #D4B96A;
+      --champagne-dim: rgba(253, 230, 138, 0.14);
+      --champagne-glow: rgba(253, 230, 138, 0.06);
+      --text-primary: #F4F3EF;
+      --text-secondary: #A1A5B0;
+      --text-muted: #676B78;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --border-gold: rgba(253, 230, 138, 0.28);
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --max-w: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle editorial film grain & ambient top glow */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 75% 45% at 50% -10%, rgba(253, 230, 138, 0.07), transparent 70%),
+        radial-gradient(ellipse 40% 35% at 85% 20%, rgba(253, 230, 138, 0.035), transparent 65%);
+    }
+
+    ::selection {
+      background: rgba(253, 230, 138, 0.24);
+      color: var(--champagne);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Layout Utilities */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 48px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .mono-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .mono-gold {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .serif-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .serif {
+      font-family: var(--font-serif);
+      font-weight: 400;
+    }
+
+    .divider-line {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, var(--border-hairline) 12%, var(--border-hairline) 88%, transparent);
+    }
+
+    /* Navigation */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      background: rgba(6, 7, 10, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background 0.3s ease;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand-word {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      letter-spacing: 0.12em;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .brand-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--champagne);
+      display: inline-block;
+      transform: translateY(-2px);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(14, 16, 22, 0.8);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .status-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--champagne);
+      box-shadow: 0 0 10px rgba(253, 230, 138, 0.75);
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      padding: 13px 24px;
+      border-radius: 2px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.3s var(--ease-out-expo);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--champagne);
+      color: #06070A;
+      border-color: var(--champagne);
+    }
+
+    .btn-primary:hover {
+      background: #FFF0B3;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(253, 230, 138, 0.18);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--champagne);
+      color: var(--champagne);
+      background: var(--champagne-glow);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 12px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 148px 0 84px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: clamp(36px, 5vw, 76px);
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow-rule {
+      width: 34px;
+      height: 1px;
+      background: var(--champagne);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(54px, 6.8vw, 96px);
+      font-weight: 400;
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+    }
+
+    .hero-title .italic-accent {
+      font-style: italic;
+      color: var(--champagne);
+      display: block;
+    }
+
+    .hero-role {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--champagne-muted);
+      margin-bottom: 22px;
+    }
+
+    .hero-lede {
+      font-size: clamp(16px, 1.35vw, 19px);
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin-bottom: 38px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 52px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      padding-top: 30px;
+      border-top: 1px solid var(--border-hairline);
+      max-width: 560px;
+    }
+
+    .metric-val {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      line-height: 1.05;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .metric-val span {
+      color: var(--champagne);
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Editorial Portrait Dossier Card */
+    .portrait-frame {
+      position: relative;
+      background: linear-gradient(165deg, #131620 0%, #090B10 62%, #06070A 100%);
+      border: 1px solid var(--border-hairline);
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px;
+      box-shadow: 0 40px 90px rgba(0, 0, 0, 0.65);
+    }
+
+    .portrait-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 65% 28%, rgba(253, 230, 138, 0.14), transparent 52%),
+        linear-gradient(180deg, transparent 40%, rgba(6, 7, 10, 0.92) 100%);
+      pointer-events: none;
+    }
+
+    .portrait-artwork {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    .portrait-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .portrait-bottom {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 18px;
+    }
+
+    .portrait-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 23px;
+      line-height: 1.25;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .portrait-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Authority Press Strip */
+    .press-strip {
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(14, 16, 22, 0.55);
+      padding: 28px 0;
+    }
+
+    .press-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .press-logos {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1;
+      gap: clamp(20px, 4vw, 56px);
+      flex-wrap: wrap;
+    }
+
+    .press-item {
+      color: var(--text-muted);
+      transition: color 0.3s ease;
+      user-select: none;
+      letter-spacing: 0.18em;
+    }
+
+    .press-item:hover {
+      color: var(--champagne);
+    }
+
+    .press-forbes {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      letter-spacing: 0.08em;
+    }
+
+    .press-tc {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+    }
+
+    .press-fc {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 22px;
+      letter-spacing: 0.14em;
+    }
+
+    .press-wired {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      letter-spacing: 0.34em;
+    }
+
+    .press-bloomberg {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.2em;
+    }
+
+    /* Section Header */
+    .section-block {
+      padding: clamp(76px, 9vw, 124px) 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 28px;
+      margin-bottom: 52px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 4.5vw, 58px);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      margin-top: 12px;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--champagne);
+    }
+
+    .section-desc {
+      max-width: 420px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      font-weight: 300;
+    }
+
+    /* Executive Thesis / Pillars */
+    .thesis-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--border-hairline);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .thesis-card {
+      background: var(--bg-elevated);
+      padding: 36px 32px;
+      transition: background 0.35s ease;
+    }
+
+    .thesis-card:hover {
+      background: var(--bg-surface);
+    }
+
+    .thesis-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--champagne);
+      letter-spacing: 0.16em;
+      margin-bottom: 24px;
+      display: block;
+    }
+
+    .thesis-card h3 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      color: var(--text-primary);
+    }
+
+    .thesis-card p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      font-weight: 300;
+    }
+
+    /* Filterable Media & Essays Switcher */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      padding: 9px 18px;
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--champagne-dim);
+      border-color: var(--border-gold);
+      color: var(--champagne);
+    }
+
+    .filter-count {
+      font-size: 10px;
+      opacity: 0.7;
+    }
+
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .editorial-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      padding: 30px 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.35s var(--ease-out-expo), border-color 0.35s ease, background 0.35s ease;
+      min-height: 305px;
+    }
+
+    .editorial-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-gold);
+      background: var(--bg-surface);
+    }
+
+    .editorial-card:focus-visible {
+      outline: 1px solid var(--champagne);
+      outline-offset: 2px;
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .card-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border: 1px solid var(--border-hairline);
+      color: var(--champagne);
+      background: rgba(253, 230, 138, 0.05);
+    }
+
+    .card-date {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.14;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      transition: color 0.25s ease;
+    }
+
+    .editorial-card:hover .card-title {
+      color: var(--champagne);
+    }
+
+    .card-excerpt {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      font-weight: 300;
+      margin-bottom: 26px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .card-read-link {
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .editorial-card:hover .card-read-link {
+      color: var(--champagne);
+      transform: translateX(3px);
+    }
+
+    /* Interactive Speaking & Advisory Booking Section */
+    .booking-shell {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .booking-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      padding: clamp(28px, 4vw, 44px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tier-selector {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 26px 0 30px;
+    }
+
+    .tier-btn {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-hairline);
+      padding: 16px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tier-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .tier-btn.active {
+      border-color: var(--champagne);
+      background: rgba(253, 230, 138, 0.06);
+    }
+
+    .tier-btn-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .tier-btn.active .tier-btn-name {
+      color: var(--champagne);
+    }
+
+    .tier-btn-price {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .tier-detail-box {
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 26px;
+    }
+
+    .tier-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tier-price-big {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      line-height: 1;
+      color: var(--champagne);
+    }
+
+    .tier-cadence {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .tier-summary {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 300;
+      margin-bottom: 24px;
+      line-height: 1.65;
+    }
+
+    .tier-deliverables {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .tier-deliverables li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+
+    .gold-dash {
+      color: var(--champagne);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .tier-footnote {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Inquiry Form */
+    .form-grid {
+      display: grid;
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .field-input, .field-textarea, .field-select {
+      width: 100%;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-hairline);
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--text-primary);
+      border-radius: 2px;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .field-input:focus, .field-textarea:focus, .field-select:focus {
+      border-color: var(--champagne);
+    }
+
+    .field-textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .confirmation-panel {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      padding: 28px;
+      border: 1px solid var(--border-gold);
+      background: rgba(253, 230, 138, 0.04);
+      margin-top: 20px;
+    }
+
+    .confirmation-panel.visible {
+      display: flex;
+      animation: fadeSlideUp 0.45s var(--ease-out-expo);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Private Newsletter Capture */
+    .dispatch-band {
+      background: linear-gradient(135deg, #0E1016 0%, #090B10 100%);
+      border: 1px solid var(--border-hairline);
+      padding: clamp(36px, 5vw, 64px);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dispatch-band::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(253, 230, 138, 0.1), transparent 70%);
+      pointer-events: none;
+    }
+
+    .dispatch-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .dispatch-form .field-input {
+      flex: 1;
+    }
+
+    .dispatch-feedback {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      min-height: 18px;
+      color: var(--champagne);
+    }
+
+    /* Slide-Over Reader Modal */
+    .reader-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 4, 6, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .reader-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .reader-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(680px, 100vw);
+      z-index: 101;
+      background: #0B0D12;
+      border-left: 1px solid var(--border-strong);
+      transform: translateX(100%);
+      transition: transform 0.45s var(--ease-out-expo);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -30px 0 80px rgba(0, 0, 0, 0.8);
+    }
+
+    .reader-drawer.open {
+      transform: translateX(0);
+    }
+
+    .reader-progress-track {
+      height: 2px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      flex-shrink: 0;
+    }
+
+    .reader-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--champagne);
+      transition: width 0.1s linear;
+    }
+
+    .reader-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 32px;
+      border-bottom: 1px solid var(--border-hairline);
+      flex-shrink: 0;
+    }
+
+    .reader-close {
+      background: transparent;
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .reader-close:hover {
+      border-color: var(--champagne);
+      color: var(--champagne);
+    }
+
+    .reader-body {
+      overflow-y: auto;
+      padding: 36px 32px 64px;
+      flex: 1;
+    }
+
+    .reader-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .reader-title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4vw, 44px);
+      line-height: 1.08;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .reader-subtitle {
+      font-size: 16px;
+      color: var(--text-secondary);
+      font-weight: 300;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .takeaways-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-gold);
+      padding: 24px 26px;
+      margin-bottom: 34px;
+    }
+
+    .takeaways-box h4 {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 14px;
+    }
+
+    .takeaways-list {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+    }
+
+    .takeaways-list li {
+      display: flex;
+      gap: 12px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    .reader-prose p {
+      font-size: 15.5px;
+      line-height: 1.82;
+      color: #D2D5DD;
+      font-weight: 300;
+      margin-bottom: 22px;
+    }
+
+    .reader-pullquote {
+      border-left: 2px solid var(--champagne);
+      padding: 6px 0 6px 22px;
+      margin: 30px 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 26px;
+      line-height: 1.3;
+      color: var(--champagne);
+    }
+
+    .reader-actions-footer {
+      margin-top: 38px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      padding: 46px 0 56px;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--champagne);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .booking-shell,
+      .dispatch-band {
+        grid-template-columns: 1fr;
+      }
+
+      .editorial-grid,
+      .thesis-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .portrait-frame {
+        max-width: 460px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links,
+      .status-pill {
+        display: none;
+      }
+
+      .editorial-grid,
+      .thesis-grid,
+      .tier-selector,
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-metrics {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+
+      .dispatch-form {
+        flex-direction: column;
+      }
+
+      .reader-topbar,
+      .reader-body {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-mark" aria-label="VANCE Home">
+        <span class="brand-word">VANCE</span>
+        <span class="brand-dot" aria-hidden="true"></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#thesis">Thesis</a></li>
+        <li><a href="#archive">Journal &amp; Keynotes</a></li>
+        <li><a href="#advisory">Speaking &amp; Advisory</a></li>
+        <li><a href="#dispatch">Dispatch</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="status-pill" title="Speaking &amp; Advisory Calendar">
+          <span class="status-pulse" aria-hidden="true"></span>
+          <span>Q3 / Q4 Booking Open</span>
+        </div>
+        <a href="#advisory" class="btn btn-ghost btn-sm">Inquire</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-eyebrow">
+              <span class="eyebrow-rule" aria-hidden="true"></span>
+              <span class="mono-gold">San Francisco &middot; London &middot; Zurich</span>
+            </div>
+
+            <h1 class="hero-title">
+              ALEXANDER
+              <span class="italic-accent">Vance.</span>
+            </h1>
+
+            <p class="hero-role">AI Systems Architect, Keynote Speaker &amp; Venture Advisor</p>
+
+            <p class="hero-lede">
+              Architecting autonomous infrastructure for category-defining enterprises, advising frontier founders from seed to Series C, and speaking to global boards on the economics of machine intelligence.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#advisory" class="btn btn-primary">
+                <span>Book Keynote / Advisory</span>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11" stroke="currentColor" stroke-width="1.35" stroke-linecap="square"/>
+                </svg>
+              </a>
+              <button type="button" class="btn btn-ghost" id="heroReadLatestBtn">
+                <span>Read Latest Essay</span>
+              </button>
+            </div>
+
+            <div class="hero-metrics">
+              <div>
+                <div class="metric-val">$2.4<span>B+</span></div>
+                <div class="metric-label">Advised Enterprise Value</div>
+              </div>
+              <div>
+                <div class="metric-val">48<span>+</span></div>
+                <div class="metric-label">Global Keynotes</div>
+              </div>
+              <div>
+                <div class="metric-val">62<span>K</span></div>
+                <div class="metric-label">Dispatch Subscribers</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Architectural Editorial Portrait Frame -->
+          <div class="portrait-frame" aria-label="Alexander Vance Executive Dossier">
+            <svg class="portrait-artwork" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="goldAura" cx="62%" cy="32%" r="55%">
+                  <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.22" />
+                  <stop offset="55%" stop-color="#FDE68A" stop-opacity="0.04" />
+                  <stop offset="100%" stop-color="#06070A" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="silhouetteGrad" x1="200" y1="70" x2="200" y2="440" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.32" />
+                  <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.12" />
+                  <stop offset="100%" stop-color="#06070A" stop-opacity="0.02" />
+                </linearGradient>
+              </defs>
+              <rect width="400" height="500" fill="url(#goldAura)" />
+              <!-- Architectural grid lines -->
+              <line x1="80" y1="0" x2="80" y2="500" stroke="rgba(255,255,255,0.04)" />
+              <line x1="200" y1="0" x2="200" y2="500" stroke="rgba(255,255,255,0.05)" />
+              <line x1="320" y1="0" x2="320" y2="500" stroke="rgba(255,255,255,0.04)" />
+              <line x1="0" y1="140" x2="400" y2="140" stroke="rgba(255,255,255,0.04)" />
+              <line x1="0" y1="300" x2="400" y2="300" stroke="rgba(255,255,255,0.04)" />
+              <!-- Orbital geometric rings -->
+              <circle cx="200" cy="215" r="134" stroke="rgba(253,230,138,0.18)" stroke-width="0.75" />
+              <circle cx="200" cy="215" r="96" stroke="rgba(255,255,255,0.08)" stroke-width="0.75" stroke-dasharray="3 5" />
+              <!-- Minimalist chiaroscuro executive silhouette -->
+              <ellipse cx="200" cy="176" rx="44" ry="54" fill="url(#silhouetteGrad)" />
+              <path d="M104 378C108 296 146 254 200 254C254 254 292 296 296 378" fill="url(#silhouetteGrad)" />
+              <path d="M174 256L200 318L226 256" stroke="rgba(253,230,138,0.45)" stroke-width="1" />
+              <!-- Precision crosshairs -->
+              <path d="M194 215H206M200 209V221" stroke="#FDE68A" stroke-opacity="0.55" stroke-width="0.8" />
+            </svg>
+
+            <div class="portrait-top">
+              <span class="mono-label">DOSSIER NO. 017</span>
+              <span class="mono-gold">EST. 2016</span>
+            </div>
+
+            <div class="portrait-bottom">
+              <p class="portrait-quote">
+                &ldquo;The rarest competitive advantage in an age of infinite generation is architectural restraint.&rdquo;
+              </p>
+              <div class="portrait-meta">
+                <span>PRINCIPAL &middot; VANCE SYSTEMS</span>
+                <span>EDITION 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- As-Featured-In Authority Strip -->
+    <section class="press-strip" aria-label="Featured Publications">
+      <div class="container press-inner">
+        <span class="mono-label">As Featured In</span>
+        <div class="press-logos">
+          <span class="press-item press-forbes">FORBES</span>
+          <span class="press-item press-tc">TECHCRUNCH</span>
+          <span class="press-item press-fc">FAST COMPANY</span>
+          <span class="press-item press-wired">WIRED</span>
+          <span class="press-item press-bloomberg">BLOOMBERG</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Executive Thesis -->
+    <section class="section-block" id="thesis">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="mono-gold">01 &mdash; Operating Philosophy</span>
+            <h2 class="section-title">Precision Systems for the <em>Post-Interface</em> Era.</h2>
+          </div>
+          <p class="section-desc">
+            Most organizations bolt intelligence onto legacy workflows. True compounding advantage requires re-architecting decision loops from first principles.
+          </p>
+        </div>
+
+        <div class="thesis-grid">
+          <article class="thesis-card">
+            <span class="thesis-num">PRINCIPLE 01</span>
+            <h3>Sovereign AI Infrastructure</h3>
+            <p>
+              Designing deterministic evaluation harnesses, private model routing, and latency-critical agent topologies that survive enterprise audit and board scrutiny.
+            </p>
+          </article>
+
+          <article class="thesis-card">
+            <span class="thesis-num">PRINCIPLE 02</span>
+            <h3>Capital &amp; Founder Conviction</h3>
+            <p>
+              Backing technical founders building vertical systems of action across defense logistics, computational biology, and autonomous financial operations.
+            </p>
+          </article>
+
+          <article class="thesis-card">
+            <span class="thesis-num">PRINCIPLE 03</span>
+            <h3>Executive Clarity at Scale</h3>
+            <p>
+              Translating frontier research into boardroom strategy—equipping Fortune 500 leadership teams to allocate capital with signal rather than hype.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="divider-line"></div></div>
+
+    <!-- Interactive Media & Essays Switcher -->
+    <section class="section-block" id="archive">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="mono-gold">02 &mdash; Selected Works</span>
+            <h2 class="section-title">Keynotes, <em>Essays</em> &amp; Investments.</h2>
+          </div>
+          <p class="section-desc">
+            Select any entry below to open the executive reader with key takeaways, reading time, and full architectural notes.
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-tabs" role="tablist" aria-label="Filter archive by category">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+              All <span class="filter-count" id="count-all">09</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="keynotes" role="tab" aria-selected="false">
+              Keynotes <span class="filter-count" id="count-keynotes">03</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="essays" role="tab" aria-selected="false">
+              Essays <span class="filter-count" id="count-essays">03</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="investments" role="tab" aria-selected="false">
+              Investments <span class="filter-count" id="count-investments">03</span>
+            </button>
+          </div>
+          <span class="mono-label" id="archiveStatus">Showing 09 Selected Entries</span>
+        </div>
+
+        <div class="editorial-grid" id="editorialGrid">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="divider-line"></div></div>
+
+    <!-- Interactive Speaking & Advisory Booking -->
+    <section class="section-block" id="advisory">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="mono-gold">03 &mdash; Engagements</span>
+            <h2 class="section-title">Speaking &amp; <em>Advisory</em> Desk.</h2>
+          </div>
+          <p class="section-desc">
+            Select an engagement format to inspect fee structure, deliverables, and reserve dates directly with Alexander&rsquo;s office.
+          </p>
+        </div>
+
+        <div class="booking-shell">
+          <!-- Left: Live Fee / Format Selector -->
+          <div class="booking-card">
+            <div>
+              <span class="mono-label">Select Engagement Format</span>
+              <div class="tier-selector" role="radiogroup" aria-label="Engagement Format">
+                <button type="button" class="tier-btn active" data-tier="keynote" aria-checked="true" role="radio">
+                  <span class="tier-btn-name">Keynote Speech</span>
+                  <span class="tier-btn-price">$35,000</span>
+                </button>
+                <button type="button" class="tier-btn" data-tier="workshop" aria-checked="false" role="radio">
+                  <span class="tier-btn-name">Executive Workshop</span>
+                  <span class="tier-btn-price">$50,000</span>
+                </button>
+                <button type="button" class="tier-btn" data-tier="advisory" aria-checked="false" role="radio">
+                  <span class="tier-btn-name">1:1 Founder Advisory</span>
+                  <span class="tier-btn-price">$12,500 / mo</span>
+                </button>
+              </div>
+
+              <div class="tier-detail-box">
+                <div class="tier-price-row">
+                  <div class="tier-price-big" id="tierPrice">$35,000</div>
+                  <div class="tier-cadence" id="tierCadence">PER ENGAGEMENT &middot; GLOBAL</div>
+                </div>
+                <p class="tier-summary" id="tierSummary">
+                  A bespoke 45-minute mainstage address tailored to global conferences, institutional LP summits, and annual leadership offsites.
+                </p>
+                <ul class="tier-deliverables" id="tierDeliverables">
+                  <!-- Populated by JS -->
+                </ul>
+              </div>
+            </div>
+
+            <div class="tier-footnote">
+              <span id="tierLeadTime">LEAD TIME: 6&ndash;10 WEEKS</span>
+              <span id="tierAvailability">REMAINING SLOTS: 3 IN Q3</span>
+            </div>
+          </div>
+
+          <!-- Right: Direct Inquiry Form + Instant Confirmation -->
+          <div class="booking-card">
+            <div>
+              <span class="mono-gold">Direct Office Inquiry</span>
+              <h3 class="serif" style="font-size: 32px; margin-top: 8px; line-height: 1.1;">Request Availability</h3>
+              <p style="font-size: 13.5px; color: var(--text-secondary); margin-top: 8px; font-weight: 300;">
+                Every inquiry is reviewed personally by Alexander&rsquo;s chief of staff within 24 business hours.
+              </p>
+
+              <form id="bookingForm" class="form-grid" novalidate>
+                <input type="hidden" id="selectedFormatInput" value="Keynote Speech" />
+
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label class="field-label" for="inqName">Full Name</label>
+                    <input class="field-input" id="inqName" type="text" placeholder="Elena Rostova" required />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="inqOrg">Organization</label>
+                    <input class="field-input" id="inqOrg" type="text" placeholder="Meridian Capital" required />
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label class="field-label" for="inqEmail">Executive Email</label>
+                    <input class="field-input" id="inqEmail" type="email" placeholder="elena@meridian.vc" required />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="inqWindow">Target Window</label>
+                    <select class="field-select" id="inqWindow">
+                      <option value="Q3 2026">Q3 2026</option>
+                      <option value="Q4 2026">Q4 2026</option>
+                      <option value="Q1 2027">Q1 2027</option>
+                      <option value="Immediate / Flexible">Immediate / Flexible</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="inqBrief">Context &amp; Objectives</label>
+                  <textarea class="field-textarea" id="inqBrief" placeholder="Share audience profile, city/format, or advisory focus..." required></textarea>
+                </div>
+
+                <div id="bookingError" style="font-family: var(--font-mono); font-size: 11px; color: #FCA5A5; display: none;"></div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;" id="bookingSubmitBtn">
+                  <span>Submit Inquiry for Keynote Speech</span>
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11" stroke="currentColor" stroke-width="1.35" stroke-linecap="square"/>
+                  </svg>
+                </button>
+              </form>
+
+              <div class="confirmation-panel" id="bookingConfirmation" role="status" aria-live="polite">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="mono-gold">INQUIRY CONFIRMED</span>
+                  <span class="mono-label" id="confRefId">REF: VNC-2026-0000</span>
+                </div>
+                <h4 class="serif" style="font-size: 28px; line-height: 1.15;">Dossier received by Vance Office.</h4>
+                <p id="confMessage" style="font-size: 14px; color: var(--text-secondary); line-height: 1.65; font-weight: 300;"></p>
+                <div style="display:flex; gap: 12px; padding-top: 8px;">
+                  <button type="button" class="btn btn-ghost btn-sm" id="resetBookingBtn">Submit Another Inquiry</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Private Newsletter Capture -->
+    <section class="section-block" id="dispatch" style="padding-top: 20px;">
+      <div class="container">
+        <div class="dispatch-band">
+          <div>
+            <span class="mono-gold">04 &mdash; Private Dispatch</span>
+            <h2 class="section-title" style="margin-bottom: 14px;">The Vance <em>Dispatch.</em></h2>
+            <p style="font-size: 15px; color: var(--text-secondary); font-weight: 300; max-width: 500px; line-height: 1.7;">
+              One long-form architectural memorandum each month on autonomous systems, capital allocation, and executive leverage. Read privately by <span id="subscriberCount" style="color: var(--text-primary); font-weight: 500;">62,418</span> founders and general partners.
+            </p>
+          </div>
+
+          <div>
+            <form class="dispatch-form" id="newsletterForm" novalidate>
+              <label for="newsletterEmail" class="mono-label" style="position:absolute; width:1px; height:1px; overflow:hidden;">Email address</label>
+              <input type="email" id="newsletterEmail" class="field-input" placeholder="founder@company.com" required />
+              <button type="submit" class="btn btn-primary" id="newsletterBtn">Join Dispatch</button>
+            </form>
+            <div class="dispatch-feedback" id="newsletterFeedback" role="status" aria-live="polite">
+              Zero syndication. Unsubscribe with one click.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-mark" style="margin-bottom: 6px;">
+          <span class="brand-word" style="font-size: 22px;">VANCE</span>
+          <span class="brand-dot" aria-hidden="true"></span>
+        </div>
+        <div class="mono-label">&copy; 2026 Alexander Vance. All Rights Reserved.</div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#thesis">Thesis</a>
+        <a href="#archive">Essays</a>
+        <a href="#advisory">Advisory</a>
+        <a href="#dispatch">Dispatch</a>
+        <a href="mailto:office@alexandervance.io">office@alexandervance.io</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Reader Modal -->
+  <div class="reader-backdrop" id="readerBackdrop" aria-hidden="true"></div>
+  <aside class="reader-drawer" id="readerDrawer" role="dialog" aria-modal="true" aria-labelledby="readerTitle" aria-hidden="true">
+    <div class="reader-progress-track">
+      <div class="reader-progress-bar" id="readerProgressBar"></div>
+    </div>
+    <div class="reader-topbar">
+      <div style="display:flex; align-items:center; gap: 14px;">
+        <span class="mono-gold" id="readerCategory">ESSAY</span>
+        <span class="mono-label" id="readerTime">7 MIN READ</span>
+      </div>
+      <button type="button" class="reader-close" id="readerCloseBtn">Close [ESC]</button>
+    </div>
+    <div class="reader-body" id="readerScrollContainer">
+      <div class="reader-meta-row">
+        <span class="mono-label" id="readerDate">OCTOBER 2026</span>
+        <span class="mono-label">&middot;</span>
+        <span class="mono-label" id="readerVenue">THE VANCE DISPATCH</span>
+      </div>
+
+      <h2 class="reader-title" id="readerTitle"></h2>
+      <p class="reader-subtitle" id="readerSubtitle"></p>
+
+      <div class="takeaways-box">
+        <h4>Key Executive Takeaways</h4>
+        <ul class="takeaways-list" id="readerTakeaways"></ul>
+      </div>
+
+      <div class="reader-prose" id="readerProse"></div>
+
+      <div class="reader-actions-footer">
+        <button type="button" class="btn btn-ghost btn-sm" id="copyCitationBtn">Copy Executive Link</button>
+        <a href="#advisory" class="btn btn-primary btn-sm" id="readerInquireBtn">Discuss This Topic</a>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================================================================
+         1. EDITORIAL ARCHIVE DATA (Keynotes, Essays, Investments)
+      ================================================================ */
+      const ARCHIVE_ITEMS = [
+        {
+          id: 'post-interface-enterprise',
+          category: 'essays',
+          label: 'Essay',
+          date: 'OCT 2026',
+          venue: 'THE VANCE DISPATCH · ISSUE 44',
+          readingTime: '8 MIN READ',
+          title: 'The Architecture of the Post-Interface Enterprise',
+          excerpt: 'Why the next decade of software value shifts from dashboards designed for human clicking to deterministic agentic fabrics governed by policy.',
+          takeaways: [
+            'Enterprise SaaS seat-based pricing collapses as autonomous workflows replace manual UI orchestration.',
+            'Winning organizations treat evaluation harnesses and audit logs as first-class infrastructure rather than afterthoughts.',
+            'Design restraint becomes an executive metric: fewer surfaces, higher decision velocity, verifiable provenance.'
+          ],
+          pullquote: 'Software used to wait patiently for a human cursor. The next generation negotiates intent, verifies constraints, and settles outcomes in silence.',
+          body: [
+            'For thirty years, enterprise software followed a predictable geometry: a database at the bottom, business logic in the middle, and a dense lattice of forms and dashboards on top. Every workflow assumed a human operator acting as the glue between fragmented systems.',
+            'That assumption is now structurally obsolete. When language and reasoning models can inspect state, invoke verified tools, and reconcile exceptions across ERP, CRM, and treasury ledgers in milliseconds, the traditional graphical interface stops being the primary workspace and becomes an exception-handling cockpit.',
+            'Yet most Fortune 500 transformation programs still fail for a remarkably simple reason: they graft probabilistic models onto brittle legacy permissions without redesigning the underlying verification layer. Intelligence without deterministic guardrails produces impressive demos and unusable operations.',
+            'The enduring companies of the next decade will invert the stack. They will invest first in sovereign telemetry, strict policy-as-code boundaries, and replayable evaluation suites—then allow autonomous systems to execute ninety percent of routine operational volume with mathematical accountability.'
+          ]
+        },
+        {
+          id: 'davos-sovereign-compute',
+          category: 'keynotes',
+          label: 'Keynote',
+          date: 'SEP 2026',
+          venue: 'ZURICH GLOBAL AI FORUM · MAINSTAGE',
+          readingTime: '6 MIN BRIEF',
+          title: 'Sovereign Compute & Boardroom Capital Allocation',
+          excerpt: 'Opening keynote delivered to 1,400 institutional allocators and chief executives on separating durable infrastructure moats from transient model hype.',
+          takeaways: [
+            'Model weights depreciate rapidly; proprietary feedback loops and distribution telemetry compound.',
+            'Boards should audit AI spend by unit-cost per verified business outcome, not pilot headcount.',
+            'Hybrid inference architectures reduce enterprise dependency risk while cutting tail latency by 64%.'
+          ],
+          pullquote: 'Capital does not reward who adopts a frontier model first; it rewards who builds the cleanest institutional memory around it.',
+          body: [
+            'Delivered on the mainstage in Zurich to sovereign wealth directors, Fortune 100 board chairs, and infrastructure founders, this address examined the widening gap between AI capital expenditure and measurable operating margin.',
+            'Drawing on architectural audits across fourteen enterprise deployments, the keynote introduced the Three-Layer Sovereignty Matrix: distinguishing commodity token generation from defensible domain orchestration and regulated data governance.',
+            'Executive teams left with a concrete 90-day capital allocation rubric—identifying which internal initiatives merit custom model routing, which should remain API-abstracted, and where human-in-the-loop review protects asymmetric downside.'
+          ]
+        },
+        {
+          id: 'aether-defense-logistics',
+          category: 'investments',
+          label: 'Investment',
+          date: 'AUG 2026',
+          venue: 'SERIES A · LEAD ADVISOR & ANGEL',
+          readingTime: '4 MIN MEMO',
+          title: 'Aether Dynamics — Autonomous Supply Chain Routing',
+          excerpt: 'Early-stage backing and systems architecture advisory for real-time maritime and aerospace logistics resilience under adversarial disruption.',
+          takeaways: [
+            'Led seed advisory round alongside tier-one industrial funds; now deployed across 19 global port corridors.',
+            'Replaced 14-hour manual rerouting cycles with sub-second multi-constraint solver agents.',
+            'Demonstrated 3.8x net dollar retention within 18 months of initial enterprise contract.'
+          ],
+          pullquote: 'Physical logistics is the ultimate test of AI reliability: there is no undo button for a diverted cargo fleet.',
+          body: [
+            'Global supply chains operate on fragile, decades-old EDI messaging and spreadsheets that fracture the moment weather, geopolitical chokepoints, or customs bottlenecks collide.',
+            'I partnered with Aether Dynamics at the pre-product stage to architect their hybrid neuro-symbolic routing engine—combining large-scale constraint solvers with natural-language exception negotiation across freight forwarders.',
+            'Within eighteen months, Aether transitioned from a three-engineer research team in Zurich to mission-critical infrastructure protecting over $4.2B in annual transit volume.'
+          ]
+        },
+        {
+          id: 'economics-of-restraint',
+          category: 'essays',
+          label: 'Essay',
+          date: 'JUL 2026',
+          venue: 'THE VANCE DISPATCH · ISSUE 43',
+          readingTime: '7 MIN READ',
+          title: 'The Economics of Restraint in Product Architecture',
+          excerpt: 'In an era where generating features costs near zero, the discipline of saying no becomes the single highest-leverage act of leadership.',
+          takeaways: [
+            'Zero-marginal-cost code generation creates a hidden tax: exponential cognitive and maintenance debt.',
+            'Category leaders compete on taste, latency, and coherence—not feature surface area.',
+            'Great executive editors delete twice as many roadmap items as they approve.'
+          ],
+          pullquote: 'When anyone can manufacture complexity in an afternoon, simplicity becomes the ultimate luxury good.',
+          body: [
+            'Every technological wave lowers the cost of production while raising the cost of coherence. Today, small engineering teams can ship ten times the code volume of their predecessors—and accidentally construct products that feel ten times noisier.',
+            'Whether studying Dieter Rams, early Apple hardware, or modern linear software studios, the pattern is unmistakable: enduring brands treat every pixel, millisecond, and API parameter as scarce real estate.',
+            'In my advisory work with Series B founders, the highest-ROI intervention is rarely adding a new capability. It is stripping away three redundant workflows so the core value proposition feels effortless, instantaneous, and inevitable.'
+          ]
+        },
+        {
+          id: 'stanford-agent-reliability',
+          category: 'keynotes',
+          label: 'Keynote',
+          date: 'JUN 2026',
+          venue: 'STANFORD SYSTEMS SYMPOSIUM',
+          readingTime: '5 MIN BRIEF',
+          title: 'Deterministic Trust in Non-Deterministic Systems',
+          excerpt: 'Technical lecture on formal verification, shadow-mode rollouts, and zero-trust sandboxing for enterprise multi-agent architectures.',
+          takeaways: [
+            'Shadow-mode execution against historical production traces eliminates 90% of deployment regressions.',
+            'Every autonomous tool call requires scoped cryptographic capability tokens and immutable audit trails.',
+            'Latency budgets under 400ms fundamentally alter how executives trust real-time voice and decision copilots.'
+          ],
+          pullquote: 'Trust is not a prompt engineering problem; it is a systems engineering contract.',
+          body: [
+            'Presented to systems researchers and principal architects in Palo Alto, this lecture unpacked why naive agent loops stall in production environments where a 2% hallucination rate is unacceptable.',
+            'We walked through a production blueprint for verifiable state machines—constraining probabilistic reasoning inside strict typed schemas, automated rollback checkpoints, and deterministic policy engines.'
+          ]
+        },
+        {
+          id: 'veridian-bio-compute',
+          category: 'investments',
+          label: 'Investment',
+          date: 'MAY 2026',
+          venue: 'SEED · FOUNDING ADVISOR',
+          readingTime: '4 MIN MEMO',
+          title: 'Veridian Bio — Closed-Loop Wet Lab Synthesis',
+          excerpt: 'Investing in robotic assay orchestration that compresses molecular validation cycles from six weeks to forty-eight hours.',
+          takeaways: [
+            'Bridges computational protein design with automated physical validation in a single continuous loop.',
+            'Secured multi-year R&D partnerships with two top-ten European pharmaceutical leaders.',
+            'Proprietary negative-result dataset creates a compounding moat unreachable by software-only peers.'
+          ],
+          pullquote: 'The next generation of scientific breakthroughs belongs to teams that own both the silicon and the pipette.',
+          body: [
+            'While computational biology models have advanced dramatically, physical validation remains bottlenecked by manual lab scheduling and fragmented instrumentation.',
+            'Veridian Bio built an operating system for autonomous wet-lab cells—allowing research teams to express experimental hypotheses in code and receive calibrated empirical data within forty-eight hours.'
+          ]
+        },
+        {
+          id: 'executive-leverage-memo',
+          category: 'essays',
+          label: 'Essay',
+          date: 'APR 2026',
+          venue: 'THE VANCE DISPATCH · ISSUE 42',
+          readingTime: '6 MIN READ',
+          title: 'Memo to a Newly Minted Series B CEO',
+          excerpt: 'Six counterintuitive structural shifts required when scaling from founder-led improvisation to an enduring institutional machine.',
+          takeaways: [
+            'Replace status meetings with written six-page architectural narratives read in silence.',
+            'Hire functional leaders who have seen one stage ahead, not five stages ahead.',
+            'Protect four uninterrupted hours each week exclusively for first-principles product review.'
+          ],
+          pullquote: 'Your calendar is the most honest disclosure of your company strategy.',
+          body: [
+            'Between forty and one hundred fifty people, the habits that got a startup to product-market fit begin working against it. Verbal alignment fractures, decision latency creeps upward, and top engineers quietly lose context.',
+            'This memorandum outlines the exact operating cadence I install with founders navigating hypergrowth: crisp written memos, single-threaded owners, and brutal clarity on the three metrics that actually move enterprise value.'
+          ]
+        },
+        {
+          id: 'london-fintech-keynote',
+          category: 'keynotes',
+          label: 'Keynote',
+          date: 'MAR 2026',
+          venue: 'BLOOMBERG FUTURE OF FINANCE · LONDON',
+          readingTime: '5 MIN BRIEF',
+          title: 'Autonomous Treasury & Real-Time Risk Governance',
+          excerpt: 'Fireside keynote exploring how institutional treasuries deploy multi-agent liquidity monitoring without sacrificing regulatory transparency.',
+          takeaways: [
+            'Continuous liquidity stress-testing replaces quarterly static risk committees.',
+            'Explainable decision lineage is now a competitive advantage with European and UK regulators.',
+            'Human CFOs shift from reconciliation oversight to capital structure design.'
+          ],
+          pullquote: 'In institutional finance, speed without auditability is merely a faster way to fail.',
+          body: [
+            'Speaking alongside chief risk officers and central bank observers in London, this session detailed how modern treasury desks are adopting continuous autonomous surveillance across FX, counterparty exposure, and intraday liquidity.',
+            'The discussion centered on architectural auditability—ensuring every automated recommendation carries a cryptographically signed trail of source inputs and policy checks.'
+          ]
+        },
+        {
+          id: 'kestrel-treasury-os',
+          category: 'investments',
+          label: 'Investment',
+          date: 'FEB 2026',
+          venue: 'SERIES B · BOARD OBSERVER',
+          readingTime: '4 MIN MEMO',
+          title: 'Kestrel — Institutional Inference & Settlement Mesh',
+          excerpt: 'Advisory stake in ultra-low-latency compliance and settlement infrastructure serving cross-border fintechs across London, Singapore, and New York.',
+          takeaways: [
+            'Processes $1.8B+ in annualized verified settlement volume with 99.998% uptime.',
+            'Cut cross-border compliance review overhead by 78% via deterministic policy agents.',
+            'Expanded from UK FCA corridor into APAC institutional banking partners.'
+          ],
+          pullquote: 'Infrastructure that removes invisible friction quietly captures the highest margins in finance.',
+          body: [
+            'Cross-border financial institutions lose billions annually to fragmented compliance queues and brittle batch settlement windows.',
+            'Kestrel unified real-time regulatory screening with programmable settlement rails—turning a multi-day back-office bottleneck into an instant, regulator-ready API.'
+          ]
+        }
+      ];
+
+      /* ================================================================
+         2. BOOKING TIERS DATA
+      ================================================================ */
+      const BOOKING_TIERS = {
+        keynote: {
+          name: 'Keynote Speech',
+          price: '$35,000',
+          cadence: 'PER ENGAGEMENT · GLOBAL / VIRTUAL',
+          summary: 'A bespoke 45-minute mainstage address tailored to global conferences, institutional LP summits, and annual leadership offsites.',
+          deliverables: [
+            'Pre-event discovery call with executive producers & audience calibration',
+            'Custom 45-minute keynote deck with original systems research & visual craft',
+            'Moderated 20-minute fireside Q&A or VIP executive roundtable session',
+            'Post-event executive summary memorandum distributed to attendees'
+          ],
+          leadTime: 'LEAD TIME: 6–10 WEEKS',
+          availability: 'REMAINING SLOTS: 3 IN Q3'
+        },
+        workshop: {
+          name: 'Executive Workshop',
+          price: '$50,000',
+          cadence: 'HALF-DAY INTENSIVE · BOARD & C-SUITE',
+          summary: 'A confidential half-day architectural working session designed for boards and executive teams building a 12-month AI & systems roadmap.',
+          deliverables: [
+            'Pre-session confidential audit of current product, data, and AI initiatives',
+            '4-hour private off-the-record workshop (up to 16 senior executives)',
+            'Capital allocation rubric & deterministic governance blueprint',
+            '30-day follow-up review call with CTO / Chief Strategy Officer'
+          ],
+          leadTime: 'LEAD TIME: 4–8 WEEKS',
+          availability: 'REMAINING SLOTS: 2 IN Q3'
+        },
+        advisory: {
+          name: '1:1 Founder Advisory',
+          price: '$12,500',
+          cadence: 'PER MONTH · QUARTERLY RETAINER',
+          summary: 'Direct, high-conviction counsel for Series A–C founders and general partners navigating product architecture, executive hiring, and fundraising narrative.',
+          deliverables: [
+            'Bi-weekly 60-minute private strategy & architecture sessions with Alexander',
+            'Direct asynchronous voice & memo channel for high-stakes decisions',
+            'Board deck, Series B/C narrative, and technical diligence review',
+            'Warm introductions across tier-one LPs, enterprise buyers, and principal engineers'
+          ],
+          leadTime: 'ONBOARDING: SELECTIVE',
+          availability: 'CAPACITY: 1 SEAT OPEN'
+        }
+      };
+
+      /* ================================================================
+         3. RENDER EDITORIAL GRID & FILTERING
+      ================================================================ */
+      const editorialGrid = document.getElementById('editorialGrid');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const archiveStatus = document.getElementById('archiveStatus');
+
+      function formatTwoDigits(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function renderEditorialGrid(filter) {
+        const items = filter === 'all'
+          ? ARCHIVE_ITEMS
+          : ARCHIVE_ITEMS.filter(function (item) { return item.category === filter; });
+
+        archiveStatus.textContent = 'Showing ' + formatTwoDigits(items.length) + ' Selected ' + (items.length === 1 ? 'Entry' : 'Entries');
+        editorialGrid.innerHTML = '';
+
+        items.forEach(function (item) {
+          const card = document.createElement('article');
+          card.className = 'editorial-card';
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', 'Read ' + item.title);
+          card.dataset.id = item.id;
+
+          card.innerHTML =
+            '<div>' +
+              '<div class="card-top-meta">' +
+                '<span class="card-tag">' + item.label + '</span>' +
+                '<span class="card-date">' + item.date + '</span>' +
+              '</div>' +
+              '<h3 class="card-title">' + item.title + '</h3>' +
+              '<p class="card-excerpt">' + item.excerpt + '</p>' +
+            '</div>' +
+            '<div class="card-footer">' +
+              '<span>' + item.readingTime + '</span>' +
+              '<span class="card-read-link">Open Reader &rarr;</span>' +
+            '</div>';
+
+          card.addEventListener('click', function () {
+            openReader(item.id);
+          });
+
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openReader(item.id);
+            }
+          });
+
+          editorialGrid.appendChild(card);
+        });
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.dataset.filter;
+          filterButtons.forEach(function (b) {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          renderEditorialGrid(filter);
+        });
+      });
+
+      /* ================================================================
+         4. SLIDE-OVER READER MODAL
+      ================================================================ */
+      const readerBackdrop = document.getElementById('readerBackdrop');
+      const readerDrawer = document.getElementById('readerDrawer');
+      const readerCloseBtn = document.getElementById('readerCloseBtn');
+      const readerScrollContainer = document.getElementById('readerScrollContainer');
+      const readerProgressBar = document.getElementById('readerProgressBar');
+      const readerCategory = document.getElementById('readerCategory');
+      const readerTime = document.getElementById('readerTime');
+      const readerDate = document.getElementById('readerDate');
+      const readerVenue = document.getElementById('readerVenue');
+      const readerTitle = document.getElementById('readerTitle');
+      const readerSubtitle = document.getElementById('readerSubtitle');
+      const readerTakeaways = document.getElementById('readerTakeaways');
+      const readerProse = document.getElementById('readerProse');
+      const copyCitationBtn = document.getElementById('copyCitationBtn');
+      const readerInquireBtn = document.getElementById('readerInquireBtn');
+      const heroReadLatestBtn = document.getElementById('heroReadLatestBtn');
+
+      let activeItemId = null;
+
+      function openReader(itemId) {
+        const item = ARCHIVE_ITEMS.find(function (entry) { return entry.id === itemId; });
+        if (!item) return;
+
+        activeItemId = item.id;
+        readerCategory.textContent = item.label.toUpperCase();
+        readerTime.textContent = item.readingTime;
+        readerDate.textContent = item.date;
+        readerVenue.textContent = item.venue;
+        readerTitle.textContent = item.title;
+        readerSubtitle.textContent = item.excerpt;
+
+        readerTakeaways.innerHTML = item.takeaways.map(function (point, idx) {
+          return '<li><span class="gold-dash">0' + (idx + 1) + '</span><span>' + point + '</span></li>';
+        }).join('');
+
+        let proseHtml = '';
+        item.body.forEach(function (para, idx) {
+          proseHtml += '<p>' + para + '</p>';
+          if (idx === 1 && item.pullquote) {
+            proseHtml += '<blockquote class="reader-pullquote">&ldquo;' + item.pullquote + '&rdquo;</blockquote>';
+          }
+        });
+        readerProse.innerHTML = proseHtml;
+
+        readerScrollContainer.scrollTop = 0;
+        readerProgressBar.style.width = '0%';
+        copyCitationBtn.textContent = 'Copy Executive Link';
+
+        readerBackdrop.classList.add('open');
+        readerDrawer.classList.add('open');
+        readerBackdrop.setAttribute('aria-hidden', 'false');
+        readerDrawer.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeReader() {
+        readerBackdrop.classList.remove('open');
+        readerDrawer.classList.remove('open');
+        readerBackdrop.setAttribute('aria-hidden', 'true');
+        readerDrawer.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      readerCloseBtn.addEventListener('click', closeReader);
+      readerBackdrop.addEventListener('click', closeReader);
+      readerInquireBtn.addEventListener('click', closeReader);
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && readerDrawer.classList.contains('open')) {
+          closeReader();
+        }
+      });
+
+      readerScrollContainer.addEventListener('scroll', function () {
+        const scrollTop = readerScrollContainer.scrollTop;
+        const maxScroll = readerScrollContainer.scrollHeight - readerScrollContainer.clientHeight;
+        const pct = maxScroll > 0 ? Math.min(100, Math.round((scrollTop / maxScroll) * 100)) : 100;
+        readerProgressBar.style.width = pct + '%';
+      });
+
+      copyCitationBtn.addEventListener('click', function () {
+        const shareUrl = window.location.origin + window.location.pathname + '#archive-' + (activeItemId || 'essay');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).catch(function () {});
+        }
+        copyCitationBtn.textContent = 'Link Copied to Clipboard';
+        setTimeout(function () {
+          copyCitationBtn.textContent = 'Copy Executive Link';
+        }, 2200);
+      });
+
+      heroReadLatestBtn.addEventListener('click', function () {
+        openReader(ARCHIVE_ITEMS[0].id);
+      });
+
+      /* ================================================================
+         5. INTERACTIVE SPEAKING & ADVISORY BOOKING
+      ================================================================ */
+      const tierButtons = document.querySelectorAll('.tier-btn');
+      const tierPrice = document.getElementById('tierPrice');
+      const tierCadence = document.getElementById('tierCadence');
+      const tierSummary = document.getElementById('tierSummary');
+      const tierDeliverables = document.getElementById('tierDeliverables');
+      const tierLeadTime = document.getElementById('tierLeadTime');
+      const tierAvailability = document.getElementById('tierAvailability');
+      const selectedFormatInput = document.getElementById('selectedFormatInput');
+      const bookingSubmitBtn = document.getElementById('bookingSubmitBtn');
+
+      function selectTier(tierKey) {
+        const tier = BOOKING_TIERS[tierKey];
+        if (!tier) return;
+
+        tierButtons.forEach(function (btn) {
+          const isMatch = btn.dataset.tier === tierKey;
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-checked', isMatch ? 'true' : 'false');
+        });
+
+        tierPrice.textContent = tier.price;
+        tierCadence.textContent = tier.cadence;
+        tierSummary.textContent = tier.summary;
+        tierLeadTime.textContent = tier.leadTime;
+        tierAvailability.textContent = tier.availability;
+        selectedFormatInput.value = tier.name;
+
+        tierDeliverables.innerHTML = tier.deliverables.map(function (item) {
+          return '<li><span class="gold-dash">&mdash;</span><span>' + item + '</span></li>';
+        }).join('');
+
+        bookingSubmitBtn.querySelector('span').textContent = 'Submit Inquiry for ' + tier.name;
+      }
+
+      tierButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectTier(btn.dataset.tier);
+        });
+      });
+
+      const bookingForm = document.getElementById('bookingForm');
+      const bookingError = document.getElementById('bookingError');
+      const bookingConfirmation = document.getElementById('bookingConfirmation');
+      const confRefId = document.getElementById('confRefId');
+      const confMessage = document.getElementById('confMessage');
+      const resetBookingBtn = document.getElementById('resetBookingBtn');
+
+      bookingForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('inqName').value.trim();
+        const org = document.getElementById('inqOrg').value.trim();
+        const email = document.getElementById('inqEmail').value.trim();
+        const windowVal = document.getElementById('inqWindow').value;
+        const brief = document.getElementById('inqBrief').value.trim();
+        const format = selectedFormatInput.value;
+
+        if (!name || !org || !email || email.indexOf('@') === -1 || !brief) {
+          bookingError.textContent = 'Please complete all executive inquiry fields with a valid email address.';
+          bookingError.style.display = 'block';
+          return;
+        }
+
+        bookingError.style.display = 'none';
+        const refNum = Math.floor(1000 + Math.random() * 9000);
+        confRefId.textContent = 'REF: VNC-2026-' + refNum;
+        confMessage.textContent =
+          'Thank you, ' + name + ' (' + org + '). Your ' + format + ' inquiry for ' + windowVal +
+          ' has been logged and routed to Alexander\u2019s office. A tailored availability dossier will be sent to ' + email + ' within 24 hours.';
+
+        bookingForm.style.display = 'none';
+        bookingConfirmation.classList.add('visible');
+      });
+
+      resetBookingBtn.addEventListener('click', function () {
+        bookingForm.reset();
+        bookingConfirmation.classList.remove('visible');
+        bookingForm.style.display = 'grid';
+      });
+
+      /* ================================================================
+         6. PRIVATE NEWSLETTER CAPTURE
+      ================================================================ */
+      const newsletterForm = document.getElementById('newsletterForm');
+      const newsletterEmail = document.getElementById('newsletterEmail');
+      const newsletterBtn = document.getElementById('newsletterBtn');
+      const newsletterFeedback = document.getElementById('newsletterFeedback');
+      const subscriberCount = document.getElementById('subscriberCount');
+      let currentSubscribers = 62418;
+      let hasSubscribed = false;
+
+      newsletterForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const email = newsletterEmail.value.trim();
+        if (!email || email.indexOf('@') === -1 || email.indexOf('.') === -1) {
+          newsletterFeedback.style.color = '#FCA5A5';
+          newsletterFeedback.textContent = 'Please enter a valid executive email address.';
+          return;
+        }
+
+        if (!hasSubscribed) {
+          currentSubscribers += 1;
+          subscriberCount.textContent = currentSubscribers.toLocaleString('en-US');
+          hasSubscribed = true;
+        }
+
+        newsletterFeedback.style.color = '#FDE68A';
+        newsletterFeedback.textContent = 'Confirmed. Issue 44 has been queued for ' + email + '.';
+        newsletterEmail.value = '';
+        newsletterBtn.textContent = 'Subscribed';
+      });
+
+      /* Initialize default views */
+      renderEditorialGrid('all');
+      selectTier('keynote');
+    })();
+  </script>
+</body>
+</html>
