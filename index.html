@@ -896,7 +896,7 @@
       font-weight: 800;
       letter-spacing: -0.04em;
       line-height: 1.1;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
 
     .tier-price span {
@@ -904,6 +904,33 @@
       font-weight: 500;
       color: var(--text-muted);
       letter-spacing: 0;
+    }
+
+    .tier-price-sub {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ice);
+      margin-bottom: 12px;
+    }
+
+    .tier-actions {
+      display: grid;
+      gap: 9px;
+    }
+
+    .tier-brief-link {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 6px 8px;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .tier-brief-link:hover {
+      color: var(--ice);
     }
 
     .tier-desc {
@@ -1063,6 +1090,305 @@
     .est-meta div strong {
       font-size: 0.9rem;
       color: var(--text-primary);
+    }
+
+    /* Secure Payment & Milestone Gateway + Checkout Modal */
+    .gateway-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .gateway-panel {
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .milestone-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .milestone-box {
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .milestone-box.highlight {
+      background: rgba(16, 185, 129, 0.08);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .milestone-pct {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .milestone-box.highlight .milestone-pct {
+      color: #6ee7b7;
+    }
+
+    .milestone-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .milestone-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .pay-group {
+      margin-bottom: 20px;
+    }
+
+    .pay-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .pay-group-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ice);
+      margin-bottom: 10px;
+    }
+
+    .pay-group-label.local {
+      color: #6ee7b7;
+    }
+
+    .pay-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .pay-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-strong);
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .pay-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ice);
+      flex-shrink: 0;
+    }
+
+    .pay-badge.local .pay-badge-dot {
+      background: var(--emerald);
+    }
+
+    .gateway-trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .gateway-trust-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(2, 5, 14, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: chatSlideUp 0.22s var(--ease-out);
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 640px;
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      border-radius: 22px;
+      background: linear-gradient(170deg, rgba(12, 20, 42, 0.96), rgba(6, 10, 22, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      box-shadow: 0 36px 90px -20px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      padding: 28px;
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .modal-header h3 {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .modal-header p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .pkg-option-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .pkg-option {
+      text-align: left;
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-hairline);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pkg-option:hover {
+      border-color: var(--border-strong);
+    }
+
+    .pkg-option.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .pkg-option strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      margin-bottom: 2px;
+    }
+
+    .pkg-option .pkg-price {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ice);
+    }
+
+    .pkg-option .pkg-dep {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .pay-method-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pay-method-btn {
+      padding: 9px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pay-method-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .pay-method-btn.active {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.48);
+      color: #ecfdf5;
+    }
+
+    .deposit-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      margin-bottom: 18px;
+    }
+
+    .deposit-bar span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .deposit-bar strong {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--text-primary);
+    }
+
+    .checkout-confirmation {
+      display: none;
+    }
+
+    .checkout-confirmation.show {
+      display: block;
     }
 
     /* Contact Us Section */
@@ -1539,14 +1865,14 @@
       .nav-links, .nav-actions .btn-secondary { display: none; }
       .mobile-menu-btn { display: inline-flex; }
       .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-      .comparison-grid, .pricing-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+      .comparison-grid, .pricing-grid, .gateway-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
       .section { padding: 72px 0; }
       .hero { padding: 64px 0 56px; min-height: auto; }
-      .problems-grid, .steps-grid, .roi-grid, .services-grid, .form-grid { grid-template-columns: 1fr; }
-      .contact-form-card, .contact-info-card, .estimator-panel { padding: 24px; }
+      .problems-grid, .steps-grid, .roi-grid, .services-grid, .form-grid, .milestone-split, .pkg-option-grid { grid-template-columns: 1fr; }
+      .contact-form-card, .contact-info-card, .estimator-panel, .gateway-panel, .modal-dialog { padding: 22px; }
       .ai-fab { right: 16px; bottom: 16px; }
       .ai-widget { right: 16px; bottom: 76px; }
     }
@@ -1908,57 +2234,69 @@
       </div>
 
       <div class="pricing-grid">
-        <!-- Sprint Tier -->
+        <!-- Starter Sprint Tier -->
         <article class="glass-card pricing-card">
-          <div class="tier-name">Sprint</div>
-          <div class="tier-price">$497 <span>/ fixed sprint</span></div>
-          <p class="tier-desc">Ideal for high-impact single deliverables, audits, conversion pages, or targeted AI automations.</p>
+          <div class="tier-name">Starter Sprint</div>
+          <div class="tier-price">$149 <span>/ fixed sprint</span></div>
+          <div class="tier-price-sub">approx. ৳15,000 BDT • 3–5 Days</div>
+          <p class="tier-desc">Fast-launch sprint for a high-converting landing page, 3 animated/edited Reels, or quick AI WhatsApp/Telegram bot setup.</p>
           <ul class="tier-features">
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>1–2 assigned specialists (5–7 day turnaround)</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>High-converting landing page, UI/UX prototype, or workflow bot</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>QA verification &amp; performance baseline</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>100% source code &amp; asset ownership</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>3–5 day rapid turnaround with dedicated specialist</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>High-converting landing page, 3 animated/edited Reels, or AI WhatsApp/Telegram bot</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>QA verification, mobile polish &amp; analytics baseline</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>50% deposit ($74.50) to start • 100% asset ownership</span></li>
           </ul>
-          <button type="button" class="btn btn-secondary" onclick="selectBudgetTier('$497 Sprint', 'Sprint ($497)')">Select Sprint Tier</button>
+          <div class="tier-actions">
+            <button type="button" class="btn btn-secondary" onclick="openCheckoutModal('starter')">Pay 50% Deposit / Book Now</button>
+            <button type="button" class="tier-brief-link" onclick="selectBudgetTier('$149 Starter Sprint', 'Starter Sprint ($149)')">Or scope via Contact Brief →</button>
+          </div>
         </article>
 
-        <!-- Growth Tier -->
+        <!-- Growth Package Tier -->
         <article class="glass-card pricing-card featured">
           <span class="popular-pill">Most Popular</span>
-          <div class="tier-name">Growth</div>
-          <div class="tier-price">$1,497 <span>/ milestone</span></div>
-          <p class="tier-desc">Built for startups and growing businesses launching full-stack products, AI systems, or integrated funnels.</p>
+          <div class="tier-name">Growth Package</div>
+          <div class="tier-price">$399 <span>/ package</span></div>
+          <div class="tier-price-sub">approx. ৳40,000 BDT • 7–10 Days</div>
+          <p class="tier-desc">Ideal for growing brands needing a multi-page business website OR 24/7 AI Sales Bot + 8 monthly video Reels + SEO &amp; analytics.</p>
           <ul class="tier-features">
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>3–5 cross-functional specialists (10–14 day sprint)</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Full-stack web app, mobile module, or custom AI agent suite</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>UI/UX design system, CRM integration &amp; conversion copy</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Automated testing, analytics tracking &amp; security review</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>7–10 day parallel sprint (3–4 specialists assigned)</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Multi-page business website OR 24/7 AI Sales Bot + 8 monthly video Reels</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Technical SEO, Google Analytics/Pixel &amp; lead CRM capture</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>50% deposit ($199.50) to start • 50% upon final approval</span></li>
           </ul>
-          <button type="button" class="btn btn-primary" onclick="selectBudgetTier('$1,497 Growth', 'Growth ($1,497)')">Select Growth Tier</button>
+          <div class="tier-actions">
+            <button type="button" class="btn btn-primary" onclick="openCheckoutModal('growth')">Pay 50% Deposit / Book Now</button>
+            <button type="button" class="tier-brief-link" onclick="selectBudgetTier('$399 Growth Package', 'Growth Package ($399)')">Or scope via Contact Brief →</button>
+          </div>
         </article>
 
-        <!-- Scale Tier -->
+        <!-- Scale / MVP Build Tier -->
         <article class="glass-card pricing-card">
-          <div class="tier-name">Scale</div>
-          <div class="tier-price">$2,997 <span>/ flagship</span></div>
-          <p class="tier-desc">End-to-end platform architecture, mobile + web ecosystem, AI automation, security, and launch creative.</p>
+          <div class="tier-name">Scale / MVP Build</div>
+          <div class="tier-price">$899 <span>/ full MVP</span></div>
+          <div class="tier-price-sub">approx. ৳95,000 BDT • 14–21 Days</div>
+          <p class="tier-desc">Launch-ready custom Flutter mobile app (Android/iOS) or full-stack web app MVP + AI automation + brand UI kit.</p>
           <ul class="tier-features">
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>6+ senior specialists across engineering, AI &amp; media</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Multi-platform SaaS / mobile MVP + cloud CI/CD architecture</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>AppSec penetration audit &amp; production monitoring</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Brand identity kit + launch motion &amp; growth assets</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>14–21 day sprint with senior engineering, AI &amp; UI/UX pod</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Custom Flutter mobile app (Android/iOS) or full-stack web app MVP</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>AI workflow automation + complete Figma brand UI kit</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>50% deposit ($449.50) to start • 30-day bug warranty</span></li>
           </ul>
-          <button type="button" class="btn btn-secondary" onclick="selectBudgetTier('$2,997 Scale', 'Scale ($2,997)')">Select Scale Tier</button>
+          <div class="tier-actions">
+            <button type="button" class="btn btn-secondary" onclick="openCheckoutModal('scale')">Pay 50% Deposit / Book Now</button>
+            <button type="button" class="tier-brief-link" onclick="selectBudgetTier('$899 Scale / MVP Build', 'Scale / MVP Build ($899)')">Or scope via Contact Brief →</button>
+          </div>
         </article>
       </div>
 
       <!-- Custom Enterprise Banner -->
       <div class="glass-card enterprise-bar">
         <div>
-          <h3>Custom Enterprise &amp; Dedicated Multi-Division Pods</h3>
-          <p>Need SOC-2 aligned security, multi-region cloud infrastructure, custom LLM pipelines, or an ongoing 30-specialist studio retainer? We tailor dedicated squads to your exact roadmap.</p>
+          <h3>Enterprise / Dedicated Pod — Custom Quote</h3>
+          <p>Need SOC-2 aligned security, multi-region cloud infrastructure, custom LLM pipelines, or an ongoing 30-specialist studio retainer? We tailor dedicated pods with a custom milestone quote.</p>
         </div>
-        <button type="button" class="btn btn-emerald" onclick="selectBudgetTier('$15,000+ Custom Enterprise', 'Custom Enterprise')">Request Enterprise Brief →</button>
+        <button type="button" class="btn btn-emerald" onclick="selectBudgetTier('Custom Enterprise', 'Enterprise / Dedicated Pod')">Request Custom Quote →</button>
       </div>
 
       <!-- Sleek Compact Project Estimator -->
@@ -1970,12 +2308,12 @@
           <div class="estimator-group">
             <span class="estimator-label">1. Primary Build Focus</span>
             <div class="est-pill-grid" id="estFocusGroup">
-              <button type="button" class="est-btn active" data-name="Web / SaaS Platform" data-min="1497" data-max="2497" data-pod="4 Specialists" data-days="10–14 Days">Web / SaaS Platform</button>
-              <button type="button" class="est-btn" data-name="Mobile App (iOS & Android)" data-min="1997" data-max="2997" data-pod="5 Specialists" data-days="14–21 Days">Mobile App</button>
-              <button type="button" class="est-btn" data-name="AI Agent & Workflow Automation" data-min="997" data-max="1797" data-pod="3 Specialists" data-days="7–12 Days">AI &amp; Automation</button>
-              <button type="button" class="est-btn" data-name="Conversion Landing & Brand Kit" data-min="497" data-max="897" data-pod="2 Specialists" data-days="5–7 Days">CRO Landing &amp; Brand</button>
-              <button type="button" class="est-btn" data-name="Cybersecurity & Cloud Audit" data-min="797" data-max="1497" data-pod="3 Specialists" data-days="5–10 Days">Security &amp; Cloud</button>
-              <button type="button" class="est-btn" data-name="3D Motion, Video & Growth Pack" data-min="697" data-max="1297" data-pod="3 Specialists" data-days="7–10 Days">3D, Video &amp; Growth</button>
+              <button type="button" class="est-btn active" data-name="Multi-Page Website / Web App" data-min="399" data-max="799" data-pod="3–4 Specialists" data-days="7–10 Days">Web / SaaS Platform</button>
+              <button type="button" class="est-btn" data-name="Flutter Mobile App (Android/iOS)" data-min="699" data-max="999" data-pod="4 Specialists" data-days="14–21 Days">Flutter Mobile App</button>
+              <button type="button" class="est-btn" data-name="24/7 AI Sales Bot & Automation" data-min="199" data-max="449" data-pod="2 Specialists" data-days="4–7 Days">AI Bot &amp; Automation</button>
+              <button type="button" class="est-btn" data-name="Landing Page / 3 Reels / Quick Bot" data-min="149" data-max="249" data-pod="1–2 Specialists" data-days="3–5 Days">Starter Sprint</button>
+              <button type="button" class="est-btn" data-name="Cybersecurity & Cloud Audit" data-min="299" data-max="599" data-pod="2–3 Specialists" data-days="4–7 Days">Security &amp; Cloud</button>
+              <button type="button" class="est-btn" data-name="8 Monthly Video Reels & Growth" data-min="249" data-max="499" data-pod="2–3 Specialists" data-days="5–10 Days">Video Reels &amp; Growth</button>
             </div>
           </div>
 
@@ -1990,27 +2328,27 @@
           <div class="estimator-group">
             <span class="estimator-label">3. Optional Cross-Division Add-Ons</span>
             <div class="est-pill-grid" id="estAddonGroup">
-              <button type="button" class="est-btn" data-addon="AI Support Concierge" data-cost="350">+ AI Support Concierge ($350)</button>
-              <button type="button" class="est-btn" data-addon="AppSec Pen-Test Audit" data-cost="400">+ AppSec Audit ($400)</button>
-              <button type="button" class="est-btn" data-addon="Motion & Launch Video" data-cost="350">+ Launch Video ($350)</button>
-              <button type="button" class="est-btn" data-addon="CRM & Analytics Setup" data-cost="250">+ CRM &amp; Analytics ($250)</button>
+              <button type="button" class="est-btn" data-addon="AI Support Concierge" data-cost="99">+ AI Support Concierge ($99)</button>
+              <button type="button" class="est-btn" data-addon="AppSec Pen-Test Audit" data-cost="120">+ AppSec Audit ($120)</button>
+              <button type="button" class="est-btn" data-addon="3 Launch Video Reels" data-cost="110">+ 3 Launch Reels ($110)</button>
+              <button type="button" class="est-btn" data-addon="SEO & Analytics Setup" data-cost="75">+ SEO &amp; Analytics ($75)</button>
             </div>
           </div>
         </div>
 
         <aside class="estimator-result" aria-live="polite">
           <div class="est-kicker">Estimated Fixed-Scope Range</div>
-          <div class="est-price" id="estPriceOutput">$1,497 – $2,497</div>
-          <p style="font-size:0.84rem; color:var(--text-secondary);" id="estSummaryLine">Web / SaaS Platform • Standard Pace</p>
+          <div class="est-price" id="estPriceOutput">$399 – $799</div>
+          <p style="font-size:0.84rem; color:var(--text-secondary);" id="estSummaryLine">Multi-Page Website / Web App • Standard Pace</p>
 
           <div class="est-meta">
             <div>
               <span>Assigned Pod</span>
-              <strong id="estPodOutput">4 Specialists</strong>
+              <strong id="estPodOutput">3–4 Specialists</strong>
             </div>
             <div>
               <span>Target Window</span>
-              <strong id="estDaysOutput">10–14 Days</strong>
+              <strong id="estDaysOutput">7–10 Days</strong>
             </div>
           </div>
 
@@ -2019,6 +2357,95 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </button>
         </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Secure Payment & Milestone Gateway -->
+  <section class="section section-bordered" id="payment-gateway">
+    <div class="container">
+      <div class="section-header centered">
+        <div class="eyebrow">Secure Payment &amp; Milestone Gateway</div>
+        <h2 class="section-title">Protected 50 / 50 Milestone Payments — Global &amp; Local</h2>
+        <p class="section-subtitle">
+          Lock your sprint slot with a 50% upfront deposit and pay the remaining 50% only after final deliverable approval. Instant invoices in USD, GBP, EUR, or BDT.
+        </p>
+      </div>
+
+      <div class="gateway-grid">
+        <div class="glass-card gateway-panel">
+          <div>
+            <div class="eyebrow" style="margin-bottom:10px;">Milestone Protection Policy</div>
+            <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; margin-bottom:10px;">50% Upfront Deposit / 50% Upon Final Approval</h3>
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:20px;">
+              Every sprint is split into two transparent milestones so your investment is protected from kickoff to production handover.
+            </p>
+
+            <div class="milestone-split">
+              <div class="milestone-box highlight">
+                <div class="milestone-pct">50%</div>
+                <div class="milestone-title">Upfront Kickoff Deposit</div>
+                <div class="milestone-desc">Reserves your dedicated specialist pod, locks timeline, and starts Day-1 build immediately.</div>
+              </div>
+              <div class="milestone-box">
+                <div class="milestone-pct">50%</div>
+                <div class="milestone-title">Upon Final Approval</div>
+                <div class="milestone-desc">Paid only after you review staging previews, test deliverables, and approve final handover.</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <button type="button" class="btn btn-primary btn-lg" style="width:100%;" onclick="openCheckoutModal('growth')">
+              <span>Pay Deposit / Start Project</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="glass-card gateway-panel">
+          <div>
+            <div class="pay-group">
+              <div class="pay-group-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span>Global Payments (USD / GBP / EUR)</span>
+              </div>
+              <div class="pay-badges">
+                <span class="pay-badge"><span class="pay-badge-dot"></span>Credit / Debit Card (Stripe)</span>
+                <span class="pay-badge"><span class="pay-badge-dot"></span>Payoneer</span>
+                <span class="pay-badge"><span class="pay-badge-dot"></span>Wise</span>
+                <span class="pay-badge"><span class="pay-badge-dot"></span>Bank Wire (USD/GBP/EUR)</span>
+              </div>
+            </div>
+
+            <div class="pay-group">
+              <div class="pay-group-label local">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                <span>Bangladesh Local (BDT)</span>
+              </div>
+              <div class="pay-badges">
+                <span class="pay-badge local"><span class="pay-badge-dot"></span>bKash</span>
+                <span class="pay-badge local"><span class="pay-badge-dot"></span>Nagad</span>
+                <span class="pay-badge local"><span class="pay-badge-dot"></span>Local Bank Transfer (BDT)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="gateway-trust-row">
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+              Instant Invoice ID &amp; Receipt
+            </span>
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+              100% Source Code &amp; IP Ownership
+            </span>
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+              Zero Hidden Retainers
+            </span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -2130,11 +2557,11 @@
                 <label for="contactBudget">Budget Range *</label>
                 <select id="contactBudget" name="budget" required>
                   <option value="">Select target investment...</option>
-                  <option value="$497 Sprint">$497 — Sprint Package</option>
-                  <option value="$1,497 Growth">$1,497 — Growth Package</option>
-                  <option value="$2,997 Scale">$2,997 — Scale Package</option>
-                  <option value="$5,000 – $15,000">$5,000 – $15,000 (Multi-Sprint)</option>
-                  <option value="$15,000+ Custom Enterprise">$15,000+ — Custom Enterprise</option>
+                  <option value="$149 Starter Sprint">$149 — Starter Sprint (~৳15,000)</option>
+                  <option value="$399 Growth Package">$399 — Growth Package (~৳40,000)</option>
+                  <option value="$899 Scale / MVP Build">$899 — Scale / MVP Build (~৳95,000)</option>
+                  <option value="$1,500 – $5,000">$1,500 – $5,000 (Multi-Sprint)</option>
+                  <option value="Custom Enterprise">Custom Enterprise / Dedicated Pod</option>
                 </select>
                 <span class="field-error">Please select a budget range.</span>
               </div>
@@ -2263,6 +2690,114 @@
       <button type="submit" class="btn btn-primary btn-sm">Send</button>
     </form>
   </aside>
+
+  <!-- Glassmorphic Checkout & Invoice Modal -->
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px;">50% Milestone Protection</div>
+          <h3 id="checkoutModalTitle">Checkout &amp; Instant Deposit Invoice</h3>
+          <p>Reserve your specialist pod with a 50% upfront deposit. Remaining 50% is due only upon final approval.</p>
+        </div>
+        <button type="button" class="ai-close" id="closeCheckoutModalBtn" aria-label="Close checkout modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="checkoutForm" novalidate>
+        <div class="estimator-group" style="margin-bottom:16px;">
+          <span class="estimator-label">1. Choose Package</span>
+          <div class="pkg-option-grid" id="checkoutPackageGrid">
+            <button type="button" class="pkg-option" data-pkg="starter">
+              <strong>Starter Sprint</strong>
+              <span class="pkg-price">$149</span>
+              <span class="pkg-dep">~৳15,000 • 50% = $74.50</span>
+            </button>
+            <button type="button" class="pkg-option active" data-pkg="growth">
+              <strong>Growth Package</strong>
+              <span class="pkg-price">$399</span>
+              <span class="pkg-dep">~৳40,000 • 50% = $199.50</span>
+            </button>
+            <button type="button" class="pkg-option" data-pkg="scale">
+              <strong>Scale / MVP</strong>
+              <span class="pkg-price">$899</span>
+              <span class="pkg-dep">~৳95,000 • 50% = $449.50</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="estimator-group" style="margin-bottom:16px;">
+          <span class="estimator-label">2. Select Payment Method</span>
+          <div class="pay-method-grid" id="checkoutMethodGrid">
+            <button type="button" class="pay-method-btn active" data-method="Stripe Card">Stripe Card (USD/Global)</button>
+            <button type="button" class="pay-method-btn" data-method="Payoneer">Payoneer</button>
+            <button type="button" class="pay-method-btn" data-method="Wise">Wise</button>
+            <button type="button" class="pay-method-btn" data-method="bKash">bKash (BDT)</button>
+            <button type="button" class="pay-method-btn" data-method="Nagad">Nagad (BDT)</button>
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-bottom:16px;">
+          <div class="field" id="checkoutFieldName">
+            <label for="checkoutName">Your Full Name *</label>
+            <input type="text" id="checkoutName" placeholder="Alex Morgan" required />
+            <span class="field-error">Please enter your full name.</span>
+          </div>
+          <div class="field" id="checkoutFieldEmail">
+            <label for="checkoutEmail">Your Email *</label>
+            <input type="email" id="checkoutEmail" placeholder="alex@company.com" required />
+            <span class="field-error">Please enter a valid email address.</span>
+          </div>
+        </div>
+
+        <div class="deposit-bar">
+          <div>
+            <span id="checkoutSummaryPkg">Growth Package ($399 / ~৳40,000)</span>
+            <strong id="checkoutDepositDue">50% Upfront Deposit: $199.50 (~৳20,000)</strong>
+          </div>
+          <div style="text-align:right;">
+            <span>Payment Channel</span>
+            <strong id="checkoutSummaryMethod" style="font-size:0.95rem; color:var(--ice);">Stripe Card</strong>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+          <span>Generate Instant Payment Link / Invoice</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </form>
+
+      <div class="checkout-confirmation" id="checkoutConfirmation" aria-live="polite">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <h4 style="font-family:var(--font-display); font-size:1.12rem; color:#ecfdf5;">Instant Invoice Ready</h4>
+          </div>
+          <span style="font-family:var(--font-mono); font-size:0.8rem; color:var(--ice); padding:4px 10px; border-radius:8px; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.3);" id="invoiceIdBadge">WS-2026-0000</span>
+        </div>
+        <p style="font-size:0.84rem; color:var(--text-secondary);">
+          Confirm your deposit in 1 click via Email or WhatsApp, or copy your Invoice ID to receive your live payment link immediately.
+        </p>
+        <pre class="brief-preview" id="invoicePreviewText"></pre>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a id="invoiceStripePayBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="display:none;">
+            <span>Pay Now via Stripe</span>
+          </a>
+          <a id="invoiceEmailBtn" href="#" class="btn btn-primary btn-sm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>1-Click Email Invoice</span>
+          </a>
+          <a id="invoiceWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>Send via WhatsApp</span>
+          </a>
+          <button type="button" id="copyInvoiceIdBtn" class="btn btn-secondary btn-sm">Copy Invoice ID</button>
+          <button type="button" id="editInvoiceBtn" class="btn btn-secondary btn-sm">Edit Selection</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -2675,11 +3210,11 @@
       // 3. INTERACTIVE QUOTE ESTIMATOR & PRICING INTEGRATION
       // =========================================================
       const estState = {
-        focusName: "Web / SaaS Platform",
-        min: 1497,
-        max: 2497,
-        pod: "4 Specialists",
-        days: "10–14 Days",
+        focusName: "Multi-Page Website / Web App",
+        min: 399,
+        max: 799,
+        pod: "3–4 Specialists",
+        days: "7–10 Days",
         speedLabel: "Standard Pace",
         speedMult: 1,
         addons: new Map()
@@ -2756,10 +3291,10 @@
         const divisionSelect = document.getElementById("contactDivision");
         const detailsField = document.getElementById("contactDetails");
 
-        if (finalMin <= 650) budgetSelect.value = "$497 Sprint";
-        else if (finalMin <= 1850) budgetSelect.value = "$1,497 Growth";
-        else if (finalMin <= 3400) budgetSelect.value = "$2,997 Scale";
-        else budgetSelect.value = "$5,000 – $15,000";
+        if (finalMin <= 249) budgetSelect.value = "$149 Starter Sprint";
+        else if (finalMin <= 599) budgetSelect.value = "$399 Growth Package";
+        else if (finalMin <= 1199) budgetSelect.value = "$899 Scale / MVP Build";
+        else budgetSelect.value = "$1,500 – $5,000";
 
         if (!divisionSelect.value) divisionSelect.value = "Multi-Division / Full Studio Pod";
         const addonText = estState.addons.size ? Array.from(estState.addons.keys()).join(", ") : "None";
@@ -2872,6 +3407,215 @@
       });
 
       // =========================================================
+      // 4B. SECURE CHECKOUT & INVOICE MODAL
+      // =========================================================
+      // Drop live Stripe Payment Link URLs here anytime to enable 1-click card checkout:
+      const STRIPE_PAYMENT_LINKS = {
+        starter: "",
+        growth: "",
+        scale: ""
+      };
+
+      const CHECKOUT_PACKAGES = {
+        starter: {
+          key: "starter",
+          name: "Starter Sprint",
+          totalUsd: 149,
+          depositUsd: 74.5,
+          bdtTotal: "৳15,000",
+          bdtDeposit: "৳7,500",
+          turnaround: "3–5 Days"
+        },
+        growth: {
+          key: "growth",
+          name: "Growth Package",
+          totalUsd: 399,
+          depositUsd: 199.5,
+          bdtTotal: "৳40,000",
+          bdtDeposit: "৳20,000",
+          turnaround: "7–10 Days"
+        },
+        scale: {
+          key: "scale",
+          name: "Scale / MVP Build",
+          totalUsd: 899,
+          depositUsd: 449.5,
+          bdtTotal: "৳95,000",
+          bdtDeposit: "৳47,500",
+          turnaround: "14–21 Days"
+        }
+      };
+
+      const checkoutModal = document.getElementById("checkoutModal");
+      const closeCheckoutModalBtn = document.getElementById("closeCheckoutModalBtn");
+      const checkoutForm = document.getElementById("checkoutForm");
+      const checkoutConfirmation = document.getElementById("checkoutConfirmation");
+      const pkgButtons = document.querySelectorAll("#checkoutPackageGrid .pkg-option");
+      const methodButtons = document.querySelectorAll("#checkoutMethodGrid .pay-method-btn");
+      const checkoutSummaryPkg = document.getElementById("checkoutSummaryPkg");
+      const checkoutDepositDue = document.getElementById("checkoutDepositDue");
+      const checkoutSummaryMethod = document.getElementById("checkoutSummaryMethod");
+      const checkoutNameInput = document.getElementById("checkoutName");
+      const checkoutEmailInput = document.getElementById("checkoutEmail");
+      const checkoutFieldName = document.getElementById("checkoutFieldName");
+      const checkoutFieldEmail = document.getElementById("checkoutFieldEmail");
+      const invoiceIdBadge = document.getElementById("invoiceIdBadge");
+      const invoicePreviewText = document.getElementById("invoicePreviewText");
+      const invoiceStripePayBtn = document.getElementById("invoiceStripePayBtn");
+      const invoiceEmailBtn = document.getElementById("invoiceEmailBtn");
+      const invoiceWhatsAppBtn = document.getElementById("invoiceWhatsAppBtn");
+      const copyInvoiceIdBtn = document.getElementById("copyInvoiceIdBtn");
+      const editInvoiceBtn = document.getElementById("editInvoiceBtn");
+
+      const checkoutState = {
+        pkgKey: "growth",
+        method: "Stripe Card",
+        invoiceId: ""
+      };
+
+      function formatMoney(amount) {
+        return Number.isInteger(amount) ? `$${amount}` : `$${amount.toFixed(2)}`;
+      }
+
+      function renderCheckoutSummary() {
+        const pkg = CHECKOUT_PACKAGES[checkoutState.pkgKey] || CHECKOUT_PACKAGES.growth;
+        pkgButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.pkg === pkg.key));
+        methodButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.method === checkoutState.method));
+        checkoutSummaryPkg.textContent = `${pkg.name} ($${pkg.totalUsd} / ~${pkg.bdtTotal})`;
+        checkoutDepositDue.textContent = `50% Upfront Deposit: ${formatMoney(pkg.depositUsd)} (~${pkg.bdtDeposit})`;
+        checkoutSummaryMethod.textContent = checkoutState.method;
+      }
+
+      window.openCheckoutModal = function (pkgKey) {
+        if (pkgKey && CHECKOUT_PACKAGES[pkgKey]) {
+          checkoutState.pkgKey = pkgKey;
+        }
+        checkoutConfirmation.classList.remove("show");
+        checkoutForm.style.display = "block";
+        renderCheckoutSummary();
+        checkoutModal.classList.add("open");
+        checkoutModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        setTimeout(() => checkoutNameInput.focus(), 100);
+      };
+
+      function closeCheckoutModal() {
+        checkoutModal.classList.remove("open");
+        checkoutModal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      closeCheckoutModalBtn.addEventListener("click", closeCheckoutModal);
+      checkoutModal.addEventListener("click", (e) => {
+        if (e.target === checkoutModal) closeCheckoutModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && checkoutModal.classList.contains("open")) {
+          closeCheckoutModal();
+        }
+      });
+
+      pkgButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          checkoutState.pkgKey = btn.dataset.pkg;
+          renderCheckoutSummary();
+        });
+      });
+
+      methodButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          checkoutState.method = btn.dataset.method;
+          renderCheckoutSummary();
+        });
+      });
+
+      [checkoutNameInput, checkoutEmailInput].forEach((input, idx) => {
+        const wrap = idx === 0 ? checkoutFieldName : checkoutFieldEmail;
+        input.addEventListener("input", () => wrap.classList.remove("error"));
+      });
+
+      checkoutForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        let valid = true;
+        const clientName = checkoutNameInput.value.trim();
+        const clientEmail = checkoutEmailInput.value.trim();
+
+        if (clientName.length < 2) {
+          checkoutFieldName.classList.add("error");
+          valid = false;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail)) {
+          checkoutFieldEmail.classList.add("error");
+          valid = false;
+        }
+        if (!valid) {
+          showToast("Please enter your name and valid email.");
+          return;
+        }
+
+        const pkg = CHECKOUT_PACKAGES[checkoutState.pkgKey];
+        const year = new Date().getFullYear();
+        const randCode = String(Math.floor(1000 + Math.random() * 9000));
+        const invoiceId = `WS-${year}-${randCode}`;
+        checkoutState.invoiceId = invoiceId;
+
+        const stripeUrl = (STRIPE_PAYMENT_LINKS[pkg.key] || "").trim();
+        const isLocalBdt = checkoutState.method === "bKash" || checkoutState.method === "Nagad";
+        const depositLabel = isLocalBdt
+          ? `~${pkg.bdtDeposit} BDT (${formatMoney(pkg.depositUsd)} USD)`
+          : `${formatMoney(pkg.depositUsd)} USD (~${pkg.bdtDeposit} BDT)`;
+
+        const invoiceText = [
+          "WEBSTRACT STUDIO — MILESTONE DEPOSIT INVOICE",
+          "--------------------------------------------",
+          `Invoice ID: ${invoiceId}`,
+          `Client: ${clientName} (${clientEmail})`,
+          `Package: ${pkg.name} — $${pkg.totalUsd} (~${pkg.bdtTotal})`,
+          `Turnaround: ${pkg.turnaround}`,
+          `Payment Method: ${checkoutState.method}`,
+          `50% Upfront Deposit Due Now: ${depositLabel}`,
+          `50% Final Milestone: Due only upon final approval`,
+          stripeUrl ? `Direct Stripe Link: ${stripeUrl}` : "Payment Link / Account: Send below to receive instant payment details"
+        ].join("\n");
+
+        invoiceIdBadge.textContent = invoiceId;
+        invoicePreviewText.textContent = invoiceText;
+
+        if (checkoutState.method === "Stripe Card" && stripeUrl) {
+          invoiceStripePayBtn.href = stripeUrl;
+          invoiceStripePayBtn.style.display = "inline-flex";
+        } else {
+          invoiceStripePayBtn.style.display = "none";
+        }
+
+        const emailSub = encodeURIComponent(`[${invoiceId}] Deposit Invoice — ${pkg.name} (${checkoutState.method})`);
+        const emailBody = encodeURIComponent(invoiceText);
+        invoiceEmailBtn.href = `mailto:${STUDIO_EMAIL}?subject=${emailSub}&body=${emailBody}`;
+
+        const waMsg = encodeURIComponent(`Hi Webstract Studio! Here is my deposit invoice (${invoiceId}) for ${pkg.name} via ${checkoutState.method} (${depositLabel}). Client: ${clientName} (${clientEmail}). Please share the payment link/details to start.`);
+        invoiceWhatsAppBtn.href = `https://api.whatsapp.com/send?text=${waMsg}`;
+
+        checkoutForm.style.display = "none";
+        checkoutConfirmation.classList.add("show");
+        showToast(`Invoice ${invoiceId} generated!`);
+      });
+
+      copyInvoiceIdBtn.addEventListener("click", async () => {
+        if (!checkoutState.invoiceId) return;
+        try {
+          await navigator.clipboard.writeText(checkoutState.invoiceId);
+          showToast(`Copied Invoice ID: ${checkoutState.invoiceId}`);
+        } catch {
+          showToast(`Invoice ID: ${checkoutState.invoiceId}`);
+        }
+      });
+
+      editInvoiceBtn.addEventListener("click", () => {
+        checkoutConfirmation.classList.remove("show");
+        checkoutForm.style.display = "block";
+      });
+
+      // =========================================================
       // 5. BUILT-IN FLOATING AI CONCIERGE CHATBOT
       // =========================================================
       const aiFab = document.getElementById("aiFab");
@@ -2915,10 +3659,11 @@
       function generateAIResponse(raw) {
         const q = raw.toLowerCase();
 
-        if (/(price|pricing|cost|budget|how much|tier|package|497|1497|2997|enterprise)/.test(q)) {
+        if (/(price|pricing|cost|budget|how much|tier|package|149|399|899|enterprise|payment|deposit|bkash|nagad|stripe|payoneer|wise)/.test(q)) {
           return {
-            text: "We offer transparent fixed-scope packages:<br>• <strong>$497 Sprint</strong> (5–7 days: focused build, landing page, audit, or bot)<br>• <strong>$1,497 Growth</strong> (10–14 days: full-stack web app or AI suite + UX + QA)<br>• <strong>$2,997 Scale</strong> (flagship multi-platform MVP + cloud + security + launch creative)<br>• <strong>Custom Enterprise</strong> for dedicated multi-division pods.",
+            text: "We offer transparent fixed-scope packages with <strong>50% upfront / 50% upon approval</strong> milestone protection:<br>• <strong>$149 Starter Sprint</strong> (~৳15,000, 3–5 days: landing page, 3 Reels, or quick AI WhatsApp/Telegram bot)<br>• <strong>$399 Growth Package</strong> (~৳40,000, 7–10 days: multi-page site OR 24/7 AI Sales Bot + 8 monthly Reels + SEO &amp; analytics)<br>• <strong>$899 Scale / MVP Build</strong> (~৳95,000, 14–21 days: custom Flutter mobile app or full-stack web MVP + AI automation + brand UI kit)<br>• <strong>Enterprise / Dedicated Pod</strong>: Custom quote.<br>Accepted: Stripe Card, Payoneer, Wise, Bank Wire, bKash &amp; Nagad.",
             actions: [
+              { label: "Pay 50% Deposit", onClick: () => { toggleChat(false); window.openCheckoutModal("growth"); } },
               { label: "View Pricing & Estimator", onClick: () => { toggleChat(false); document.getElementById("pricing").scrollIntoView({ behavior: "smooth" }); } },
               { label: "Start Brief", onClick: () => { toggleChat(false); document.getElementById("contact").scrollIntoView({ behavior: "smooth" }); } }
             ]
@@ -2927,7 +3672,7 @@
 
         if (/(fast|timeline|how long|delivery|turnaround|speed|days|weeks)/.test(q)) {
           return {
-            text: "Because our 30 specialists work in parallel sprints rather than sequential handoffs, we deliver <strong>3–5× faster</strong> than legacy agencies: <strong>5–7 days</strong> for Sprint deliverables, <strong>10–14 days</strong> for Growth builds, and <strong>3–5 weeks</strong> for Scale platforms.",
+            text: "Because our 30 specialists work in parallel sprints rather than sequential handoffs, we deliver <strong>3–5× faster</strong> than legacy agencies: <strong>3–5 days</strong> for Starter Sprint ($149), <strong>7–10 days</strong> for Growth Package ($399), and <strong>14–21 days</strong> for Scale / MVP Builds ($899).",
             actions: [
               { label: "See 4-Step Process", onClick: () => { toggleChat(false); document.getElementById("how-we-work").scrollIntoView({ behavior: "smooth" }); } }
             ]
@@ -2999,8 +3744,9 @@
         }
 
         return {
-          text: "I can match your goals with the right specialists from our <strong>30-service directory</strong>, estimate a fixed-scope budget ($497 Sprint to Custom Enterprise), or send your brief straight to our leadership desk (< 2h reply).",
+          text: "I can match your goals with the right specialists from our <strong>30-service directory</strong>, estimate a fixed-scope budget ($149 Starter Sprint to $899 Scale / Custom Enterprise), open a 50% deposit invoice, or send your brief straight to our leadership desk (< 2h reply).",
           actions: [
+            { label: "Pay 50% Deposit", onClick: () => { toggleChat(false); window.openCheckoutModal("growth"); } },
             { label: "Scope Project Now", onClick: () => { toggleChat(false); document.getElementById("contact").scrollIntoView({ behavior: "smooth" }); } },
             { label: "Open Estimator", onClick: () => { toggleChat(false); document.getElementById("estimator").scrollIntoView({ behavior: "smooth" }); } }
           ]
