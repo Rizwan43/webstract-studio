@@ -2077,10 +2077,10 @@
       <div class="container">
         <div class="pricing-header-row reveal">
           <div class="section-header">
-            <div class="mono-label">14 High-Demand Complete Solutions · 42 Plans</div>
+            <div class="mono-label">18 High-Demand Complete Solutions · 54 Plans</div>
             <h2 class="section-title">Pick what you need. We deliver the <span class="serif-accent">complete solution.</span></h2>
             <p class="section-subtitle">
-              Real packages built around what businesses, stores, marketers, creators, authors, founders, and artists actually demand—fixed scope, fast turnaround, 50/50 milestone protection.
+              Real packages built around what businesses, stores, marketers, creators, coaches, founders, and artists actually demand—fixed scope, fast turnaround, 50/50 milestone protection.
             </p>
           </div>
 
@@ -2093,12 +2093,16 @@
         <div class="division-tabs reveal" id="audience-tabs" role="tablist" aria-label="Demand-based solution plans" style="margin-bottom: 28px;">
           <button type="button" class="div-tab active" data-audience="business">Business Websites</button>
           <button type="button" class="div-tab" data-audience="marketing">Digital Marketing &amp; SEO</button>
+          <button type="button" class="div-tab" data-audience="social">Social Media Management</button>
           <button type="button" class="div-tab" data-audience="ecommerce">E-Commerce &amp; Stores</button>
           <button type="button" class="div-tab" data-audience="creators">YouTube &amp; Reels</button>
           <button type="button" class="div-tab" data-audience="audio">Mixing &amp; Mastering</button>
           <button type="button" class="div-tab" data-audience="podcast">Podcast &amp; Audiobooks</button>
           <button type="button" class="div-tab" data-audience="saas">Mobile Apps &amp; SaaS</button>
           <button type="button" class="div-tab" data-audience="ai">AI Bots &amp; Automation</button>
+          <button type="button" class="div-tab" data-audience="crm">CRM, Booking &amp; ERP</button>
+          <button type="button" class="div-tab" data-audience="courses">Courses &amp; Coaching LMS</button>
+          <button type="button" class="div-tab" data-audience="portfolio">Personal Brand &amp; Portfolio</button>
           <button type="button" class="div-tab" data-audience="motion">2D/3D Animation &amp; Film</button>
           <button type="button" class="div-tab" data-audience="branding">Branding, Copy &amp; Decks</button>
           <button type="button" class="div-tab" data-audience="data">Data &amp; BI Dashboards</button>
@@ -2799,6 +2803,23 @@
             features: ['Multi-channel ads (Meta, Google, LinkedIn, TikTok)', 'Dedicated CRO landing pages + A/B testing', 'Full SEO content engine & backlink strategy', 'CRM lead scoring, WhatsApp & email retention', 'Dedicated growth strategist + bi-weekly calls']
           }
         ],
+        social: [
+          {
+            key: 'soc-start', name: 'Social Presence Pack', usd: 99, bdt: 11900, turnaround: 'MONTHLY · 2 PLATFORMS', featured: false,
+            summary: 'Keep your Facebook, Instagram, or LinkedIn active and polished without lifting a finger.',
+            features: ['12 branded static/carousel posts per month', '2 short promo reels with captions', 'Copywriting, hashtags & content calendar', 'Consistent scheduled publishing', 'Monthly engagement summary']
+          },
+          {
+            key: 'soc-grow', name: 'Social Growth Engine', usd: 249, bdt: 29900, turnaround: 'MONTHLY · 3 PLATFORMS', featured: true,
+            summary: 'Turn followers into inquiries with high-retention reels, carousels, DM flows & community ops.',
+            features: ['20 custom posts/carousels + 8 edited reels/mo', 'Instagram, Facebook, LinkedIn & TikTok coverage', 'Comment & DM lead-capture reply templates', 'Profile bio, highlights & link-in-bio revamp', 'Bi-weekly growth & reach analytics']
+          },
+          {
+            key: 'soc-scale', name: 'Full Brand Media Team', usd: 499, bdt: 59900, turnaround: 'MONTHLY · ALL CHANNELS', featured: false,
+            summary: 'Daily multi-platform publishing, influencer/UGC coordination, paid boosting & AI DM qualification.',
+            features: ['30 daily posts + 15 studio-edited reels/mo', '24/7 automated Instagram/Facebook DM funnel', 'Paid boost management + creative A/B tests', 'Competitor trend monitoring & viral scripting', 'Dedicated social media manager on WhatsApp']
+          }
+        ],
         ecommerce: [
           {
             key: 'eco-launch', name: 'Storefront Launch', usd: 199, bdt: 23900, turnaround: '4–6 DAYS DELIVERY', featured: false,
@@ -2899,6 +2920,57 @@
             key: 'ai-suite', name: 'Autonomous AI Operations', usd: 799, bdt: 95900, turnaround: '10–14 DAYS DELIVERY', featured: false,
             summary: 'Multi-agent AI workforce integrated into your internal tools, BI dashboards & APIs.',
             features: ['Multi-agent orchestration with tool access', 'Private self-hosted or cloud LLM routing', 'Live executive KPI & automation dashboard', 'Security guardrails & audit logging', 'Full source ownership & team training']
+          }
+        ],
+        crm: [
+          {
+            key: 'crm-book', name: 'Booking & CRM Setup', usd: 199, bdt: 23900, turnaround: '3–5 DAYS DELIVERY', featured: false,
+            summary: 'Stop managing clients in messy chats—get automated appointment booking, CRM & reminders.',
+            features: ['Online appointment/table/clinic booking portal', 'HubSpot, Notion, or Airtable CRM pipeline', 'Automated WhatsApp & email booking reminders', 'Lead intake forms synced with zero manual entry', 'Staff training video & SOP guide']
+          },
+          {
+            key: 'crm-ops', name: 'Custom Operations Portal', usd: 499, bdt: 59900, turnaround: '8–12 DAYS DELIVERY', featured: true,
+            summary: 'Tailored internal web app for inventory, POS, invoicing, client portals, or team workflows.',
+            features: ['Custom role-based admin & staff dashboard', 'Inventory, orders, invoicing & PDF receipts', 'Automated low-stock & payment notifications', 'CSV/Excel import-export & backup sync', 'Full source code & cloud hosting setup']
+          },
+          {
+            key: 'crm-erp', name: 'Full Business ERP Suite', usd: 1199, bdt: 143900, turnaround: '16–24 DAYS DELIVERY', featured: false,
+            summary: 'End-to-end custom ERP uniting HR, attendance, finance, multi-branch stock & executive BI.',
+            features: ['Multi-branch inventory, sales & finance modules', 'HR, payroll, role permissions & audit logs', 'Mobile companion access for managers & field staff', 'API integrations with accounting & payment gateways', '45 days onboarding & priority SLA']
+          }
+        ],
+        courses: [
+          {
+            key: 'crs-launch', name: 'Course & Coaching Funnel', usd: 199, bdt: 23900, turnaround: '4–6 DAYS DELIVERY', featured: false,
+            summary: 'Launch your online course or 1:1 coaching program with instant enrollment & payment checkout.',
+            features: ['High-converting course/coaching sales page', 'Stripe, PayPal, bKash & Nagad checkout setup', 'Automated welcome email & calendar booking', 'Clean syllabus & testimonial showcase', 'Mobile-optimized & ready to advertise']
+          },
+          {
+            key: 'crs-lms', name: 'Full Online Academy LMS', usd: 449, bdt: 53900, turnaround: '7–12 DAYS DELIVERY', featured: true,
+            summary: 'Your own branded Udemy-style academy with protected video lessons, quizzes & auto-certificates.',
+            features: ['Branded student login & video course portal', 'Drip lessons, quizzes & auto PDF certificates', 'Multi-currency & local bKash/Stripe payments', 'Student progress dashboard & instructor panel', 'Zero monthly platform revenue-share fees']
+          },
+          {
+            key: 'crs-emp', name: 'Academy + Mobile App Pod', usd: 899, bdt: 107900, turnaround: '14–21 DAYS DELIVERY', featured: false,
+            summary: 'Complete EdTech platform with web LMS, Android/iOS student app, AI tutor & launch video ads.',
+            features: ['Web academy + native Flutter student app', '24/7 AI study assistant trained on your lessons', 'Live Zoom/Meet class scheduling & community feed', 'Promo launch video + 5 enrollment ad creatives', 'Full source code & IP ownership']
+          }
+        ],
+        portfolio: [
+          {
+            key: 'prt-pro', name: 'Executive Portfolio & CV', usd: 79, bdt: 9500, turnaround: '2–3 DAYS DELIVERY', featured: false,
+            summary: 'Stand out to recruiters, clients, or universities with a sleek personal site and ATS-ready CV.',
+            features: ['Custom 1-page personal portfolio website', 'ATS-optimized modern resume / CV design', 'LinkedIn headline, bio & banner makeover', 'Direct contact, WhatsApp & calendar button', 'Free fast hosting setup (custom domain ready)']
+          },
+          {
+            key: 'prt-brand', name: 'Founder / Expert Brand', usd: 199, bdt: 23900, turnaround: '4–6 DAYS DELIVERY', featured: true,
+            summary: 'Position yourself as a top authority—multi-page personal site, booking funnel & media kit.',
+            features: ['Multi-page luxury personal brand website', 'Case studies, blog & speaking/media kit', 'Paid consultation booking + payment integration', 'LinkedIn & X profile growth kit + 5 templates', 'SEO setup so your name ranks #1 on Google']
+          },
+          {
+            key: 'prt-3d', name: 'Interactive 3D Portfolio', usd: 399, bdt: 47900, turnaround: '6–10 DAYS DELIVERY', featured: false,
+            summary: 'Unforgettable Three.js / WebGL personal showcase built for creative directors, founders & studios.',
+            features: ['Custom interactive 3D / WebGL hero experience', 'Bespoke motion transitions & case study layouts', 'AI personal assistant trained on your bio/work', 'Custom domain, analytics & 60fps optimization', 'Full source code & lifetime ownership']
           }
         ],
         motion: [
