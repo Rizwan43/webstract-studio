@@ -2781,7 +2781,7 @@
         </div>
 
         <div class="division-tabs reveal" id="work-tabs" role="tablist" aria-label="Portfolio categories" style="margin-bottom: 28px;">
-          <button type="button" class="div-tab active" data-work-cat="All">All Gems (6)</button>
+          <button type="button" class="div-tab active" id="work-tab-all" data-work-cat="All">All Live Demos</button>
           <button type="button" class="div-tab" data-work-cat="AI & Systems">AI &amp; Systems</button>
           <button type="button" class="div-tab" data-work-cat="Mobile & Web">Mobile &amp; Web</button>
           <button type="button" class="div-tab" data-work-cat="Video, 3D & Audio">Video, 3D &amp; Audio</button>
@@ -2789,6 +2789,9 @@
         </div>
 
         <div class="work-grid reveal" id="work-grid"></div>
+        <div id="work-toggle-wrap" style="display:none;text-align:center;margin-top:28px;">
+          <button type="button" class="btn-secondary" id="work-toggle-btn" style="height:44px;padding:0 24px;border-color:rgba(253,230,138,0.38);color:#FDE68A;">Show All Live Demos ↓</button>
+        </div>
       </div>
     </section>
 
@@ -4665,6 +4668,8 @@
       ];
 
       let activeWorkCat = 'All';
+      let workExpanded = false;
+      const WORK_INITIAL_LIMIT = 6;
       let activeWorkGem = PORTFOLIO_GEMS[0];
       const workGrid = document.getElementById('work-grid');
       const workModal = document.getElementById('work-modal');
@@ -4688,9 +4693,29 @@
       }
 
       function renderWork() {
-        const list = activeWorkCat === 'All'
+        const allTab = document.getElementById('work-tab-all');
+        if (allTab) allTab.textContent = 'All Live Demos (' + PORTFOLIO_GEMS.length + ')';
+
+        const filtered = activeWorkCat === 'All'
           ? PORTFOLIO_GEMS
           : PORTFOLIO_GEMS.filter((g) => g.cat === activeWorkCat);
+
+        const shouldCollapse = activeWorkCat === 'All' && !workExpanded && filtered.length > WORK_INITIAL_LIMIT;
+        const list = shouldCollapse ? filtered.slice(0, WORK_INITIAL_LIMIT) : filtered;
+
+        const toggleWrap = document.getElementById('work-toggle-wrap');
+        const toggleBtn = document.getElementById('work-toggle-btn');
+        if (toggleWrap && toggleBtn) {
+          if (activeWorkCat === 'All' && filtered.length > WORK_INITIAL_LIMIT) {
+            toggleWrap.style.display = 'block';
+            const remaining = filtered.length - WORK_INITIAL_LIMIT;
+            toggleBtn.textContent = workExpanded
+              ? 'Show Less ↑'
+              : 'Show All ' + filtered.length + ' Live Demos (' + remaining + ' More) ↓';
+          } else {
+            toggleWrap.style.display = 'none';
+          }
+        }
 
         workGrid.innerHTML = list
           .map((g) => {
@@ -4806,6 +4831,17 @@
         renderPricing();
         document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
       });
+
+      const workToggleBtn = document.getElementById('work-toggle-btn');
+      if (workToggleBtn) {
+        workToggleBtn.addEventListener('click', () => {
+          workExpanded = !workExpanded;
+          renderWork();
+          if (!workExpanded) {
+            document.getElementById('work').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      }
 
       document.querySelectorAll('#work-tabs .div-tab').forEach((tab) => {
         tab.addEventListener('click', () => {
