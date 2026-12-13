@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive 3D WebGL Studio — Live Demo | Webstract Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #06080E; color: #F5F6FA; overflow: hidden; height: 100vh; }
+    canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    .hud-top {
+      position: fixed; top: 16px; left: 16px; right: 16px;
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+    }
+    .tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.1em;
+      padding: 7px 12px; border-radius: 999px; background: rgba(7,8,13,0.82);
+      border: 1px solid rgba(255,255,255,0.12); color: #FDE68A;
+    }
+    .dock {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      background: rgba(10,13,22,0.9); border: 1px solid rgba(255,255,255,0.12);
+      padding: 8px 12px; border-radius: 999px; max-width: 94vw;
+    }
+    .btn {
+      padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1);
+      background: transparent; color: #CBD5E1; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+    }
+    .btn.active { background: #FDE68A; color: #06080E; border-color: #FDE68A; }
+  </style>
+</head>
+<body>
+  <div class="hud-top">
+    <div class="tag">3D WEBGL PRODUCT STUDIO · DRAG TO ROTATE 360°</div>
+    <div class="tag" style="color:#60A5FA;">60FPS THREE.JS</div>
+  </div>
+  <div class="dock">
+    <button class="btn active" onclick="setMat('gold', this)">Champagne Gold</button>
+    <button class="btn" onclick="setMat('chrome', this)">Obsidian Chrome</button>
+    <button class="btn" onclick="setMat('sapphire', this)">Glacial Sapphire</button>
+    <button class="btn" onclick="setMat('wire', this)">Blueprint Wire</button>
+    <button class="btn" id="spin-btn" onclick="toggleSpin()">Auto-Orbit: ON</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script>
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.z = 5.2;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    const knotGeo = new THREE.TorusKnotGeometry(1.15, 0.34, 140, 28);
+    const mat = new THREE.MeshStandardMaterial({ color: 0xfde68a, metalness: 0.92, roughness: 0.16 });
+    const mesh = new THREE.Mesh(knotGeo, mat);
+    group.add(mesh);
+
+    const ringGeo = new THREE.TorusGeometry(2.1, 0.015, 12, 96);
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.45 });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.rotation.x = 1.2;
+    group.add(ring);
+
+    const l1 = new THREE.DirectionalLight(0xfde68a, 3.2); l1.position.set(4, 4, 5); scene.add(l1);
+    const l2 = new THREE.DirectionalLight(0x60a5fa, 2.6); l2.position.set(-4, -3, 3); scene.add(l2);
+    const amb = new THREE.AmbientLight(0xffffff, 0.55); scene.add(amb);
+
+    let autoSpin = true, dragging = false, px = 0, py = 0;
+    renderer.domElement.addEventListener('pointerdown', (e) => { dragging = true; px = e.clientX; py = e.clientY; });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      group.rotation.y += (e.clientX - px) * 0.008;
+      group.rotation.x += (e.clientY - py) * 0.008;
+      px = e.clientX; py = e.clientY;
+    });
+
+    function setMat(type, btn) {
+      document.querySelectorAll('.dock .btn').forEach(b => { if (b.id !== 'spin-btn') b.classList.remove('active'); });
+      btn.classList.add('active');
+      mat.wireframe = false;
+      if (type === 'gold') { mat.color.setHex(0xfde68a); mat.metalness = 0.92; mat.roughness = 0.16; }
+      else if (type === 'chrome') { mat.color.setHex(0xcbd5e1); mat.metalness = 0.98; mat.roughness = 0.08; }
+      else if (type === 'sapphire') { mat.color.setHex(0x60a5fa); mat.metalness = 0.78; mat.roughness = 0.14; }
+      else if (type === 'wire') { mat.color.setHex(0x34d399); mat.metalness = 0.4; mat.roughness = 0.4; mat.wireframe = true; }
+    }
+    function toggleSpin() {
+      autoSpin = !autoSpin;
+      document.getElementById('spin-btn').textContent = 'Auto-Orbit: ' + (autoSpin ? 'ON' : 'OFF');
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (autoSpin && !dragging) {
+        group.rotation.y += 0.006;
+        group.rotation.x += 0.002;
+      }
+      ring.rotation.z -= 0.004;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA AI Booking Concierge — Live Demo | Webstract Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #070910; color: #F4F6FB; min-height: 100vh; padding: 20px; }
+    .wrap { max-width: 1020px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .card { background: #0D111C; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; }
+    .kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: #60A5FA; letter-spacing: 0.1em; }
+    h1 { font-size: 1.45rem; margin-top: 6px; }
+    .sub { color: #94A3B8; font-size: 0.84rem; margin-top: 6px; line-height: 1.5; }
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
+    .slot {
+      padding: 10px 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.03); color: #E2E8F0; font-size: 0.78rem; cursor: pointer; text-align: center;
+    }
+    .slot.active { border-color: #FDE68A; background: rgba(253,230,138,0.14); color: #FDE68A; font-weight: 600; }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12);
+      background: #070910; color: #F4F6FB; font-size: 0.84rem; margin-top: 8px;
+    }
+    .btn {
+      margin-top: 14px; padding: 11px 16px; border-radius: 10px; border: none;
+      background: #FDE68A; color: #070910; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+    }
+    .chat-box { flex: 1; min-height: 250px; max-height: 310px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin: 12px 0; padding-right: 4px; }
+    .msg { padding: 10px 13px; border-radius: 12px; font-size: 0.82rem; line-height: 1.45; max-width: 88%; }
+    .msg.bot { background: rgba(96,165,250,0.12); border: 1px solid rgba(96,165,250,0.22); align-self: flex-start; }
+    .msg.usr { background: rgba(253,230,138,0.14); border: 1px solid rgba(253,230,138,0.26); align-self: flex-end; color: #FDE68A; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip { padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #CBD5E1; font-size: 0.72rem; cursor: pointer; }
+    .chip:hover { border-color: #60A5FA; color: #60A5FA; }
+    .chat-form { display: flex; gap: 8px; }
+    .confirm { display: none; margin-top: 12px; padding: 12px; border-radius: 10px; background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.3); color: #34D399; font-size: 0.8rem; }
+    @media (max-width: 760px) { .wrap { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="card">
+      <div class="kicker">LIVE BOOKING ENGINE DEMO</div>
+      <h1>Aura Dental &amp; Aesthetics</h1>
+      <p class="sub">Test how Webstract Studio turns cold visitors into confirmed calendar bookings automatically in under 20 seconds.</p>
+
+      <select id="service">
+        <option>Consultation &amp; Smile Scan ($49)</option>
+        <option>Laser Whitening Session ($149)</option>
+        <option>Full Cosmetic Plan ($299)</option>
+      </select>
+
+      <div style="font-size:0.78rem;color:#94A3B8;margin-top:14px;">Pick Tomorrow's Slot:</div>
+      <div class="slots" id="slots">
+        <button class="slot active" onclick="pickSlot(this)">10:00 AM</button>
+        <button class="slot" onclick="pickSlot(this)">11:30 AM</button>
+        <button class="slot" onclick="pickSlot(this)">02:00 PM</button>
+        <button class="slot" onclick="pickSlot(this)">04:15 PM</button>
+        <button class="slot" onclick="pickSlot(this)">06:00 PM</button>
+        <button class="slot" onclick="pickSlot(this)">07:30 PM</button>
+      </div>
+
+      <input id="cname" placeholder="Your Name (e.g. Sarah Ahmed)" />
+      <button class="btn" onclick="bookNow()">Confirm Instant Booking →</button>
+      <div class="confirm" id="confirm"></div>
+    </section>
+
+    <section class="card">
+      <div class="kicker">24/7 AI RECEPTIONIST DEMO</div>
+      <h2 style="font-size:1.1rem;margin-top:4px;">Ask Aura AI Anything</h2>
+      <div class="chat-box" id="chat">
+        <div class="msg bot">Hi! I'm Aura's 24/7 AI Receptionist built by Webstract Studio. Ask about pricing, availability, or WhatsApp reminders!</div>
+      </div>
+      <div class="chips">
+        <button class="chip" onclick="ask('What are your prices?')">Prices?</button>
+        <button class="chip" onclick="ask('Do you send WhatsApp reminders?')">WhatsApp reminders?</button>
+        <button class="chip" onclick="ask('How fast can Webstract build this for my business?')">Build this for me?</button>
+      </div>
+      <form class="chat-form" onsubmit="event.preventDefault(); askInput();">
+        <input id="cinput" style="margin-top:0;" placeholder="Type a question..." />
+        <button class="btn" style="margin-top:0;white-space:nowrap;">Send</button>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    let chosenSlot = '10:00 AM';
+    function pickSlot(btn) {
+      document.querySelectorAll('.slot').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      chosenSlot = btn.textContent;
+    }
+    function bookNow() {
+      const name = (document.getElementById('cname').value || 'Guest').trim();
+      const srv = document.getElementById('service').value;
+      const box = document.getElementById('confirm');
+      box.style.display = 'block';
+      box.textContent = '✓ Confirmed for ' + name + ' — ' + srv + ' at ' + chosenSlot + '. Calendar invite + WhatsApp reminder triggered automatically!';
+      addMsg('bot', 'Booking locked for ' + name + ' at ' + chosenSlot + '! A confirmation SMS/WhatsApp has been queued.');
+    }
+    function addMsg(role, txt) {
+      const chat = document.getElementById('chat');
+      const d = document.createElement('div');
+      d.className = 'msg ' + role;
+      d.textContent = txt;
+      chat.appendChild(d);
+      chat.scrollTop = chat.scrollHeight;
+    }
+    function ask(q) {
+      addMsg('usr', q);
+      const l = q.toLowerCase();
+      let ans = 'We can customize this exact AI booking + CRM flow for your clinic, salon, or agency in 3–5 days with zero monthly SaaS bloat.';
+      if (l.includes('price')) ans = 'Consultations start at $49, Laser Whitening is $149, and Full Plans are $299—all bookable right on the left!';
+      else if (l.includes('whatsapp')) ans = 'Yes! Every booking triggers instant WhatsApp & Email confirmations plus a 2-hour no-show prevention reminder.';
+      else if (l.includes('build')) ans = 'Webstract Studio ships this full website + 24/7 AI Receptionist + Calendar CRM in 5 days starting at $299 (50/50 milestone).';
+      setTimeout(() => addMsg('bot', ans), 350);
+    }
+    function askInput() {
+      const inp = document.getElementById('cinput');
+      if (!inp.value.trim()) return;
+      ask(inp.value.trim());
+      inp.value = '';
+    }
+  </script>
+</body>
+</html>

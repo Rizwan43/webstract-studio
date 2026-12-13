@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Webstract Studio Explainer Reel — Live Video Player</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif; background: #06080E; color: #F5F6FA;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .stage {
+      max-width: 960px; width: 100%; display: grid; grid-template-columns: 300px 1fr; gap: 26px; align-items: center;
+    }
+    .phone {
+      background: #0D111C; border: 2px solid rgba(253,230,138,0.28); border-radius: 34px;
+      padding: 10px; box-shadow: 0 24px 70px rgba(0,0,0,0.65); position: relative;
+    }
+    .screen {
+      border-radius: 24px; overflow: hidden; aspect-ratio: 9 / 16; background: #000; position: relative;
+    }
+    video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .info { display: flex; flex-direction: column; gap: 14px; }
+    .kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #FDE68A; letter-spacing: 0.12em; }
+    h1 { font-size: 1.7rem; line-height: 1.2; }
+    .desc { color: #94A3B8; font-size: 0.88rem; line-height: 1.6; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05); color: #F5F6FA; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .btn.primary { background: #FDE68A; color: #06080E; border-color: #FDE68A; }
+    .chapters { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .chap {
+      padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.08);
+      background: #0D111C; color: #CBD5E1; font-size: 0.78rem; text-align: left; cursor: pointer;
+    }
+    .chap:hover { border-color: #60A5FA; color: #F5F6FA; }
+    .chap span { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: #60A5FA; margin-bottom: 2px; }
+    .specs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .spec { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); color: #94A3B8; }
+    @media (max-width: 760px) {
+      .stage { grid-template-columns: 1fr; justify-items: center; }
+      .phone { width: 260px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="phone">
+      <div class="screen">
+        <video id="vid" src="../../assets/Webstract_Studio_Explainer.mp4" poster="../../assets/work_explainer_reel.jpg" controls playsinline preload="metadata"></video>
+      </div>
+    </div>
+
+    <div class="info">
+      <div class="kicker">LIVE COMMERCIAL REEL · 1080×1920 HD</div>
+      <h1>Webstract Studio — 30s High-Retention Explainer</h1>
+      <p class="desc">Produced end-to-end by our Video Editor (Agent 21), Scriptwriter (Agent 23), and Sound Engineer (Agent 22) — kinetic captions, motion graphics, and broadcast-loudness voiceover built for YouTube Shorts, Reels &amp; TikTok.</p>
+
+      <div class="controls">
+        <button class="btn primary" id="play-btn" onclick="togglePlay()">▶ Play Reel</button>
+        <button class="btn" id="mute-btn" onclick="toggleMute()">🔊 Sound On</button>
+        <button class="btn" onclick="seekTo(0)">↺ Replay</button>
+      </div>
+
+      <div class="chapters">
+        <button class="chap" onclick="seekTo(0)"><span>00:00</span>Scroll-Stopping Hook</button>
+        <button class="chap" onclick="seekTo(8)"><span>00:08</span>30-Specialist Engine</button>
+        <button class="chap" onclick="seekTo(17)"><span>00:17</span>Fixed Pricing &amp; Speed</button>
+        <button class="chap" onclick="seekTo(24)"><span>00:24</span>Conversion Call-to-Action</button>
+      </div>
+
+      <div class="specs">
+        <span class="spec">1080×1920 VERTICAL</span>
+        <span class="spec">FFMPEG + KINETIC TYPE</span>
+        <span class="spec">-14 LUFS MASTERED</span>
+        <span class="spec">24-48H TURNAROUND</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const vid = document.getElementById('vid');
+    const playBtn = document.getElementById('play-btn');
+    const muteBtn = document.getElementById('mute-btn');
+    function togglePlay() {
+      if (vid.paused) { vid.play(); playBtn.textContent = '⏸ Pause Reel'; }
+      else { vid.pause(); playBtn.textContent = '▶ Play Reel'; }
+    }
+    function toggleMute() {
+      vid.muted = !vid.muted;
+      muteBtn.textContent = vid.muted ? '🔇 Muted' : '🔊 Sound On';
+    }
+    function seekTo(sec) {
+      vid.currentTime = sec;
+      vid.play();
+      playBtn.textContent = '⏸ Pause Reel';
+    }
+    vid.addEventListener('ended', () => { playBtn.textContent = '▶ Play Again'; });
+  </script>
+</body>
+</html>

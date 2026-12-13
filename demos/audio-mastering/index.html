@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Webstract DSP — Live Before / After Audio Mastering Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif; background: #06080E; color: #F5F6FA;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .console {
+      max-width: 860px; width: 100%; background: #0C101B;
+      border: 1px solid rgba(255,255,255,0.09); border-radius: 20px; padding: 24px;
+    }
+    .head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.1em; color: #60A5FA; }
+    h1 { font-size: 1.35rem; margin-top: 4px; }
+    .toggle-group { display: flex; background: #06080E; padding: 4px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); }
+    .tbtn {
+      padding: 9px 18px; border-radius: 9px; border: none; background: transparent;
+      color: #94A3B8; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+    }
+    .tbtn.active.raw { background: rgba(148,163,184,0.2); color: #F8FAFC; }
+    .tbtn.active.master { background: #FDE68A; color: #06080E; }
+    canvas {
+      width: 100%; height: 180px; background: #070A12; border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.07); display: block; margin-bottom: 18px;
+    }
+    .meters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+    .meter { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 12px; }
+    .mval { font-family: 'JetBrains Mono', monospace; font-size: 1.05rem; font-weight: 600; color: #FDE68A; margin-top: 4px; }
+    .foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .play {
+      padding: 12px 24px; border-radius: 12px; border: none;
+      background: #FDE68A; color: #06080E; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    }
+    @media (max-width: 640px) { .meters { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="console">
+    <div class="head">
+      <div>
+        <div class="mono">AGENT 22 · LIVE WEB AUDIO DSP ENGINE</div>
+        <h1>Before / After Mastering Switcher</h1>
+      </div>
+      <div class="toggle-group">
+        <button class="tbtn raw" id="btn-raw" onclick="setMode('raw')">BEFORE · RAW MIX</button>
+        <button class="tbtn active master" id="btn-master" onclick="setMode('master')">AFTER · WEBSTRACT MASTER</button>
+      </div>
+    </div>
+
+    <canvas id="viz" width="800" height="180"></canvas>
+
+    <div class="meters">
+      <div class="meter"><div class="mono">LOUDNESS</div><div class="mval" id="m-lufs">-14.0 LUFS</div></div>
+      <div class="meter"><div class="mono">AIR &amp; CLARITY</div><div class="mval" id="m-air">+4.8 dB</div></div>
+      <div class="meter"><div class="mono">SUB PUNCH</div><div class="mval" id="m-sub">+3.5 dB</div></div>
+      <div class="meter"><div class="mono">LIMITER</div><div class="mval" id="m-lim">-1.0 dBTP</div></div>
+    </div>
+
+    <div class="foot">
+      <button class="play" id="play-btn" onclick="toggleAudio()">▶ Start Live Studio Loop</button>
+      <div style="font-size:0.8rem;color:#94A3B8;">Click <strong>BEFORE</strong> vs <strong>AFTER</strong> while playing to hear real-time EQ, compression &amp; loudness mastering.</div>
+    </div>
+  </div>
+
+  <script>
+    let ctx, masterGain, lowShelf, highShelf, midCut, comp, analyser, timer, playing = false, mode = 'master', step = 0;
+    const canvas = document.getElementById('viz');
+    const c2d = canvas.getContext('2d');
+
+    function initAudio() {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      lowShelf = ctx.createBiquadFilter(); lowShelf.type = 'lowshelf'; lowShelf.frequency.value = 110;
+      midCut = ctx.createBiquadFilter(); midCut.type = 'peaking'; midCut.frequency.value = 420; midCut.Q.value = 1.2;
+      highShelf = ctx.createBiquadFilter(); highShelf.type = 'highshelf'; highShelf.frequency.value = 4800;
+      comp = ctx.createDynamicsCompressor();
+      masterGain = ctx.createGain();
+      analyser = ctx.createAnalyser(); analyser.fftSize = 128;
+
+      lowShelf.connect(midCut);
+      midCut.connect(highShelf);
+      highShelf.connect(comp);
+      comp.connect(masterGain);
+      masterGain.connect(analyser);
+      analyser.connect(ctx.destination);
+      applyDSP();
+    }
+
+    function applyDSP() {
+      if (!ctx) return;
+      const t = ctx.currentTime;
+      if (mode === 'master') {
+        lowShelf.gain.setTargetAtTime(5.2, t, 0.04);
+        midCut.gain.setTargetAtTime(-3.2, t, 0.04);
+        highShelf.gain.setTargetAtTime(6.5, t, 0.04);
+        comp.threshold.setTargetAtTime(-16, t, 0.04);
+        comp.ratio.setTargetAtTime(4.5, t, 0.04);
+        masterGain.gain.setTargetAtTime(0.85, t, 0.04);
+      } else {
+        lowShelf.gain.setTargetAtTime(-2.5, t, 0.04);
+        midCut.gain.setTargetAtTime(2.8, t, 0.04);
+        highShelf.gain.setTargetAtTime(-5.5, t, 0.04);
+        comp.threshold.setTargetAtTime(-2, t, 0.04);
+        comp.ratio.setTargetAtTime(1.2, t, 0.04);
+        masterGain.gain.setTargetAtTime(0.45, t, 0.04);
+      }
+    }
+
+    function setMode(m) {
+      mode = m;
+      document.getElementById('btn-raw').classList.toggle('active', m === 'raw');
+      document.getElementById('btn-master').classList.toggle('active', m === 'master');
+      document.getElementById('m-lufs').textContent = m === 'master' ? '-14.0 LUFS' : '-21.4 LUFS';
+      document.getElementById('m-air').textContent = m === 'master' ? '+4.8 dB' : '0.0 dB';
+      document.getElementById('m-sub').textContent = m === 'master' ? '+3.5 dB' : '0.0 dB';
+      document.getElementById('m-lim').textContent = m === 'master' ? '-1.0 dBTP' : 'BYPASSED';
+      applyDSP();
+    }
+
+    function playNote(freq, dur, type, vol) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = type; osc.frequency.value = freq;
+      g.gain.setValueAtTime(vol, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+      osc.connect(g); g.connect(lowShelf);
+      osc.start(); osc.stop(ctx.currentTime + dur);
+    }
+
+    function tick() {
+      const chords = [[220, 261.63, 329.63, 392], [174.61, 220, 261.63, 329.63], [196, 246.94, 293.66, 392], [164.81, 196, 246.94, 329.63]];
+      if (step % 4 === 0) {
+        const ch = chords[(step / 4) % chords.length];
+        ch.forEach(f => playNote(f, 0.9, 'triangle', 0.08));
+        playNote(ch[0] / 2, 0.85, 'sine', 0.18);
+      }
+      if (step % 2 === 0) playNote(68, 0.14, 'sine', 0.25);
+      else playNote(5200, 0.04, 'sawtooth', 0.025);
+      step++;
+    }
+
+    function draw() {
+      requestAnimationFrame(draw);
+      c2d.fillStyle = '#070A12';
+      c2d.fillRect(0, 0, canvas.width, canvas.height);
+      const bars = 48;
+      let data = new Uint8Array(bars);
+      if (analyser && playing) analyser.getByteFrequencyData(data);
+      for (let i = 0; i < bars; i++) {
+        const val = playing ? data[i] : 18 + Math.sin(Date.now() * 0.003 + i * 0.35) * 10;
+        const h = Math.max(6, (val / 255) * (canvas.height - 24));
+        const x = i * (canvas.width / bars) + 4;
+        const w = (canvas.width / bars) - 6;
+        c2d.fillStyle = mode === 'master' ? (i % 2 === 0 ? '#FDE68A' : '#60A5FA') : '#64748B';
+        c2d.fillRect(x, canvas.height - h - 10, w, h);
+      }
+    }
+    draw();
+
+    function toggleAudio() {
+      if (!ctx) initAudio();
+      if (ctx.state === 'suspended') ctx.resume();
+      if (!playing) {
+        playing = true;
+        tick();
+        timer = setInterval(tick, 280);
+        document.getElementById('play-btn').textContent = '⏹ Stop Studio Loop';
+      } else {
+        playing = false;
+        clearInterval(timer);
+        document.getElementById('play-btn').textContent = '▶ Start Live Studio Loop';
+      }
+    }
+  </script>
+</body>
+</html>

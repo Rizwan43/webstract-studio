@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOIR ATELIER — Live E-Commerce Demo | Webstract Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #07080D; color: #F5F6FA; min-height: 100vh; }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 24px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      position: sticky; top: 0; background: rgba(7,8,13,0.95); z-index: 10;
+    }
+    .logo { font-family: 'Instrument Serif', serif; font-size: 1.5rem; letter-spacing: 0.04em; color: #FDE68A; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .pill {
+      padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04); color: #F5F6FA; font-size: 0.78rem; cursor: pointer;
+    }
+    .pill.gold { background: #FDE68A; color: #07080D; border-color: #FDE68A; font-weight: 600; }
+    .hero {
+      padding: 36px 24px 20px; max-width: 1100px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;
+    }
+    .hero h1 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); font-weight: 600; letter-spacing: -0.02em; }
+    .hero h1 em { font-family: 'Instrument Serif', serif; font-style: italic; color: #FDE68A; font-weight: 400; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .fbtn {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1);
+      background: transparent; color: #94A3B8; font-size: 0.78rem; cursor: pointer;
+    }
+    .fbtn.active { background: #F5F6FA; color: #07080D; font-weight: 600; }
+    .grid {
+      max-width: 1100px; margin: 12px auto 40px; padding: 0 24px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px;
+    }
+    .card {
+      background: #0E111B; border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(253,230,138,0.35); }
+    .art {
+      height: 175px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; padding: 18px; text-align: center;
+    }
+    .badge {
+      position: absolute; top: 10px; left: 10px; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem; padding: 3px 8px; border-radius: 999px;
+      background: rgba(7,8,13,0.8); color: #FDE68A; border: 1px solid rgba(253,230,138,0.3);
+    }
+    .icon { font-size: 2.5rem; margin-bottom: 6px; }
+    .body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .title { font-size: 0.96rem; font-weight: 600; }
+    .sub { font-size: 0.78rem; color: #94A3B8; line-height: 1.45; flex: 1; }
+    .row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+    .price { font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; color: #FDE68A; font-weight: 600; }
+    .add {
+      padding: 7px 12px; border-radius: 8px; border: none;
+      background: #F5F6FA; color: #07080D; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+    }
+    .add:hover { background: #FDE68A; }
+    .drawer {
+      position: fixed; top: 0; right: -380px; width: 340px; max-width: 92vw; height: 100vh;
+      background: #0C101A; border-left: 1px solid rgba(255,255,255,0.12);
+      z-index: 30; padding: 20px; display: flex; flex-direction: column; transition: right 0.28s ease;
+    }
+    .drawer.open { right: 0; }
+    .cart-list { flex: 1; overflow-y: auto; margin: 16px 0; display: flex; flex-direction: column; gap: 10px; }
+    .cart-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.04); font-size: 0.82rem;
+    }
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #34D399; color: #06080E; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 40;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo">NOIR ATELIER</div>
+    <div class="nav-actions">
+      <button class="pill" id="curr-btn" onclick="toggleCurr()">USD ($)</button>
+      <button class="pill gold" onclick="toggleCart()">Bag (<span id="bag-count">0</span>)</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:#60A5FA;letter-spacing:0.12em;">WEBSTRACT LIVE E-COMMERCE DEMO</div>
+      <h1>Curated Essentials, <em>Instant Checkout</em></h1>
+    </div>
+    <div class="filters">
+      <button class="fbtn active" onclick="setCat('All', this)">All</button>
+      <button class="fbtn" onclick="setCat('Audio', this)">Audio</button>
+      <button class="fbtn" onclick="setCat('Timepieces', this)">Timepieces</button>
+      <button class="fbtn" onclick="setCat('Carry', this)">Carry</button>
+    </div>
+  </section>
+
+  <section class="grid" id="grid"></section>
+
+  <aside class="drawer" id="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong>Your Bag</strong>
+      <button class="pill" onclick="toggleCart()">Close ×</button>
+    </div>
+    <div class="cart-list" id="cart-list"></div>
+    <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:14px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+        <span style="color:#94A3B8;">Total</span>
+        <strong id="cart-total" style="color:#FDE68A;">$0</strong>
+      </div>
+      <button class="pill gold" style="width:100%;padding:12px;" onclick="checkout()">Complete Demo Order →</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast">Added to bag</div>
+
+  <script>
+    const PRODUCTS = [
+      { id: 1, cat: 'Timepieces', name: 'Obsidian Chrono 40mm', desc: 'Sapphire crystal, brushed titanium bezel, Japanese automatic movement.', usd: 289, icon: '⌚', bg: 'linear-gradient(135deg,#111827,#1E293B)', tag: 'BESTSELLER' },
+      { id: 2, cat: 'Audio', name: 'Studio Reference ANC', desc: '45-hour battery, lossless USB-C DAC, adaptive studio noise cancelling.', usd: 219, icon: '🎧', bg: 'linear-gradient(135deg,#17153B,#0F172A)', tag: 'NEW DROP' },
+      { id: 3, cat: 'Carry', name: 'Carbon Tech Folio', desc: 'Waterproof ballistic weave with magnetic 16" laptop sleeve.', usd: 149, icon: '💼', bg: 'linear-gradient(135deg,#1E1B24,#0D1321)', tag: 'LIMITED' },
+      { id: 4, cat: 'Audio', name: 'Pocket Condenser Mic', desc: 'Broadcast-grade USB-C capsule engineered for creators & podcasts.', usd: 129, icon: '🎙️', bg: 'linear-gradient(135deg,#0C1A2A,#152238)', tag: 'CREATOR PICK' }
+    ];
+    let curr = 'USD', cat = 'All', cart = [];
+
+    function fmt(usd) {
+      return curr === 'USD' ? '$' + usd : '৳' + (usd * 120).toLocaleString();
+    }
+    function notify(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
+    }
+    function render() {
+      const items = cat === 'All' ? PRODUCTS : PRODUCTS.filter(p => p.cat === cat);
+      document.getElementById('grid').innerHTML = items.map(p => (
+        '<article class="card">' +
+          '<div class="art" style="background:' + p.bg + '"><span class="badge">' + p.tag + '</span><div class="icon">' + p.icon + '</div></div>' +
+          '<div class="body">' +
+            '<div class="title">' + p.name + '</div>' +
+            '<div class="sub">' + p.desc + '</div>' +
+            '<div class="row"><span class="price">' + fmt(p.usd) + '</span><button class="add" onclick="addCart(' + p.id + ')">+ Add</button></div>' +
+          '</div>' +
+        '</article>'
+      )).join('');
+      renderCart();
+    }
+    function setCat(c, btn) {
+      cat = c;
+      document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }
+    function toggleCurr() {
+      curr = curr === 'USD' ? 'BDT' : 'USD';
+      document.getElementById('curr-btn').textContent = curr === 'USD' ? 'USD ($)' : 'BDT (৳)';
+      render();
+    }
+    function addCart(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      cart.push(p);
+      renderCart();
+      notify('Added ' + p.name);
+    }
+    function removeCart(idx) {
+      cart.splice(idx, 1);
+      renderCart();
+    }
+    function renderCart() {
+      document.getElementById('bag-count').textContent = String(cart.length);
+      const list = document.getElementById('cart-list');
+      if (!cart.length) {
+        list.innerHTML = '<div style="color:#64748B;font-size:0.84rem;text-align:center;margin-top:40px;">Your bag is empty. Click + Add on any item!</div>';
+      } else {
+        list.innerHTML = cart.map((p, i) => (
+          '<div class="cart-item"><div><strong>' + p.name + '</strong><div style="color:#FDE68A;font-size:0.76rem;">' + fmt(p.usd) + '</div></div><button class="pill" onclick="removeCart(' + i + ')">×</button></div>'
+        )).join('');
+      }
+      const total = cart.reduce((s, p) => s + p.usd, 0);
+      document.getElementById('cart-total').textContent = fmt(total);
+    }
+    function toggleCart() { document.getElementById('drawer').classList.toggle('open'); }
+    function checkout() {
+      if (!cart.length) return notify('Add a product first!');
+      cart = []; renderCart(); toggleCart();
+      notify('Demo order confirmed! Built by Webstract Studio');
+    }
+    render();
+  </script>
+</body>
+</html>

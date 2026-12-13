@@ -2222,6 +2222,135 @@
       color: var(--text-primary);
     }
 
+    .work-live-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(6, 16, 12, 0.88);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      color: #6EE7B7;
+    }
+
+    .work-live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 8px #34D399;
+    }
+
+    .work-hover-cta {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(7, 8, 13, 0.56);
+      opacity: 0;
+      transition: opacity 0.24s ease;
+    }
+
+    .work-card:hover .work-hover-cta {
+      opacity: 1;
+    }
+
+    .work-hover-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: #FDE68A;
+      color: #07080D;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .work-modal-dialog {
+      max-width: 1060px !important;
+      width: 95vw !important;
+    }
+
+    .preview-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px 12px 0 0;
+      background: #0B0F1A;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: none;
+    }
+
+    .preview-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .preview-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .preview-pill:hover {
+      border-color: rgba(253, 230, 138, 0.4);
+      color: var(--text-primary);
+    }
+
+    .preview-pill.active {
+      background: #FDE68A;
+      color: #07080D;
+      border-color: #FDE68A;
+      font-weight: 600;
+    }
+
+    .preview-stage {
+      width: 100%;
+      background: #05070C;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 0 0 12px 12px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .preview-iframe {
+      width: 100%;
+      height: 520px;
+      border: none;
+      background: #06080E;
+      display: block;
+      transition: width 0.28s ease;
+    }
+
+    .preview-iframe.mobile-mode {
+      width: 390px;
+      max-width: 100%;
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
     .work-modal-img {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -2989,36 +3118,54 @@
     </footer>
   </div>
 
-  <!-- ================= CASE STUDY MODAL (OUR WORK) ================= -->
+  <!-- ================= LIVE PREVIEW & CASE STUDY THEATER MODAL (OUR WORK) ================= -->
   <div class="modal-backdrop" id="work-modal" role="dialog" aria-modal="true" aria-labelledby="work-modal-title">
-    <div class="modal-dialog" data-lenis-prevent>
+    <div class="modal-dialog work-modal-dialog" data-lenis-prevent>
       <div class="modal-head">
         <div>
           <div class="work-cat" id="work-modal-cat">AI &amp; SYSTEMS</div>
-          <h3 class="modal-title" id="work-modal-title" style="margin-top:4px;">Case Study</h3>
+          <h3 class="modal-title" id="work-modal-title" style="margin-top:4px;">Live Project Preview</h3>
           <p class="modal-sub" id="work-modal-metric"></p>
         </div>
-        <button type="button" class="modal-close" id="work-modal-close" aria-label="Close case study">×</button>
+        <button type="button" class="modal-close" id="work-modal-close" aria-label="Close live preview">×</button>
       </div>
 
-      <img id="work-modal-img" class="work-modal-img" src="" alt="" style="display:none;" />
-
-      <div class="work-case-grid">
-        <div class="work-case-box">
-          <div class="work-case-label">The Challenge</div>
-          <div class="work-case-text" id="work-modal-challenge"></div>
+      <div id="work-preview-wrap">
+        <div class="preview-toolbar">
+          <div class="preview-tabs">
+            <button type="button" class="preview-pill active" id="tab-live-view">● Live Interactive Preview</button>
+            <button type="button" class="preview-pill" id="tab-case-view">Case Study Breakdown</button>
+          </div>
+          <div class="preview-tabs" id="device-controls">
+            <button type="button" class="preview-pill active" id="btn-view-desktop">Desktop</button>
+            <button type="button" class="preview-pill" id="btn-view-mobile">Mobile</button>
+            <a class="preview-pill" id="btn-open-fullscreen" href="#" target="_blank" rel="noopener">Open Full Screen ↗</a>
+          </div>
         </div>
-        <div class="work-case-box">
-          <div class="work-case-label">What We Built</div>
-          <div class="work-case-text" id="work-modal-built"></div>
-        </div>
-        <div class="work-case-box">
-          <div class="work-case-label">Live Outcome</div>
-          <div class="work-case-text" id="work-modal-outcome"></div>
+        <div class="preview-stage" id="preview-stage">
+          <iframe id="work-modal-iframe" class="preview-iframe" title="Live Interactive Project Preview" loading="lazy" allow="autoplay; fullscreen"></iframe>
         </div>
       </div>
 
-      <div class="work-tags" id="work-modal-tags" style="margin-bottom: 20px;"></div>
+      <div id="work-case-wrap" style="display:none;">
+        <img id="work-modal-img" class="work-modal-img" src="" alt="" style="display:none;" />
+        <div class="work-case-grid">
+          <div class="work-case-box">
+            <div class="work-case-label">The Challenge</div>
+            <div class="work-case-text" id="work-modal-challenge"></div>
+          </div>
+          <div class="work-case-box">
+            <div class="work-case-label">What We Built</div>
+            <div class="work-case-text" id="work-modal-built"></div>
+          </div>
+          <div class="work-case-box">
+            <div class="work-case-label">Live Outcome</div>
+            <div class="work-case-text" id="work-modal-outcome"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-tags" id="work-modal-tags" style="margin-bottom: 18px;"></div>
 
       <div class="receipt-actions">
         <button type="button" class="btn-primary" id="work-modal-cta" style="flex:1;">Build Something Like This →</button>
@@ -4404,88 +4551,100 @@
         reveals.forEach((el) => el.classList.add('visible'));
       }
 
-      const PORTFOLIO_GEMS = [
+      let PORTFOLIO_GEMS = [
         {
-          id: 'jarvis-os',
+          id: 'jarvis-neural-hud',
           cat: 'AI & Systems',
-          metric: '30 AI Agents · Live Voice',
-          title: 'J.A.R.V.I.S Autonomous AI OS & 3D Neural HUD',
-          desc: 'Real-time 30-specialist multi-agent orchestration engine with native speech-to-speech voice HUD, 13-platform automation, and universal Telegram control.',
+          metric: 'Live Interactive HUD',
+          title: 'JARVIS Neural OS — 30-Agent Live Command HUD',
+          desc: 'Interactive real-time multi-agent orchestration matrix with clickable specialist nodes, live mission routing, and sub-20ms telemetry streaming.',
           img: 'assets/work_jarvis_hud.png',
-          tags: ['Python', 'Gemini Live', 'Three.js HUD', 'SQLite', 'Telegram API'],
+          demoUrl: 'demos/jarvis-hud/index.html',
+          demoType: 'Live Interactive App',
+          tags: ['AI Agents', 'Real-Time HUD', 'WebSockets', 'Orchestration', 'Live Demo'],
           audience: 'ai',
-          challenge: 'Founders and power operators juggle dozens of disconnected tools, bots, and background jobs without a single unified command layer.',
-          built: 'Engineered a persistent 30-agent AI command center with a 60fps 3D Neural HUD, live inter-agent telemetry, background job queue, watchdog recovery, and 13-platform API orchestration.',
-          outcome: 'Turns complex multi-hour workflows (research, coding, video rendering, social publishing) into single voice or Telegram commands.'
+          challenge: 'Complex AI workflows usually run as blind terminal scripts where founders and teams cannot see what agents are doing or control them live.',
+          built: 'Engineered a full command center with an interactive Arc-Reactor core, 30 dedicated specialist workspaces, live mission dispatch, and real-time telemetry.',
+          outcome: 'Turns multi-agent automation into a transparent, one-click studio operating system accessible from desktop and mobile.'
         },
         {
-          id: 'jarvis-android',
+          id: 'noir-atelier-commerce',
           cat: 'Mobile & Web',
-          metric: 'Flutter + Kotlin ARM64',
-          title: 'Native Android Remote Control & Companion App',
-          desc: '100% native Flutter + Kotlin ARM64 mobile app featuring encrypted 2-way background sync, live screen vision, notification replies, and zero-reinstall live HUD.',
-          img: '',
-          artCode: 'FLUTTER · KOTLIN · TAILSCALE',
-          artTitle: 'Native Android 2-Way Control App',
-          tags: ['Flutter', 'Kotlin', 'Android SDK', 'Tailscale', 'Foreground Service'],
-          audience: 'saas',
-          challenge: 'Standard mobile apps are isolated wrappers that cannot reliably bridge phone hardware controls with a remote desktop AI brain.',
-          built: 'Architected a 3-tier native Kotlin + Flutter Android app with encrypted Tailscale mesh transport, 2-way background polling, live notification reply hooks, and instant remote control.',
-          outcome: 'Compiled cleanly to a 17.7 MB native ARM64 APK with sub-second PC ↔ Phone command execution from anywhere in the world.'
-        },
-        {
-          id: 'personaldesk',
-          cat: 'AI & Systems',
-          metric: 'Low-Latency WebSocket',
-          title: 'PersonalDesk v2 — Real-Time Remote Desktop Engine',
-          desc: 'Lightweight low-latency remote desktop streaming platform using raw WebSockets, native Win32 input injection, and automatic Cloudflare Tunnel routing.',
-          img: '',
-          artCode: 'WEBSOCKETS · WIN32 · CLOUDFLARE',
-          artTitle: 'PersonalDesk v2 Streaming Engine',
-          tags: ['WebSockets', 'Win32 API', 'Cloudflare Tunnel', 'Tailscale', 'Systems'],
-          audience: 'saas',
-          challenge: 'Commercial remote desktop tools are bloated, subscription-locked, or throttled over unstable networks.',
-          built: 'Built a lightweight real-time streaming host with direct Win32 mouse/keyboard injection, adaptive frame acknowledgement, and zero-port-forwarding Cloudflare & Tailscale tunnels.',
-          outcome: 'Delivers crisp, responsive remote workstation access across networks with zero third-party monthly licensing.'
-        },
-        {
-          id: 'webstract-webgl',
-          cat: 'Mobile & Web',
-          metric: 'Custom GLSL · 54 Plans',
-          title: 'Webstract Studio Flagship 3D WebGL Platform',
-          desc: 'Luxury dark-editorial studio platform featuring a custom liquid-chrome GLSL Three.js centerpiece, 18 audience suites (54 plans), USD/BDT 50/50 checkout & AI concierge.',
+          metric: 'Live Storefront + Cart',
+          title: 'NOIR ATELIER — Luxury E-Commerce Flagship',
+          desc: 'High-converting dark-editorial storefront with instant category filtering, live USD/BDT currency switcher, and slide-out shopping bag checkout.',
           img: 'assets/work_webstract_webgl.png',
-          tags: ['Three.js', 'GLSL Shaders', 'Conversion UX', 'Multi-Currency', '60fps'],
-          audience: 'business',
-          challenge: 'Most agencies look like generic templates and confuse visitors with vague pricing and slow, bloated pages.',
-          built: 'Designed and engineered a fast, zero-lag flagship site with bespoke GLSL 3D visuals, interactive ROI & 5-stage workflow simulators, 54 fixed-scope plans, and instant 50/50 checkout.',
-          outcome: 'Positions the studio at global flagship caliber while allowing any buyer to scope and reserve a project in under 60 seconds.'
+          demoUrl: 'demos/luxe-commerce/index.html',
+          demoType: 'Live E-Commerce Store',
+          tags: ['E-Commerce', 'USD/BDT', 'Slide-Out Cart', 'Conversion UX', 'Live Demo'],
+          audience: 'ecommerce',
+          challenge: 'Generic template stores look cheap, load slowly, and lose high-ticket buyers before checkout.',
+          built: 'Crafted a luxury dark-mode storefront with zero-lag filtering, multi-currency pricing, instant cart drawer, and mobile-first checkout UX.',
+          outcome: 'Ready-to-sell commerce architecture that elevates perceived brand value and converts cold social traffic into orders.'
         },
         {
-          id: 'explainer-audio',
+          id: 'aura-ai-booking',
+          cat: 'AI & Systems',
+          metric: 'Live AI Receptionist',
+          title: 'Aura Clinic — Live AI Booking & Lead-Bot System',
+          desc: 'Complete service-business conversion page paired with an interactive 24/7 AI receptionist and one-click appointment slot booking engine.',
+          img: '',
+          artCode: '24/7 AI RECEPTIONIST · LIVE BOOKING',
+          artTitle: 'Aura AI Booking Concierge',
+          demoUrl: 'demos/ai-booking/index.html',
+          demoType: 'Live AI Concierge',
+          tags: ['AI Chatbot', 'Auto-Booking', 'WhatsApp CRM', 'Lead Capture', 'Live Demo'],
+          audience: 'crm',
+          challenge: 'Clinics, salons, and agencies lose 60%+ of inbound leads when nobody replies within 5 minutes on nights or weekends.',
+          built: 'Combined an instant slot-picker with a 24/7 conversational AI concierge that answers pricing FAQs and locks calendar appointments automatically.',
+          outcome: 'Captures and books qualified clients around the clock without adding receptionist headcount.'
+        },
+        {
+          id: 'explainer-reel-theater',
           cat: 'Video, 3D & Audio',
-          metric: '1080×1920 + Pro DSP Audio',
-          title: 'Commercial Explainer Reels, 2D Animation & Audio Mastering',
-          desc: 'End-to-end automated & studio-grade video production combining kinetic motion graphics, 2D character animation, Edge/studio voiceovers, and Spotify pedalboard audio mastering.',
+          metric: '1080×1920 HD Video',
+          title: 'Webstract Studio — 30s Commercial Explainer Reel',
+          desc: 'Watch our actual studio-produced vertical commercial reel live — kinetic typography, motion graphics, and broadcast-loudness voiceover.',
           img: 'assets/work_explainer_reel.jpg',
-          tags: ['FFmpeg', 'Blender 3D', 'Pedalboard DSP', 'Motion Graphics', 'Reels'],
+          demoUrl: 'demos/explainer-reel/index.html',
+          demoType: 'Playable HD Video',
+          tags: ['1080×1920 Reels', 'FFmpeg', 'Motion Graphics', 'Voiceover', 'Live Video'],
           audience: 'creators',
-          challenge: 'Creators and brands struggle to ship high-retention vertical videos and broadcast-loudness audio consistently without hiring 4 separate freelancers.',
-          built: 'Assembled an integrated scripting, 2D/3D animation, kinetic captioning, and -14 LUFS DSP audio mastering pipeline delivering 16:9 and 9:16 commercial masters.',
-          outcome: 'Produces studio-polished vertical explainer reels, animated shorts, and streaming-ready audio masters in 24–72 hours.'
+          challenge: 'Brands and creators struggle to ship scroll-stopping short-form video consistently without hiring separate scriptwriters, editors, and audio engineers.',
+          built: 'Produced an end-to-end 30-second vertical commercial with chapter hooks, kinetic captions, and -14 LUFS mastered narration.',
+          outcome: 'Delivers agency-grade YouTube Shorts, Instagram Reels, and TikTok ads in 24–48 hours.'
         },
         {
-          id: 'brand-kdp',
+          id: 'webstract-audio-dsp',
+          cat: 'Video, 3D & Audio',
+          metric: 'Live Before / After DSP',
+          title: 'Webstract DSP — Real-Time Audio Mastering Console',
+          desc: 'Listen live and toggle BEFORE (Raw Mix) vs. AFTER (Webstract Master) in real time with a Web Audio DSP chain and live frequency analyzer.',
+          img: '',
+          artCode: 'REAL-TIME WEB AUDIO · -14 LUFS',
+          artTitle: 'Before / After Mastering Console',
+          demoUrl: 'demos/audio-mastering/index.html',
+          demoType: 'Playable Audio Console',
+          tags: ['Mixing & Mastering', 'Web Audio DSP', '-14 LUFS', 'Podcasts', 'Live Audio'],
+          audience: 'audio',
+          challenge: 'Musicians and podcasters cannot judge audio mastering quality from static text — they need to hear the clarity, punch, and loudness jump immediately.',
+          built: 'Built a real-time dual-chain Web Audio mastering console with live EQ, dynamic compression, and a 48-bar spectrum visualizer.',
+          outcome: 'Lets artists and creators hear studio-grade broadcast polish in a single click before booking a session.'
+        },
+        {
+          id: 'webgl-3d-studio',
           cat: 'Design & Products',
-          metric: 'Brand + KDP Publishing',
-          title: 'Commercial Brand Identity & KDP Digital Product Studio',
-          desc: 'Complete brand visual systems, high-converting social banners & promo posters, plus print-ready Amazon KDP book and digital product launch engines.',
+          metric: 'Interactive 360° 3D',
+          title: 'Interactive 3D WebGL Product & Material Studio',
+          desc: 'Drag to rotate 360° in real time and switch between Champagne Gold, Obsidian Chrome, Glacial Sapphire, and Blueprint Wireframe shaders.',
           img: 'assets/webstract_social_banner.jpg',
-          tags: ['Brand Identity', 'Ad Creatives', 'Amazon KDP', 'Conversion Copy', 'Design'],
-          audience: 'branding',
-          challenge: 'New brands, authors, and product founders lose trust instantly when their covers, social banners, and ad creatives look amateur.',
-          built: 'Crafted cohesive dark-luxury brand suites, high-CTR commercial posters, social launch packs, and print-verified KDP/digital product funnels ready for immediate monetization.',
-          outcome: 'Elevates perceived brand value overnight so founders can command higher prices and convert cold social traffic.'
+          demoUrl: 'demos/3d-showcase/index.html',
+          demoType: 'Live 3D WebGL',
+          tags: ['Three.js', '3D Product Viewer', 'Interactive WebGL', '60fps', 'Live 3D'],
+          audience: 'business',
+          challenge: 'Static product photos fail to create the flagship Apple/Lusion wow-factor that makes visitors stay and remember a brand.',
+          built: 'Engineered a 60fps Three.js interactive 3D showcase with real-time PBR metallic materials, dual studio lighting, and pointer-drag orbit controls.',
+          outcome: 'Turns product launches, SaaS hero sections, and luxury portfolios into unforgettable interactive experiences.'
         }
       ];
 
@@ -4493,6 +4652,24 @@
       let activeWorkGem = PORTFOLIO_GEMS[0];
       const workGrid = document.getElementById('work-grid');
       const workModal = document.getElementById('work-modal');
+      const workIframe = document.getElementById('work-modal-iframe');
+      const workPreviewWrap = document.getElementById('work-preview-wrap');
+      const workCaseWrap = document.getElementById('work-case-wrap');
+      const tabLiveView = document.getElementById('tab-live-view');
+      const tabCaseView = document.getElementById('tab-case-view');
+      const btnViewDesktop = document.getElementById('btn-view-desktop');
+      const btnViewMobile = document.getElementById('btn-view-mobile');
+      const btnOpenFull = document.getElementById('btn-open-fullscreen');
+      const deviceControls = document.getElementById('device-controls');
+
+      function setWorkModalMode(mode) {
+        const showLive = mode === 'live' && Boolean(activeWorkGem && activeWorkGem.demoUrl);
+        tabLiveView.classList.toggle('active', showLive);
+        tabCaseView.classList.toggle('active', !showLive);
+        document.getElementById('preview-stage').style.display = showLive ? 'flex' : 'none';
+        deviceControls.style.display = showLive ? 'flex' : 'none';
+        workCaseWrap.style.display = showLive ? 'none' : 'block';
+      }
 
       function renderWork() {
         const list = activeWorkCat === 'All'
@@ -4503,11 +4680,18 @@
           .map((g) => {
             const thumbHtml = g.img
               ? '<img src="' + g.img + '" alt="' + g.title + '" loading="lazy" />'
-              : '<div class="work-thumb-art"><div class="work-thumb-code">' + g.artCode + '</div><div class="work-thumb-big">' + g.artTitle + '</div></div>';
-            const tagsHtml = g.tags.slice(0, 4).map((t) => '<span class="work-tag">' + t + '</span>').join('');
+              : '<div class="work-thumb-art"><div class="work-thumb-code">' + (g.artCode || 'LIVE INTERACTIVE DEMO') + '</div><div class="work-thumb-big">' + (g.artTitle || g.title) + '</div></div>';
+            const livePill = g.demoUrl
+              ? '<span class="work-live-pill"><span class="work-live-dot"></span>LIVE DEMO</span>'
+              : '';
+            const hoverOverlay = g.demoUrl
+              ? '<div class="work-hover-cta"><span class="work-hover-btn">▶ Launch Live Preview</span></div>'
+              : '';
+            const tagsHtml = (g.tags || []).slice(0, 4).map((t) => '<span class="work-tag">' + t + '</span>').join('');
+            const footLabel = g.demoUrl ? 'Launch Live Preview' : 'Inspect Case Study';
             return (
               '<article class="card work-card" data-work-id="' + g.id + '" tabindex="0" role="button">' +
-                '<div class="work-thumb">' + thumbHtml + '<span class="work-metric-badge">' + g.metric + '</span></div>' +
+                '<div class="work-thumb">' + thumbHtml + livePill + '<span class="work-metric-badge">' + g.metric + '</span>' + hoverOverlay + '</div>' +
                 '<div class="work-body">' +
                   '<div>' +
                     '<div class="work-cat">' + g.cat + '</div>' +
@@ -4515,7 +4699,7 @@
                     '<p class="work-desc">' + g.desc + '</p>' +
                     '<div class="work-tags">' + tagsHtml + '</div>' +
                   '</div>' +
-                  '<div class="work-foot"><span>Inspect Case Study</span><span>→</span></div>' +
+                  '<div class="work-foot"><span style="color:#FDE68A;">' + footLabel + '</span><span>↗</span></div>' +
                 '</div>' +
               '</article>'
             );
@@ -4536,7 +4720,7 @@
 
       function openWorkModal(gem) {
         activeWorkGem = gem;
-        document.getElementById('work-modal-cat').textContent = gem.cat;
+        document.getElementById('work-modal-cat').textContent = gem.cat + (gem.demoType ? ' · ' + gem.demoType : '');
         document.getElementById('work-modal-title').textContent = gem.title;
         document.getElementById('work-modal-metric').textContent = gem.metric;
         const imgEl = document.getElementById('work-modal-img');
@@ -4547,16 +4731,45 @@
         } else {
           imgEl.style.display = 'none';
         }
-        document.getElementById('work-modal-challenge').textContent = gem.challenge;
-        document.getElementById('work-modal-built').textContent = gem.built;
-        document.getElementById('work-modal-outcome').textContent = gem.outcome;
-        document.getElementById('work-modal-tags').innerHTML = gem.tags.map((t) => '<span class="work-tag">' + t + '</span>').join('');
+        document.getElementById('work-modal-challenge').textContent = gem.challenge || '';
+        document.getElementById('work-modal-built').textContent = gem.built || '';
+        document.getElementById('work-modal-outcome').textContent = gem.outcome || '';
+        document.getElementById('work-modal-tags').innerHTML = (gem.tags || []).map((t) => '<span class="work-tag">' + t + '</span>').join('');
+
+        workIframe.classList.remove('mobile-mode');
+        btnViewDesktop.classList.add('active');
+        btnViewMobile.classList.remove('active');
+
+        if (gem.demoUrl) {
+          workPreviewWrap.style.display = 'block';
+          workIframe.src = gem.demoUrl;
+          btnOpenFull.href = gem.demoUrl;
+          setWorkModalMode('live');
+        } else {
+          workPreviewWrap.style.display = 'none';
+          workIframe.src = 'about:blank';
+          workCaseWrap.style.display = 'block';
+        }
         workModal.classList.add('open');
       }
 
       function closeWorkModal() {
         workModal.classList.remove('open');
+        workIframe.src = 'about:blank';
       }
+
+      tabLiveView.addEventListener('click', () => setWorkModalMode('live'));
+      tabCaseView.addEventListener('click', () => setWorkModalMode('case'));
+      btnViewDesktop.addEventListener('click', () => {
+        workIframe.classList.remove('mobile-mode');
+        btnViewDesktop.classList.add('active');
+        btnViewMobile.classList.remove('active');
+      });
+      btnViewMobile.addEventListener('click', () => {
+        workIframe.classList.add('mobile-mode');
+        btnViewMobile.classList.add('active');
+        btnViewDesktop.classList.remove('active');
+      });
 
       document.getElementById('work-modal-close').addEventListener('click', closeWorkModal);
       workModal.addEventListener('click', (e) => { if (e.target === workModal) closeWorkModal(); });
@@ -4586,6 +4799,17 @@
           renderWork();
         });
       });
+
+      // Auto-load live portfolio manifest so every newly published project appears automatically
+      fetch('portfolio.json?v=' + Date.now())
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (Array.isArray(data) && data.length > 0) {
+            PORTFOLIO_GEMS = data;
+            renderWork();
+          }
+        })
+        .catch(() => {});
 
       document.getElementById('footer-year').textContent = String(new Date().getFullYear());
       populateServiceSelect();
