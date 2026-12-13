@@ -1,0 +1,2504 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Webstract Studio — Ship Apps, AI Automations &amp; Viral 2D Videos 5× Faster</title>
+  <meta name="description" content="Webstract Studio is an elite AI-powered IT & Creative Agency backed by a 30-specialist autonomous team. Rapid Flutter/Android & Full-Stack Web MVPs, 2D Animated Brand Videos, and 24/7 AI Automation Bots." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050814;
+      --bg-elevated: rgba(11, 17, 36, 0.72);
+      --bg-card: rgba(13, 20, 42, 0.62);
+      --bg-card-hover: rgba(18, 28, 58, 0.8);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --cyan: #38bdf8;
+      --indigo: #818cf8;
+      --emerald: #10b981;
+      --cyan-glow: rgba(56, 189, 248, 0.18);
+      --indigo-glow: rgba(129, 140, 248, 0.18);
+      --emerald-glow: rgba(16, 185, 129, 0.16);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-xl: 28px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --container: 1200px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Background Architecture */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .grid-backdrop {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 10%, #000 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 10%, #000 40%, transparent 100%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.45;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 680px;
+      height: 680px;
+      top: -240px;
+      left: 50%;
+      transform: translateX(-60%);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.38), rgba(129, 140, 248, 0.14) 60%, transparent 75%);
+      animation: floatOrb1 18s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 560px;
+      height: 560px;
+      top: 40px;
+      right: -160px;
+      background: radial-gradient(circle, rgba(129, 140, 248, 0.34), rgba(16, 185, 129, 0.08) 60%, transparent 75%);
+      animation: floatOrb2 22s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 520px;
+      height: 520px;
+      bottom: 8%;
+      left: -180px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.2), rgba(56, 189, 248, 0.08) 65%, transparent 80%);
+      animation: floatOrb3 26s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb1 {
+      0% { transform: translate(-60%, 0) scale(1); }
+      100% { transform: translate(-45%, 50px) scale(1.08); }
+    }
+    @keyframes floatOrb2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-60px, 70px) scale(1.1); }
+    }
+    @keyframes floatOrb3 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(80px, -60px) scale(1.06); }
+    }
+
+    /* Utilities */
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 96px 0;
+      position: relative;
+    }
+
+    .section-header {
+      max-width: 700px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 55%, #10b981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Glass Card System */
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, background 0.32s ease, box-shadow 0.32s ease;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, -20%),
+        rgba(56, 189, 248, 0.32),
+        rgba(129, 140, 248, 0.12) 40%,
+        transparent 70%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.28);
+      background: var(--bg-card-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.65), 0 0 36px -14px rgba(56, 189, 248, 0.2);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      color: #040711;
+      font-weight: 700;
+      box-shadow: 0 10px 30px -8px rgba(56, 189, 248, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px -8px rgba(56, 189, 248, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.72);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(30, 41, 59, 0.85);
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      border-radius: 10px;
+    }
+
+    /* Header / Nav */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 8, 20, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tag {
+      font-size: 0.68rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--cyan);
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px 24px 24px;
+      border-top: 1px solid var(--border);
+      background: rgba(5, 8, 20, 0.95);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 10px 4px;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 78px 0 64px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.09);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #6ee7b7;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      box-shadow: 0 0 28px -8px rgba(16, 185, 129, 0.45);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid var(--emerald);
+      animation: pulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.75); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .hero-title {
+      font-size: clamp(2.45rem, 5vw, 3.85rem);
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.035em;
+      margin-bottom: 22px;
+      color: #ffffff;
+    }
+
+    .hero-sub {
+      font-size: 1.12rem;
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin-bottom: 32px;
+      line-height: 1.65;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .metric-lbl {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Hero Right: Command Console Visual */
+    .studio-console {
+      background: linear-gradient(180deg, rgba(15, 23, 46, 0.86) 0%, rgba(8, 12, 28, 0.92) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow:
+        0 32px 80px -20px rgba(0, 0, 0, 0.8),
+        0 0 60px -18px rgba(56, 189, 248, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .console-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.28);
+    }
+
+    .window-dots span:nth-child(1) { background: #ef4444; opacity: 0.85; }
+    .window-dots span:nth-child(2) { background: #f59e0b; opacity: 0.85; }
+    .window-dots span:nth-child(3) { background: #10b981; opacity: 0.85; }
+
+    .console-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .pipeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pipeline-item {
+      background: rgba(5, 8, 20, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 14px;
+      padding: 14px 15px;
+      transition: border-color 0.25s ease;
+    }
+
+    .pipeline-item:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .pipeline-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .pipeline-name {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: #f1f5f9;
+    }
+
+    .pipeline-status {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .status-cyan { color: #38bdf8; background: rgba(56, 189, 248, 0.12); }
+    .status-indigo { color: #a5b4fc; background: rgba(129, 140, 248, 0.14); }
+    .status-emerald { color: #34d399; background: rgba(16, 185, 129, 0.14); }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.12);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: inherit;
+    }
+
+    .pipeline-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .console-footer {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.08), rgba(129, 140, 248, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+    }
+
+    /* Services Section */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .pillar-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .pillar-visual {
+      height: 148px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(5, 8, 20, 0.88), rgba(15, 24, 52, 0.72));
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .pillar-icon-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pillar-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .pillar-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+
+    .pillar-card p {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .pillar-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .pillar-list li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+    }
+
+    /* Showcase / Proof Grid */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .work-card {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .work-preview {
+      height: 210px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12), rgba(5, 8, 20, 0.94) 75%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .work-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .work-category {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+    }
+
+    .work-outcome {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.24);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .work-card h3 {
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .work-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .tech-tag {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: #cbd5e1;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      padding: 4px 10px;
+      border-radius: 7px;
+    }
+
+    .work-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--cyan);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 0 0;
+      font-family: inherit;
+      transition: gap 0.2s ease, color 0.2s ease;
+    }
+
+    .work-action:hover {
+      gap: 10px;
+      color: #7dd3fc;
+    }
+
+    /* Interactive Quote Estimator */
+    .estimator-shell {
+      background: linear-gradient(160deg, rgba(13, 21, 46, 0.82), rgba(7, 11, 26, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: var(--radius-xl);
+      padding: 34px;
+      box-shadow: 0 32px 90px -25px rgba(0, 0, 0, 0.75), 0 0 60px -25px rgba(56, 189, 248, 0.2);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .config-group {
+      margin-bottom: 26px;
+    }
+
+    .config-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .config-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .config-hint {
+      font-weight: 500;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .choice-card {
+      text-align: left;
+      background: rgba(5, 8, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-family: inherit;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .choice-card:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(15, 23, 48, 0.78);
+    }
+
+    .choice-card.active {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.11);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25), 0 10px 26px -12px rgba(56, 189, 248, 0.4);
+    }
+
+    .choice-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .choice-price {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--cyan);
+    }
+
+    .choice-desc {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .timeline-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pill-btn {
+      background: rgba(5, 8, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn strong {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .pill-btn span {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .pill-btn:hover {
+      border-color: rgba(129, 140, 248, 0.4);
+    }
+
+    .pill-btn.active {
+      border-color: var(--indigo);
+      background: rgba(129, 140, 248, 0.14);
+      box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.25);
+    }
+
+    .pill-btn.active span {
+      color: #a5b4fc;
+    }
+
+    .addons-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .addon-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      background: rgba(5, 8, 20, 0.65);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 0.83rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .addon-chip:hover {
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .addon-chip.active {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.12);
+      color: #ecfdf5;
+    }
+
+    .addon-check {
+      width: 16px;
+      height: 16px;
+      border-radius: 5px;
+      border: 1.5px solid var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      transition: all 0.2s ease;
+    }
+
+    .addon-chip.active .addon-check {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #03150e;
+      font-weight: 800;
+    }
+
+    .addon-cost {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--emerald);
+    }
+
+    .prospect-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .input-field {
+      width: 100%;
+      background: rgba(5, 8, 20, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 14px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .input-field:focus {
+      border-color: var(--cyan);
+    }
+
+    .input-field::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* Quote Summary Panel */
+    .quote-summary {
+      background: rgba(5, 8, 20, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 20px;
+      padding: 26px;
+      position: sticky;
+      top: 94px;
+    }
+
+    .summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .summary-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .proto-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .price-range-display {
+      font-size: clamp(2rem, 3.2vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 6px;
+      background: linear-gradient(135deg, #ffffff 0%, #38bdf8 60%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .price-note {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .breakdown-list {
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      padding: 14px 0;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.84rem;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--text-secondary);
+    }
+
+    .breakdown-row strong {
+      color: #f1f5f9;
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
+    .channel-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #03150e;
+      font-weight: 700;
+      box-shadow: 0 10px 28px -10px rgba(16, 185, 129, 0.55);
+    }
+
+    .btn-whatsapp:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+
+    .channel-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .copy-quote-btn {
+      width: 100%;
+      margin-top: 2px;
+      background: transparent;
+      border: 1px dashed rgba(148, 163, 184, 0.28);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      transition: all 0.2s ease;
+    }
+
+    .copy-quote-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* Pricing Section */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .pricing-card {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .pricing-card.featured {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: linear-gradient(180deg, rgba(16, 26, 58, 0.86) 0%, rgba(10, 16, 36, 0.84) 100%);
+      box-shadow: 0 28px 70px -22px rgba(56, 189, 248, 0.28);
+    }
+
+    .popular-pill {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #040711;
+    }
+
+    .tier-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .tier-price {
+      font-size: 2.65rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: #ffffff;
+    }
+
+    .tier-price span {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0;
+    }
+
+    .tier-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      min-height: 44px;
+    }
+
+    .tier-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding: 18px 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      margin-bottom: auto;
+    }
+
+    .tier-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.25s ease;
+    }
+
+    .faq-item.open {
+      border-color: rgba(56, 189, 248, 0.36);
+      background: rgba(15, 23, 48, 0.78);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+      color: var(--text-secondary);
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .faq-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .faq-content {
+      padding: 0 24px 20px;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 56px 0 40px;
+      background: rgba(3, 5, 14, 0.85);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 36px;
+      margin-bottom: 40px;
+    }
+
+    .footer-heading {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 200;
+      background: rgba(11, 18, 38, 0.94);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #ecfdf5;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .estimator-shell {
+        grid-template-columns: 1fr;
+      }
+      .pillars-grid,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+      .quote-summary {
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links,
+      .nav-actions .btn-secondary {
+        display: none;
+      }
+      .mobile-toggle {
+        display: inline-flex;
+      }
+      .section {
+        padding: 68px 0;
+      }
+      .showcase-grid,
+      .type-grid,
+      .timeline-pills,
+      .prospect-inputs,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 46px 0 42px;
+      }
+      .hero-metrics {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .estimator-shell {
+        padding: 22px 18px;
+      }
+      .channel-split {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Background -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="grid-backdrop"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Webstract Studio Home">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="wsLogoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#38BDF8" />
+              <stop offset="0.55" stop-color="#818CF8" />
+              <stop offset="1" stop-color="#10B981" />
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="34" height="34" rx="10" fill="#0B1226" stroke="url(#wsLogoGrad)" stroke-width="1.5" />
+          <path d="M8.5 11.5L13.2 24.5L18 14.5L22.8 24.5L27.5 11.5" stroke="url(#wsLogoGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="18" cy="10" r="1.8" fill="#10B981" />
+        </svg>
+        <span>Webstract Studio</span>
+        <span class="brand-tag">AI × 30</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Showcase</a></li>
+        <li><a href="#estimator">Quote Estimator</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#pricing" class="btn btn-secondary btn-sm">View Pricing</a>
+        <a href="#estimator" class="btn btn-primary btn-sm">Free 24h Prototype</a>
+        <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#services">Services</a>
+      <a href="#work">Showcase</a>
+      <a href="#estimator">Quote Estimator</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#estimator" class="btn btn-primary" style="margin-top:8px;">Get a Free 24h Prototype</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="availability-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Available for 3 New Clients This Month</span>
+          </div>
+
+          <h1 class="hero-title">
+            Ship Apps, AI Automations &amp; <span class="gradient-text">Viral 2D Videos</span> 5× Faster
+          </h1>
+
+          <p class="hero-sub">
+            Webstract Studio pairs senior engineering with a <strong>30-specialist autonomous AI &amp; Creative team</strong>—delivering production Flutter/Web MVPs, animated brand storytelling, and 24/7 revenue bots in days, not quarters.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#estimator" class="btn btn-primary" onclick="preselectFreePrototype()">
+              <span>Get a Free 24h Prototype</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#pricing" class="btn btn-secondary">
+              <span>View Pricing</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div>
+              <div class="metric-val">24 Hours</div>
+              <div class="metric-lbl">Clickable Prototype Turnaround</div>
+            </div>
+            <div>
+              <div class="metric-val">30 Agents</div>
+              <div class="metric-lbl">Parallel Dev, 2D &amp; AI Squad</div>
+            </div>
+            <div>
+              <div class="metric-val">100%</div>
+              <div class="metric-lbl">Source Code &amp; IP Ownership</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Studio Command Console Graphic -->
+        <div class="studio-console" aria-label="Webstract Studio Live Multi-Agent Delivery Pipeline">
+          <div class="console-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span style="font-size:0.78rem; color:var(--text-secondary); font-weight:600;">webstract-studio-pod.live</span>
+            <span class="console-badge">5× VELOCITY</span>
+          </div>
+
+          <div class="pipeline-list">
+            <div class="pipeline-item">
+              <div class="pipeline-top">
+                <div class="pipeline-name">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                  <span>Flutter + Next.js MVP Pod</span>
+                </div>
+                <span class="pipeline-status status-cyan">SHIPPING · DAY 6</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 92%; background: linear-gradient(90deg, #38bdf8, #818cf8);"></div>
+              </div>
+              <div class="pipeline-meta">
+                <span>Auth · Stripe · Live API</span>
+                <span>92% READY</span>
+              </div>
+            </div>
+
+            <div class="pipeline-item">
+              <div class="pipeline-top">
+                <div class="pipeline-name">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  <span>2D Animated Series &amp; Reels Engine</span>
+                </div>
+                <span class="pipeline-status status-indigo">RENDERING · 1080×1920</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 84%; background: linear-gradient(90deg, #818cf8, #c084fc);"></div>
+              </div>
+              <div class="pipeline-meta">
+                <span>Rigging · Lip-Sync · SFX</span>
+                <span>60 FPS MP4</span>
+              </div>
+            </div>
+
+            <div class="pipeline-item">
+              <div class="pipeline-top">
+                <div class="pipeline-name">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  <span>24/7 WhatsApp &amp; Telegram AI Bot</span>
+                </div>
+                <span class="pipeline-status status-emerald">ONLINE · 0.4s LATENCY</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 100%; background: linear-gradient(90deg, #10b981, #38bdf8);"></div>
+              </div>
+              <div class="pipeline-meta">
+                <span>Lead Qual · Booking · CRM</span>
+                <span>ACTIVE 24/7</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="console-footer">
+            <span style="color:#cbd5e1;">Prototype guarantee: <strong style="color:#38bdf8;">Free in 24h</strong></span>
+            <a href="#estimator" style="color:#6ee7b7; text-decoration:none; font-weight:600;">Configure Build →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Core Service Pillars -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">Core Capabilities</div>
+          <h2 class="section-title">Three High-Velocity Growth Pillars Under One Roof</h2>
+          <p class="section-subtitle">
+            Stop juggling slow freelancers and fragmented agencies. Deploy one synchronized studio that builds your product, animates your story, and automates your revenue.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <!-- Pillar 1 -->
+          <article class="glass-card pillar-card reveal">
+            <div class="pillar-visual">
+              <svg viewBox="0 0 280 120" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="14" y="10" width="170" height="100" rx="10" fill="#0B132B" stroke="#38BDF8" stroke-opacity="0.4" />
+                <rect x="24" y="20" width="44" height="8" rx="4" fill="#38BDF8" fill-opacity="0.7" />
+                <rect x="24" y="36" width="148" height="24" rx="6" fill="#131F42" stroke="#818CF8" stroke-opacity="0.3" />
+                <path d="M32 52 L54 44 L76 49 L104 40 L132 45 L162 39" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" />
+                <rect x="24" y="68" width="70" height="30" rx="6" fill="#101B3A" />
+                <rect x="102" y="68" width="70" height="30" rx="6" fill="#101B3A" />
+                <rect x="196" y="16" width="68" height="90" rx="12" fill="#080F24" stroke="#818CF8" stroke-width="1.5" stroke-opacity="0.7" />
+                <rect x="218" y="23" width="24" height="4" rx="2" fill="#64748B" />
+                <rect x="206" y="34" width="48" height="32" rx="6" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-opacity="0.5" />
+                <rect x="206" y="72" width="48" height="12" rx="6" fill="#10B981" fill-opacity="0.8" />
+                <rect x="206" y="89" width="34" height="6" rx="3" fill="#475569" />
+              </svg>
+            </div>
+
+            <div class="pillar-icon-row">
+              <span class="pillar-num">PILLAR // 01</span>
+              <span class="pillar-badge status-cyan">Web &amp; Mobile</span>
+            </div>
+
+            <h3>Rapid Flutter/Android &amp; Full-Stack Web MVPs</h3>
+            <p>
+              Investor-ready SaaS dashboards, native Android apps, and cross-platform Flutter products engineered with clean APIs, auth, and billing.
+            </p>
+
+            <ul class="pillar-list">
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Next.js, React, Node, Python &amp; Flutter</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Stripe / SSLCommerz &amp; Realtime DBs</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Free interactive prototype in 24 hours</li>
+            </ul>
+          </article>
+
+          <!-- Pillar 2 -->
+          <article class="glass-card pillar-card reveal">
+            <div class="pillar-visual">
+              <svg viewBox="0 0 280 120" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="16" y="12" width="142" height="72" rx="10" fill="#0D1430" stroke="#818CF8" stroke-opacity="0.5" />
+                <circle cx="87" cy="48" r="18" fill="#818CF8" fill-opacity="0.2" stroke="#818CF8" />
+                <polygon points="82,40 97,48 82,56" fill="#F8FAFC" />
+                <rect x="16" y="92" width="248" height="18" rx="5" fill="#0B1226" stroke="#94A3B8" stroke-opacity="0.2" />
+                <rect x="22" y="96" width="66" height="10" rx="3" fill="#38BDF8" fill-opacity="0.7" />
+                <rect x="94" y="96" width="90" height="10" rx="3" fill="#818CF8" fill-opacity="0.7" />
+                <rect x="190" y="96" width="52" height="10" rx="3" fill="#10B981" fill-opacity="0.7" />
+                <rect x="172" y="12" width="92" height="72" rx="10" fill="#091026" stroke="#38BDF8" stroke-opacity="0.35" />
+                <path d="M186 58 Q200 32 216 54 T248 40" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" />
+                <circle cx="218" cy="28" r="7" fill="#38BDF8" fill-opacity="0.25" stroke="#38BDF8" />
+              </svg>
+            </div>
+
+            <div class="pillar-icon-row">
+              <span class="pillar-num">PILLAR // 02</span>
+              <span class="pillar-badge status-indigo">2D &amp; Reels Studio</span>
+            </div>
+
+            <h3>2D Animated Brand Videos &amp; Viral Reels Studio</h3>
+            <p>
+              Scroll-stopping 2D character animations, SaaS launch explainers, and 9:16 viral reels built with custom storyboarding, voiceover, and motion polish.
+            </p>
+
+            <ul class="pillar-list">
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Custom 2D character rigging &amp; lip-sync</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 1080×1920 Reels with kinetic captions</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Hook-tested scripts + sound design</li>
+            </ul>
+          </article>
+
+          <!-- Pillar 3 -->
+          <article class="glass-card pillar-card reveal">
+            <div class="pillar-visual">
+              <svg viewBox="0 0 280 120" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="20" y="18" width="72" height="32" rx="8" fill="#0D192B" stroke="#10B981" stroke-opacity="0.6" />
+                <circle cx="34" cy="34" r="5" fill="#10B981" />
+                <rect x="44" y="30" width="38" height="8" rx="4" fill="#94A3B8" fill-opacity="0.45" />
+                <path d="M92 34 H120" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 3" />
+                <rect x="120" y="36" width="66" height="44" rx="12" fill="#111C3D" stroke="#38BDF8" stroke-width="1.5" />
+                <circle cx="153" cy="54" r="9" fill="#38BDF8" fill-opacity="0.22" stroke="#38BDF8" />
+                <rect x="134" y="68" width="38" height="5" rx="2.5" fill="#818CF8" />
+                <path d="M186 58 H208" stroke="#10B981" stroke-width="2" />
+                <rect x="208" y="16" width="56" height="36" rx="8" fill="#0B152A" stroke="#38BDF8" stroke-opacity="0.45" />
+                <rect x="208" y="64" width="56" height="36" rx="8" fill="#0B152A" stroke="#818CF8" stroke-opacity="0.45" />
+                <rect x="218" y="29" width="36" height="8" rx="4" fill="#10B981" fill-opacity="0.7" />
+                <rect x="218" y="77" width="36" height="8" rx="4" fill="#818CF8" fill-opacity="0.7" />
+              </svg>
+            </div>
+
+            <div class="pillar-icon-row">
+              <span class="pillar-num">PILLAR // 03</span>
+              <span class="pillar-badge status-emerald">AI Automation</span>
+            </div>
+
+            <h3>24/7 AI WhatsApp/Telegram &amp; Business Automation Bots</h3>
+            <p>
+              Intelligent conversational agents that qualify leads, book appointments, answer product questions, and trigger CRM/billing webhooks nonstop.
+            </p>
+
+            <ul class="pillar-list">
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> WhatsApp, Telegram &amp; Web Chat AI</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Bilingual English / Bangla / Hindi support</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> CRM, Google Sheets &amp; Calendar sync</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Work / Proof Showcase -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">Proof &amp; Production Systems</div>
+          <h2 class="section-title">Built In-House. Battle-Tested at Scale.</h2>
+          <p class="section-subtitle">
+            Every system below runs on real studio pipelines engineered by Webstract Studio—ready to be customized and deployed for your brand.
+          </p>
+        </div>
+
+        <div class="showcase-grid">
+          <!-- Case 1 -->
+          <article class="glass-card work-card reveal">
+            <div class="work-preview">
+              <svg viewBox="0 0 420 180" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="24" y="14" width="110" height="152" rx="18" fill="#070D1F" stroke="#38BDF8" stroke-width="1.6" />
+                <rect x="64" y="21" width="30" height="4" rx="2" fill="#334155" />
+                <circle cx="79" cy="68" r="24" fill="#38BDF8" fill-opacity="0.12" stroke="#38BDF8" stroke-width="1.5" />
+                <circle cx="79" cy="68" r="11" fill="#38BDF8" />
+                <rect x="40" y="106" width="78" height="12" rx="6" fill="#1E293B" />
+                <rect x="40" y="106" width="54" height="12" rx="6" fill="#10B981" />
+                <rect x="40" y="128" width="78" height="22" rx="7" fill="#132145" stroke="#818CF8" stroke-opacity="0.45" />
+                <rect x="154" y="22" width="242" height="136" rx="14" fill="#080F24" stroke="#94A3B8" stroke-opacity="0.2" />
+                <text x="172" y="46" fill="#38BDF8" font-family="monospace" font-size="11" font-weight="bold">REMOTE COMMAND HUD // CONNECTED</text>
+                <rect x="172" y="60" width="96" height="36" rx="8" fill="#0E1736" stroke="#38BDF8" stroke-opacity="0.3" />
+                <text x="184" y="82" fill="#E2E8F0" font-family="sans-serif" font-size="11" font-weight="600">Latency: 18ms</text>
+                <rect x="280" y="60" width="96" height="36" rx="8" fill="#0E1736" stroke="#10B981" stroke-opacity="0.35" />
+                <text x="292" y="82" fill="#6EE7B7" font-family="sans-serif" font-size="11" font-weight="600">30 Agents Sync</text>
+                <path d="M172 134 C205 112, 232 142, 265 118 C295 96, 325 128, 376 106" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="work-meta">
+              <span class="work-category">Mobile &amp; Systems Engineering</span>
+              <span class="work-outcome">Sub-20ms Live Telemetry</span>
+            </div>
+            <h3>Native Android Command &amp; Control App</h3>
+            <p>
+              Dark tactical mobile companion featuring live speech-to-action voice commands, encrypted WebSocket device control, and real-time multi-agent status monitoring.
+            </p>
+            <div class="tag-row">
+              <span class="tech-tag">Kotlin / Flutter</span>
+              <span class="tech-tag">WebSockets</span>
+              <span class="tech-tag">Gemini Live Voice</span>
+              <span class="tech-tag">Encrypted Bridge</span>
+            </div>
+            <button class="work-action" onclick="jumpToEstimator('mvp')">
+              <span>Estimate Similar App</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <!-- Case 2 -->
+          <article class="glass-card work-card reveal">
+            <div class="work-preview">
+              <svg viewBox="0 0 420 180" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="22" y="18" width="236" height="144" rx="14" fill="#0B1128" stroke="#818CF8" stroke-opacity="0.5" />
+                <path d="M36 126 L78 86 L116 108 L160 66 L204 94 L244 74 L244 148 L36 148 Z" fill="#818CF8" fill-opacity="0.16" />
+                <circle cx="136" cy="76" r="20" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" />
+                <circle cx="130" cy="72" r="2.5" fill="#F8FAFC" />
+                <circle cx="142" cy="72" r="2.5" fill="#F8FAFC" />
+                <path d="M129 82 Q136 88 143 82" stroke="#10B981" stroke-width="2" stroke-linecap="round" />
+                <rect x="274" y="18" width="124" height="66" rx="10" fill="#091024" stroke="#38BDF8" stroke-opacity="0.3" />
+                <text x="286" y="42" fill="#A5B4FC" font-family="monospace" font-size="10">SCENE 04 // RIGGED</text>
+                <rect x="286" y="54" width="96" height="8" rx="4" fill="#818CF8" />
+                <rect x="274" y="96" width="124" height="66" rx="10" fill="#091024" stroke="#10B981" stroke-opacity="0.3" />
+                <text x="286" y="120" fill="#6EE7B7" font-family="monospace" font-size="10">LIP-SYNC + AUDIO</text>
+                <rect x="286" y="132" width="84" height="8" rx="4" fill="#10B981" />
+              </svg>
+            </div>
+            <div class="work-meta">
+              <span class="work-category">2D Animation &amp; Storytelling</span>
+              <span class="work-outcome">4× Faster Episode Output</span>
+            </div>
+            <h3>Puran Dhaka 2D Animated Series Pipeline</h3>
+            <p>
+              End-to-end 2D cultural animation engine combining custom layered character rigs, automated dialogue lip-sync, rich heritage backdrops, and broadcast-grade mastering.
+            </p>
+            <div class="tag-row">
+              <span class="tech-tag">2D Character Rigging</span>
+              <span class="tech-tag">Auto Lip-Sync</span>
+              <span class="tech-tag">Storyboard AI</span>
+              <span class="tech-tag">Broadcast SFX</span>
+            </div>
+            <button class="work-action" onclick="jumpToEstimator('video')">
+              <span>Estimate 2D Video Project</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <!-- Case 3 -->
+          <article class="glass-card work-card reveal">
+            <div class="work-preview">
+              <svg viewBox="0 0 420 180" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="34" y="14" width="92" height="152" rx="16" fill="#070D1F" stroke="#38BDF8" stroke-width="1.5" />
+                <rect x="44" y="28" width="72" height="88" rx="8" fill="#131E42" />
+                <polygon points="73,58 93,70 73,82" fill="#38BDF8" />
+                <rect x="46" y="126" width="68" height="10" rx="4" fill="#F59E0B" fill-opacity="0.85" />
+                <rect x="46" y="142" width="52" height="7" rx="3.5" fill="#64748B" />
+                <rect x="148" y="22" width="244" height="136" rx="14" fill="#080F24" stroke="#94A3B8" stroke-opacity="0.2" />
+                <text x="166" y="46" fill="#38BDF8" font-family="monospace" font-size="11" font-weight="bold">HYPERFRAMES REEL ENGINE · 1080×1920</text>
+                <rect x="166" y="62" width="206" height="16" rx="5" fill="#111C3D" />
+                <rect x="166" y="62" width="174" height="16" rx="5" fill="#38BDF8" fill-opacity="0.7" />
+                <rect x="166" y="88" width="206" height="16" rx="5" fill="#111C3D" />
+                <rect x="166" y="88" width="142" height="16" rx="5" fill="#818CF8" fill-opacity="0.7" />
+                <rect x="166" y="114" width="206" height="16" rx="5" fill="#111C3D" />
+                <rect x="166" y="114" width="194" height="16" rx="5" fill="#10B981" fill-opacity="0.7" />
+                <text x="166" y="146" fill="#94A3B8" font-family="monospace" font-size="10">Whisper Captions · Edge TTS · FFmpeg Render</text>
+              </svg>
+            </div>
+            <div class="work-meta">
+              <span class="work-category">Short-Form Growth Engine</span>
+              <span class="work-outcome">1080×1920 Ready in Minutes</span>
+            </div>
+            <h3>Viral Short-Form Video Engine</h3>
+            <p>
+              Automated 4-stage vertical Reel factory that converts raw voice notes or product briefs into punchy animated 1080×1920 videos with frame-accurate captions and motion graphics.
+            </p>
+            <div class="tag-row">
+              <span class="tech-tag">HyperFrames</span>
+              <span class="tech-tag">Whisper Sync</span>
+              <span class="tech-tag">FFmpeg Pipeline</span>
+              <span class="tech-tag">Kinetic Captions</span>
+            </div>
+            <button class="work-action" onclick="jumpToEstimator('video')">
+              <span>Estimate Reels Package</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <!-- Case 4 -->
+          <article class="glass-card work-card reveal">
+            <div class="work-preview">
+              <svg viewBox="0 0 420 180" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="26" y="16" width="224" height="148" rx="14" fill="#081024" stroke="#10B981" stroke-opacity="0.45" />
+                <rect x="42" y="34" width="144" height="28" rx="10" fill="#132042" />
+                <text x="54" y="52" fill="#CBD5E1" font-family="sans-serif" font-size="11">Need an app + demo quote</text>
+                <rect x="74" y="72" width="160" height="36" rx="10" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-opacity="0.45" />
+                <text x="86" y="88" fill="#6EE7B7" font-family="sans-serif" font-size="10.5" font-weight="600">Instant Quote: $1,497 (7d)</text>
+                <text x="86" y="101" fill="#94A3B8" font-family="sans-serif" font-size="9.5">Book 15m kickoff? [Yes / Slot]</text>
+                <rect x="42" y="118" width="122" height="28" rx="10" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-opacity="0.45" />
+                <text x="54" y="136" fill="#7DD3FC" font-family="sans-serif" font-size="10.5" font-weight="600">Booked ✓ Synced CRM</text>
+                <rect x="268" y="16" width="126" height="148" rx="14" fill="#091024" stroke="#94A3B8" stroke-opacity="0.2" />
+                <text x="282" y="42" fill="#10B981" font-family="monospace" font-size="10.5" font-weight="bold">BOT METRICS</text>
+                <text x="282" y="72" fill="#F8FAFC" font-family="sans-serif" font-size="20" font-weight="800">98.4%</text>
+                <text x="282" y="88" fill="#94A3B8" font-family="sans-serif" font-size="10">Lead Response Rate</text>
+                <text x="282" y="122" fill="#38BDF8" font-family="sans-serif" font-size="20" font-weight="800">0.4s</text>
+                <text x="282" y="138" fill="#94A3B8" font-family="sans-serif" font-size="10">Avg Reply Speed</text>
+              </svg>
+            </div>
+            <div class="work-meta">
+              <span class="work-category">Autonomous Revenue Agent</span>
+              <span class="work-outcome">24/7 Zero-Miss Lead Capture</span>
+            </div>
+            <h3>24/7 AI Sales &amp; Support Bot</h3>
+            <p>
+              Omnichannel WhatsApp &amp; Telegram assistant trained on your catalog and pricing—qualifying prospects, issuing instant estimates, and booking calendar calls automatically.
+            </p>
+            <div class="tag-row">
+              <span class="tech-tag">WhatsApp Cloud API</span>
+              <span class="tech-tag">Telegram Bot</span>
+              <span class="tech-tag">RAG Knowledge Base</span>
+              <span class="tech-tag">CRM Webhooks</span>
+            </div>
+            <button class="work-action" onclick="jumpToEstimator('bot')">
+              <span>Estimate AI Bot Setup</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Instant Quote Estimator -->
+    <section class="section" id="estimator">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">Instant Quote Estimator</div>
+          <h2 class="section-title">Price Your Build in 15 Seconds</h2>
+          <p class="section-subtitle">
+            Select your project scope, delivery speed, and optional add-ons below. Lock in a transparent range ($497 – $2,997+) and send your pre-filled brief in one click.
+          </p>
+        </div>
+
+        <div class="estimator-shell reveal">
+          <!-- Left Configurator -->
+          <div>
+            <div class="config-group">
+              <div class="config-label">
+                <span>1. Select Project Type</span>
+                <span class="config-hint">Choose primary deliverable</span>
+              </div>
+              <div class="type-grid" id="projectTypeGrid">
+                <button type="button" class="choice-card active" data-type="mvp" data-name="Flutter / Full-Stack Web MVP" data-min="1197" data-max="1697">
+                  <div class="choice-title">
+                    <span>Web / Mobile MVP</span>
+                    <span class="choice-price">from $1,197</span>
+                  </div>
+                  <div class="choice-desc">Flutter Android/iOS app or Next.js SaaS with auth, DB &amp; payments.</div>
+                </button>
+
+                <button type="button" class="choice-card" data-type="video" data-name="2D Animated Brand Video & Reels" data-min="497" data-max="897">
+                  <div class="choice-title">
+                    <span>2D Video &amp; Reels</span>
+                    <span class="choice-price">from $497</span>
+                  </div>
+                  <div class="choice-desc">Custom 2D explainer, character animation, or viral 9:16 Reels pack.</div>
+                </button>
+
+                <button type="button" class="choice-card" data-type="bot" data-name="24/7 AI WhatsApp / Telegram Bot" data-min="697" data-max="1097">
+                  <div class="choice-title">
+                    <span>AI Automation Bot</span>
+                    <span class="choice-price">from $697</span>
+                  </div>
+                  <div class="choice-desc">Autonomous WhatsApp/Telegram lead qualifier, support &amp; CRM sync.</div>
+                </button>
+
+                <button type="button" class="choice-card" data-type="bundle" data-name="Full-Stack Scale Bundle (App + Video + AI)" data-min="2497" data-max="2997">
+                  <div class="choice-title">
+                    <span>All-in-One Scale Pod</span>
+                    <span class="choice-price">from $2,497</span>
+                  </div>
+                  <div class="choice-desc">MVP app + launch 2D video campaign + 24/7 AI sales automation.</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="config-group">
+              <div class="config-label">
+                <span>2. Delivery Timeline</span>
+                <span class="config-hint">Backed by 30 parallel specialists</span>
+              </div>
+              <div class="timeline-pills" id="timelineGrid">
+                <button type="button" class="pill-btn active" data-timeline="Standard (14 Days)" data-cost="0">
+                  <strong>Standard (14 Days)</strong>
+                  <span>Included ($0)</span>
+                </button>
+                <button type="button" class="pill-btn" data-timeline="Accelerated (7 Days)" data-cost="250">
+                  <strong>Accelerated (7 Days)</strong>
+                  <span>+$250 Priority</span>
+                </button>
+                <button type="button" class="pill-btn" data-timeline="Sprint Rush (72 Hours)" data-cost="500">
+                  <strong>Sprint Rush (72 Hours)</strong>
+                  <span>+$500 Dedicated Pod</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="config-group">
+              <div class="config-label">
+                <span>3. Power Add-Ons</span>
+                <span class="config-hint">Toggle extras you want included</span>
+              </div>
+              <div class="addons-wrap" id="addonsGrid">
+                <button type="button" class="addon-chip active" data-addon="Free 24h Clickable Prototype" data-cost="0">
+                  <span class="addon-check">✓</span>
+                  <span>Free 24h Clickable Prototype</span>
+                  <span class="addon-cost">FREE</span>
+                </button>
+                <button type="button" class="addon-chip" data-addon="Custom UI/UX Design System" data-cost="250">
+                  <span class="addon-check"></span>
+                  <span>Custom UI/UX Design System</span>
+                  <span class="addon-cost">+$250</span>
+                </button>
+                <button type="button" class="addon-chip" data-addon="AI Voice & Multilingual Support" data-cost="300">
+                  <span class="addon-check"></span>
+                  <span>AI Voice / Multilingual</span>
+                  <span class="addon-cost">+$300</span>
+                </button>
+                <button type="button" class="addon-chip" data-addon="3× Viral 2D Reels Pack" data-cost="250">
+                  <span class="addon-check"></span>
+                  <span>3× Viral 2D Reels Pack</span>
+                  <span class="addon-cost">+$250</span>
+                </button>
+                <button type="button" class="addon-chip" data-addon="30-Day Priority Support & Cloud Deploy" data-cost="200">
+                  <span class="addon-check"></span>
+                  <span>30-Day Support &amp; Deploy</span>
+                  <span class="addon-cost">+$200</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="config-group">
+              <div class="config-label">
+                <span>4. Quick Context (Optional)</span>
+                <span class="config-hint">Pre-fills your quote request</span>
+              </div>
+              <div class="prospect-inputs">
+                <input type="text" id="prospectName" class="input-field" placeholder="Your Name / Company (e.g. Arif · FinFlow)" />
+                <input type="text" id="prospectGoal" class="input-field" placeholder="Goal (e.g. Booking app + promo reel)" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Live Summary -->
+          <aside class="quote-summary" aria-live="polite">
+            <div class="summary-top">
+              <span class="summary-kicker">Estimated Investment</span>
+              <span class="proto-badge">24h Prototype Free</span>
+            </div>
+
+            <div class="price-range-display" id="priceRangeDisplay">$1,197 – $1,697</div>
+            <p class="price-note" id="priceNote">Transparent fixed-milestone quote. Zero hidden agency fees.</p>
+
+            <div class="breakdown-list" id="breakdownList"></div>
+
+            <div class="channel-stack">
+              <a id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span>Send Quote via WhatsApp</span>
+              </a>
+
+              <div class="channel-split">
+                <a id="emailBtn" href="#" class="btn btn-primary btn-sm">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  <span>Email Quote</span>
+                </a>
+                <a id="telegramBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                  <span>Telegram</span>
+                </a>
+              </div>
+
+              <button type="button" class="copy-quote-btn" id="copyQuoteBtn">
+                Copy Pre-Filled Quote Summary
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Tier Pricing Section -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">Transparent Packages</div>
+          <h2 class="section-title">Simple Pricing Built to Ship Fast</h2>
+          <p class="section-subtitle">
+            Start lean with a rapid launch sprint or deploy our full 30-specialist studio pod. Every tier includes a free 24-hour prototype preview before full build kickoff.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Tier 1: Starter -->
+          <article class="glass-card pricing-card reveal">
+            <div>
+              <div class="tier-name">Starter</div>
+              <div class="tier-price">$497 <span>/ sprint</span></div>
+            </div>
+            <p class="tier-desc">Ideal for high-converting launch sites, a custom 2D brand reel pack, or a focused AI support bot.</p>
+            <ul class="tier-features">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>1 Core Deliverable (Landing Page, 2D Explainer, or Lead Bot)</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Free 24h interactive prototype / storyboard</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>5–7 day turnaround with 2 revision rounds</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>100% source code &amp; raw asset handoff</span></li>
+            </ul>
+            <a href="#estimator" class="btn btn-secondary" onclick="applyTierPreset('video', 'Standard (14 Days)', ['Free 24h Clickable Prototype'])">Select Starter ($497)</a>
+          </article>
+
+          <!-- Tier 2: Growth -->
+          <article class="glass-card pricing-card featured reveal">
+            <span class="popular-pill">Most Popular</span>
+            <div>
+              <div class="tier-name">Growth</div>
+              <div class="tier-price">$1,497 <span>/ build</span></div>
+            </div>
+            <p class="tier-desc">Complete Flutter/Web MVP with custom UI/UX, payments, and an AI lead-capture automation workflow.</p>
+            <ul class="tier-features">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Full-Stack Web SaaS or Flutter Android MVP</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Custom UI/UX design system + mobile polish</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Integrated WhatsApp / Telegram AI lead bot</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>7–10 day priority delivery + cloud deploy</span></li>
+            </ul>
+            <a href="#estimator" class="btn btn-primary" onclick="applyTierPreset('mvp', 'Accelerated (7 Days)', ['Free 24h Clickable Prototype', 'Custom UI/UX Design System'])">Start Growth Build ($1,497)</a>
+          </article>
+
+          <!-- Tier 3: Scale -->
+          <article class="glass-card pricing-card reveal">
+            <div>
+              <div class="tier-name">Scale</div>
+              <div class="tier-price">$2,997 <span>/ full pod</span></div>
+            </div>
+            <p class="tier-desc">Your entire digital launch powered by our 30-specialist squad: App + 2D Video Engine + 24/7 AI Automation.</p>
+            <ul class="tier-features">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Production Web + Mobile App Architecture</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Launch 2D Brand Video + 3× Viral Reels Pack</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Bilingual 24/7 AI Sales &amp; Support Agent</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>30-day dedicated SLA &amp; growth iterations</span></li>
+            </ul>
+            <a href="#estimator" class="btn btn-secondary" onclick="applyTierPreset('bundle', 'Accelerated (7 Days)', ['Free 24h Clickable Prototype', '3× Viral 2D Reels Pack', '30-Day Priority Support & Cloud Deploy'])">Deploy Scale Pod ($2,997)</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">Frequently Asked Questions</div>
+          <h2 class="section-title">Everything Clear Before We Build</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>How does the "Free 24h Prototype" work?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel" style="max-height: 220px;">
+              <div class="faq-content">
+                Send us your idea or quote estimate via WhatsApp, Email, or Telegram. Within 24 hours, our UI/UX and engineering specialists deliver an interactive UI preview, architecture plan, or sample 2D storyboard frame so you can see and feel the direction before committing a single dollar.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How does Webstract Studio ship 5× faster than traditional agencies?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-content">
+                Instead of one generalist working sequentially, we run parallel specialist pods—UI/UX, Full-Stack &amp; Flutter engineers, 2D animators, sound designers, and AI automation architects—orchestrated with proprietary studio pipelines and human senior review.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Do I own 100% of the source code, 2D files, and bot workflows?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-content">
+                Yes—100%. Upon milestone completion you receive full Git repositories, Figma/design assets, rendered MP4s + project files, and complete credentials for your WhatsApp/Telegram bots and cloud infrastructure with zero vendor lock-in.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Can you customize an AI bot for English, Bangla, or multilingual customers?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-content">
+                Absolutely. Our AI bots natively switch between English, Bangla (including Banglish), and Hindi/Urdu, pulling accurate answers from your business catalog and seamlessly syncing leads into Google Sheets, Notion, or your CRM.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>What if my project needs custom integrations or ongoing retainers?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-content">
+                Use the Instant Quote Estimator above to select your closest scope and add a quick note. After your free 24-hour prototype, we provide an exact fixed-price milestone plan—so you always know timelines and deliverables upfront.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand" style="margin-bottom:14px;">
+            <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="1" y="1" width="34" height="34" rx="10" fill="#0B1226" stroke="#38BDF8" stroke-width="1.5" />
+              <path d="M8.5 11.5L13.2 24.5L18 14.5L22.8 24.5L27.5 11.5" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Webstract Studio</span>
+          </a>
+          <p style="font-size:0.9rem; color:var(--text-secondary); max-width:360px; margin-bottom:16px;">
+            Elite AI-powered IT &amp; Creative Agency backed by a 30-specialist autonomous team. Shipping high-velocity apps, 2D animations, and AI automations worldwide.
+          </p>
+          <a href="mailto:rezwanulislamrizwan@gmail.com" style="display:inline-flex; align-items:center; gap:8px; color:var(--cyan); text-decoration:none; font-family:var(--font-mono); font-size:0.86rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>rezwanulislamrizwan@gmail.com</span>
+          </a>
+        </div>
+
+        <div>
+          <div class="footer-heading">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="#services">Service Pillars</a></li>
+            <li><a href="#work">Featured Showcase</a></li>
+            <li><a href="#estimator">Instant Quote Estimator</a></li>
+            <li><a href="#pricing">Pricing Tiers</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Start a Project</div>
+          <ul class="footer-links">
+            <li><a href="#estimator" onclick="preselectFreePrototype()">Request Free 24h Prototype</a></li>
+            <li><a href="mailto:rezwanulislamrizwan@gmail.com?subject=Webstract%20Studio%20Project%20Inquiry">Direct Email</a></li>
+            <li><span style="color:#6ee7b7; font-size:0.86rem;">● 3 Client Slots Open This Month</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="yearSpan">2026</span> Webstract Studio. All rights reserved.</span>
+        <span>Built by Webstract Studio 30-Specialist Pod</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STUDIO_EMAIL = "rezwanulislamrizwan@gmail.com";
+
+      const state = {
+        typeKey: "mvp",
+        typeName: "Flutter / Full-Stack Web MVP",
+        baseMin: 1197,
+        baseMax: 1697,
+        timelineName: "Standard (14 Days)",
+        timelineCost: 0,
+        addons: new Map([["Free 24h Clickable Prototype", 0]]),
+        prospectName: "",
+        prospectGoal: ""
+      };
+
+      const typeCards = document.querySelectorAll("#projectTypeGrid .choice-card");
+      const timelineBtns = document.querySelectorAll("#timelineGrid .pill-btn");
+      const addonChips = document.querySelectorAll("#addonsGrid .addon-chip");
+      const nameInput = document.getElementById("prospectName");
+      const goalInput = document.getElementById("prospectGoal");
+      const priceDisplay = document.getElementById("priceRangeDisplay");
+      const breakdownList = document.getElementById("breakdownList");
+      const whatsappBtn = document.getElementById("whatsappBtn");
+      const emailBtn = document.getElementById("emailBtn");
+      const telegramBtn = document.getElementById("telegramBtn");
+      const copyQuoteBtn = document.getElementById("copyQuoteBtn");
+      const toastEl = document.getElementById("toast");
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      }
+
+      function formatUSD(n) {
+        return "$" + Number(n).toLocaleString("en-US");
+      }
+
+      function calculateTotals() {
+        let addonTotal = 0;
+        state.addons.forEach((cost) => {
+          addonTotal += cost;
+        });
+        const minTotal = state.baseMin + state.timelineCost + addonTotal;
+        const maxTotal = state.baseMax + state.timelineCost + addonTotal;
+        return { addonTotal, minTotal, maxTotal };
+      }
+
+      function buildQuoteMessage() {
+        const { minTotal, maxTotal } = calculateTotals();
+        const rangeLabel = maxTotal >= 2997
+          ? `${formatUSD(minTotal)} – ${formatUSD(maxTotal)}+`
+          : `${formatUSD(minTotal)} – ${formatUSD(maxTotal)}`;
+        const addonNames = Array.from(state.addons.keys());
+
+        const lines = [
+          "Hi Webstract Studio! I'd like to request a quote & Free 24h Prototype:",
+          "",
+          `• Project Type: ${state.typeName}`,
+          `• Timeline: ${state.timelineName}`,
+          `• Add-ons: ${addonNames.length ? addonNames.join(", ") : "None"}`,
+          `• Estimated Range: ${rangeLabel}`
+        ];
+
+        if (state.prospectName.trim()) {
+          lines.push(`• Name / Brand: ${state.prospectName.trim()}`);
+        }
+        if (state.prospectGoal.trim()) {
+          lines.push(`• Project Goal: ${state.prospectGoal.trim()}`);
+        }
+
+        lines.push("", "Please share next steps for the Free 24h Prototype!");
+        return lines.join("\n");
+      }
+
+      function renderEstimator() {
+        const { minTotal, maxTotal } = calculateTotals();
+        const rangeText = maxTotal >= 2997
+          ? `${formatUSD(minTotal)} – ${formatUSD(maxTotal)}+`
+          : `${formatUSD(minTotal)} – ${formatUSD(maxTotal)}`;
+
+        priceDisplay.textContent = rangeText;
+
+        const rows = [
+          `<div class="breakdown-row"><span>${state.typeName}</span><strong>${formatUSD(state.baseMin)}–${formatUSD(state.baseMax)}</strong></div>`,
+          `<div class="breakdown-row"><span>Timeline: ${state.timelineName}</span><strong>${state.timelineCost === 0 ? "Included" : "+" + formatUSD(state.timelineCost)}</strong></div>`
+        ];
+
+        state.addons.forEach((cost, name) => {
+          rows.push(`<div class="breakdown-row"><span>${name}</span><strong>${cost === 0 ? "FREE" : "+" + formatUSD(cost)}</strong></div>`);
+        });
+
+        breakdownList.innerHTML = rows.join("");
+
+        const message = buildQuoteMessage();
+        const encodedMsg = encodeURIComponent(message);
+        const subject = encodeURIComponent(`Webstract Studio Quote Request — ${state.typeName} (${rangeText})`);
+
+        whatsappBtn.href = `https://api.whatsapp.com/send?text=${encodedMsg}`;
+        emailBtn.href = `mailto:${STUDIO_EMAIL}?subject=${subject}&body=${encodedMsg}`;
+        telegramBtn.href = `https://t.me/share/url?url=${encodeURIComponent("https://webstract.studio")}&text=${encodedMsg}`;
+      }
+
+      typeCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          typeCards.forEach((c) => c.classList.remove("active"));
+          card.classList.add("active");
+          state.typeKey = card.dataset.type;
+          state.typeName = card.dataset.name;
+          state.baseMin = Number(card.dataset.min);
+          state.baseMax = Number(card.dataset.max);
+          renderEstimator();
+        });
+      });
+
+      timelineBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          timelineBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.timelineName = btn.dataset.timeline;
+          state.timelineCost = Number(btn.dataset.cost);
+          renderEstimator();
+        });
+      });
+
+      addonChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const name = chip.dataset.addon;
+          const cost = Number(chip.dataset.cost);
+          const check = chip.querySelector(".addon-check");
+          if (state.addons.has(name)) {
+            state.addons.delete(name);
+            chip.classList.remove("active");
+            check.textContent = "";
+          } else {
+            state.addons.set(name, cost);
+            chip.classList.add("active");
+            check.textContent = "✓";
+          }
+          renderEstimator();
+        });
+      });
+
+      nameInput.addEventListener("input", (e) => {
+        state.prospectName = e.target.value;
+        renderEstimator();
+      });
+
+      goalInput.addEventListener("input", (e) => {
+        state.prospectGoal = e.target.value;
+        renderEstimator();
+      });
+
+      copyQuoteBtn.addEventListener("click", async () => {
+        const text = buildQuoteMessage();
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("Quote summary copied to clipboard!");
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("Quote summary copied!");
+        }
+      });
+
+      // Global helpers for showcase / pricing buttons
+      window.jumpToEstimator = function (typeKey) {
+        const targetCard = document.querySelector(`#projectTypeGrid .choice-card[data-type="${typeKey}"]`);
+        if (targetCard) targetCard.click();
+        document.getElementById("estimator").scrollIntoView({ behavior: "smooth" });
+        showToast("Updated estimator with selected build type");
+      };
+
+      window.preselectFreePrototype = function () {
+        const protoChip = document.querySelector('#addonsGrid .addon-chip[data-addon="Free 24h Clickable Prototype"]');
+        if (protoChip && !protoChip.classList.contains("active")) {
+          protoChip.click();
+        }
+      };
+
+      window.applyTierPreset = function (typeKey, timelineName, addonList) {
+        const targetCard = document.querySelector(`#projectTypeGrid .choice-card[data-type="${typeKey}"]`);
+        if (targetCard) targetCard.click();
+
+        const targetTimeline = Array.from(timelineBtns).find((b) => b.dataset.timeline === timelineName);
+        if (targetTimeline) targetTimeline.click();
+
+        addonChips.forEach((chip) => {
+          const name = chip.dataset.addon;
+          const shouldActive = addonList.includes(name);
+          const isActive = chip.classList.contains("active");
+          if (shouldActive !== isActive) {
+            chip.click();
+          }
+        });
+
+        showToast("Tier preset loaded into Instant Quote Estimator");
+      };
+
+      // FAQ Accordion
+      const faqItems = document.querySelectorAll(".faq-item");
+      faqItems.forEach((item) => {
+        const trigger = item.querySelector(".faq-trigger");
+        const panel = item.querySelector(".faq-panel");
+        trigger.addEventListener("click", () => {
+          const isOpen = item.classList.contains("open");
+          faqItems.forEach((other) => {
+            other.classList.remove("open");
+            other.querySelector(".faq-trigger").setAttribute("aria-expanded", "false");
+            other.querySelector(".faq-panel").style.maxHeight = null;
+          });
+          if (!isOpen) {
+            item.classList.add("open");
+            trigger.setAttribute("aria-expanded", "true");
+            panel.style.maxHeight = panel.scrollHeight + "px";
+          }
+        });
+      });
+
+      // Mobile Menu Drawer
+      const mobileBtn = document.getElementById("mobileMenuBtn");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      mobileBtn.addEventListener("click", () => {
+        const open = mobileDrawer.classList.toggle("open");
+        mobileBtn.setAttribute("aria-expanded", String(open));
+      });
+      mobileDrawer.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => {
+          mobileDrawer.classList.remove("open");
+          mobileBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // Interactive Cursor Spotlight on Glass Cards
+      document.querySelectorAll(".glass-card").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+        });
+      });
+
+      // Intersection Observer Reveal
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("visible"));
+      }
+
+      document.getElementById("yearSpan").textContent = new Date().getFullYear();
+      renderEstimator();
+    })();
+  </script>
+</body>
+</html>
