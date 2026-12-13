@@ -220,14 +220,165 @@
     }
 
     .brand-mark {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      background: var(--accent-grad);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #FDE68A 0%, #93C5FD 52%, #818CF8 100%);
       display: grid;
       place-items: center;
-      box-shadow: 0 0 18px rgba(96, 165, 250, 0.28);
+      box-shadow: 0 0 24px rgba(253, 230, 138, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.8);
       flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      line-height: 1;
+    }
+
+    .brand-main {
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #FFFFFF 20%, #CBD5E1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #FDE68A;
+    }
+
+    /* Monumental Hero Brand Watermark & Nameplate */
+    .hero {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -56%);
+      font-size: clamp(5.5rem, 15.5vw, 14.5rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      background: linear-gradient(180deg, rgba(253, 230, 138, 0.055) 0%, rgba(147, 197, 253, 0.015) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      z-index: 0;
+    }
+
+    .hero-center, .hero > .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .hero-brand-name {
+      font-size: clamp(0.95rem, 1.35vw, 1.15rem);
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #FDE68A 0%, #FFFFFF 48%, #93C5FD 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-brand-rule {
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(253, 230, 138, 0.8), rgba(147, 197, 253, 0.15));
+    }
+
+    .hero-brand-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(253, 230, 138, 0.06);
+      border: 1px solid rgba(253, 230, 138, 0.22);
+    }
+
+    .hero-status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.9);
+    }
+
+    /* Luminous Section Top Beam */
+    .section-divider {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .section-divider::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(560px, 70%);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(253, 230, 138, 0.45), rgba(147, 197, 253, 0.55), transparent);
+    }
+
+    /* Monumental Editorial Footer Signature */
+    .footer-brand-stage {
+      padding: 48px 0 36px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 28px;
+    }
+
+    .footer-monument {
+      font-size: clamp(2.4rem, 7.8vw, 6.8rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 0.98;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(253, 230, 138, 0.65) 58%, rgba(147, 197, 253, 0.12) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      user-select: none;
+    }
+
+    .footer-tagline {
+      margin-top: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
     }
 
     .brand-mark svg {
@@ -1934,10 +2085,13 @@
       <a href="#top" class="brand" aria-label="Webstract Studio Home">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M2.5 4.2L5.3 11.8L8 6.4L10.7 11.8L13.5 4.2" stroke="#07080D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2.5 4.2L5.3 11.8L8 6.4L10.7 11.8L13.5 4.2" stroke="#07080D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
-        <span>Webstract Studio</span>
+        <span class="brand-wordmark">
+          <span class="brand-main">Webstract</span>
+          <span class="brand-sub">Studio</span>
+        </span>
       </a>
 
       <nav aria-label="Primary Navigation">
@@ -1975,11 +2129,16 @@
   <div class="page-shell" id="top">
     <!-- ================= SECTION 1: HERO ================= -->
     <section class="hero">
-      <div class="container hero-center">
+      <div class="hero-watermark" id="hero-watermark" aria-hidden="true">WEBSTRACT</div>
+      <div class="container hero-center" id="hero-parallax">
         <div class="hero-main">
-          <div class="hero-pill">
-            <span class="hero-pill-dot" aria-hidden="true"></span>
-            <span>30-Specialist Digital, AI &amp; Creative Studio</span>
+          <div class="hero-brand-lockup">
+            <span class="hero-brand-name">Webstract Studio</span>
+            <span class="hero-brand-rule" aria-hidden="true"></span>
+            <span class="hero-brand-status">
+              <span class="hero-status-dot" aria-hidden="true"></span>
+              30 Specialists · Global Flagship
+            </span>
           </div>
 
           <h1 class="hero-title">
@@ -2427,14 +2586,20 @@
     </section>
 
     <footer class="footer">
-      <div class="container footer-inner">
-        <div>© <span id="footer-year">2026</span> Webstract Studio. All rights reserved.</div>
-        <div class="footer-links">
-          <a href="#solution">Solution</a>
-          <a href="#workflow">Workflow</a>
-          <a href="#services">Services</a>
-          <a href="#pricing">Pricing</a>
-          <a href="#contact">Contact</a>
+      <div class="container">
+        <div class="footer-brand-stage reveal">
+          <div class="footer-monument">Webstract Studio</div>
+          <div class="footer-tagline">Engineering · AI Systems · 3D &amp; Creative · Growth</div>
+        </div>
+        <div class="footer-inner">
+          <div>© <span id="footer-year">2026</span> Webstract Studio. All rights reserved.</div>
+          <div class="footer-links">
+            <a href="#solution">Solution</a>
+            <a href="#workflow">Workflow</a>
+            <a href="#services">Services</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+          </div>
         </div>
       </div>
     </footer>
@@ -2652,22 +2817,22 @@
           const cageMesh = new THREE.Mesh(cageGeo, cageMat);
           group.add(cageMesh);
 
-          /* Two Hairline Studio Orbital Rings */
-          const ring1Geo = new THREE.TorusGeometry(2.62, 0.0045, 12, 128);
+          /* Two Luminous Champagne-Gold & Sapphire Orbital Halos */
+          const ring1Geo = new THREE.TorusGeometry(2.62, 0.0085, 16, 160);
           const ring1Mat = new THREE.MeshBasicMaterial({
-            color: 0x94a3b8,
+            color: 0xfde68a,
             transparent: true,
-            opacity: 0.22
+            opacity: 0.42
           });
           const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
           ring1.rotation.set(Math.PI * 0.38, Math.PI * 0.14, 0);
           group.add(ring1);
 
-          const ring2Geo = new THREE.TorusGeometry(2.92, 0.0035, 12, 128);
+          const ring2Geo = new THREE.TorusGeometry(2.94, 0.0065, 16, 160);
           const ring2Mat = new THREE.MeshBasicMaterial({
             color: 0x60a5fa,
             transparent: true,
-            opacity: 0.14
+            opacity: 0.32
           });
           const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
           ring2.rotation.set(-Math.PI * 0.28, -Math.PI * 0.18, Math.PI * 0.1);
@@ -2728,8 +2893,19 @@
 
             const heroSpan = Math.max(window.innerHeight * 0.9, 500);
             const heroProg = Math.min(Math.max(sy / heroSpan, 0), 1);
-            const opacity = 0.94 - heroProg * 0.66; // 0.94 -> 0.28 serene presence
+            const opacity = 0.96 - heroProg * 0.62; // 0.96 -> 0.34 serene presence
             canvas.style.opacity = opacity.toFixed(3);
+
+            /* Dramatic Hero Scroll-Depth Parallax */
+            const heroPar = document.getElementById('hero-parallax');
+            if (heroPar) {
+              heroPar.style.transform = 'translate3d(0,' + (-heroProg * 48).toFixed(1) + 'px,0) scale(' + (1 - heroProg * 0.06).toFixed(4) + ')';
+              heroPar.style.opacity = (1 - heroProg * 0.72).toFixed(3);
+            }
+            const heroWm = document.getElementById('hero-watermark');
+            if (heroWm) {
+              heroWm.style.transform = 'translate(-50%, calc(-56% + ' + (heroProg * 70).toFixed(1) + 'px)) scale(' + (1 + heroProg * 0.08).toFixed(4) + ')';
+            }
 
             const bar = document.getElementById('scroll-progress');
             if (bar) bar.style.width = (scrollNorm * 100).toFixed(2) + '%';
