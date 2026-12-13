@@ -2077,10 +2077,10 @@
       <div class="container">
         <div class="pricing-header-row reveal">
           <div class="section-header">
-            <div class="mono-label">10 High-Demand Complete Solutions · 30 Plans</div>
+            <div class="mono-label">14 High-Demand Complete Solutions · 42 Plans</div>
             <h2 class="section-title">Pick what you need. We deliver the <span class="serif-accent">complete solution.</span></h2>
             <p class="section-subtitle">
-              Real packages built around what businesses, stores, marketers, creators, founders, and artists actually demand—fixed scope, fast turnaround, 50/50 milestone protection.
+              Real packages built around what businesses, stores, marketers, creators, authors, founders, and artists actually demand—fixed scope, fast turnaround, 50/50 milestone protection.
             </p>
           </div>
 
@@ -2096,10 +2096,14 @@
           <button type="button" class="div-tab" data-audience="ecommerce">E-Commerce &amp; Stores</button>
           <button type="button" class="div-tab" data-audience="creators">YouTube &amp; Reels</button>
           <button type="button" class="div-tab" data-audience="audio">Mixing &amp; Mastering</button>
+          <button type="button" class="div-tab" data-audience="podcast">Podcast &amp; Audiobooks</button>
           <button type="button" class="div-tab" data-audience="saas">Mobile Apps &amp; SaaS</button>
           <button type="button" class="div-tab" data-audience="ai">AI Bots &amp; Automation</button>
           <button type="button" class="div-tab" data-audience="motion">2D/3D Animation &amp; Film</button>
           <button type="button" class="div-tab" data-audience="branding">Branding, Copy &amp; Decks</button>
+          <button type="button" class="div-tab" data-audience="data">Data &amp; BI Dashboards</button>
+          <button type="button" class="div-tab" data-audience="kdp">KDP &amp; Digital Products</button>
+          <button type="button" class="div-tab" data-audience="games">Games &amp; Interactive</button>
           <button type="button" class="div-tab" data-audience="security">Security &amp; Speed Fix</button>
         </div>
 
@@ -2846,6 +2850,23 @@
             features: ['Up to 10 tracks or monthly podcast suite', 'Bespoke sonic logo, UI sounds & scoring', 'Dolby/Apple Digital & Spotify-ready masters', 'Dedicated senior audio engineer direct line', 'Unlimited polish until release sign-off']
           }
         ],
+        podcast: [
+          {
+            key: 'pod-ep', name: 'Episode Polish & Clips', usd: 59, bdt: 7100, turnaround: '24–48 HOURS DELIVERY', featured: false,
+            summary: 'Turn one raw podcast recording into a studio-grade audio/video episode plus viral short clips.',
+            features: ['Audio cleanup, EQ, leveling & filler cuts', 'Multi-cam video edit + clean lower thirds', '3 vertical Reels/Shorts clips with captions', 'SEO show notes, timestamps & title pack', 'Spotify, Apple & YouTube-ready exports']
+          },
+          {
+            key: 'pod-monthly', name: 'Monthly Podcast Studio', usd: 199, bdt: 23900, turnaround: '4 EPISODES / MONTH', featured: true,
+            summary: 'Hands-free weekly podcast production—just hit record and we handle editing, clips & distribution.',
+            features: ['4 full audio + video episodes per month', '12 viral short-form video clips & thumbnails', 'Custom intro/outro music & sound branding', 'Show notes, transcripts & newsletter recaps', 'Scheduled upload to Spotify, Apple & YouTube']
+          },
+          {
+            key: 'pod-book', name: 'Audiobook & Show Launch', usd: 449, bdt: 53900, turnaround: '7–12 DAYS DELIVERY', featured: false,
+            summary: 'Full ACX/Audible-compliant audiobook mastering or complete podcast brand launch from scratch.',
+            features: ['ACX/Audible-spec audiobook editing & master', 'OR full podcast cover art, trailer & 6 episodes', 'Dedicated podcast website & guest booking page', 'RSS feed, Apple/Spotify/YouTube verification', 'Zero-rejection quality guarantee']
+          }
+        ],
         saas: [
           {
             key: 'saas-mvp', name: 'MVP Prototype & UI', usd: 299, bdt: 35900, turnaround: '5–8 DAYS DELIVERY', featured: false,
@@ -2912,6 +2933,57 @@
             key: 'brd-full', name: 'Complete Brand & Launch Kit', usd: 599, bdt: 71900, turnaround: '7–12 DAYS DELIVERY', featured: false,
             summary: 'Full rebrand from zero to market authority: identity book, copywriting, pitch deck & launch site.',
             features: ['Full executive brand book & design system', 'Website + ad + email conversion copywriting', 'Investor pitch deck + client proposal templates', '10 commercial campaign visuals & motion loops', 'Ready-to-deploy brand landing page']
+          }
+        ],
+        data: [
+          {
+            key: 'dat-dash', name: 'Executive KPI Dashboard', usd: 149, bdt: 17900, turnaround: '3–5 DAYS DELIVERY', featured: false,
+            summary: 'Turn messy Excel, Sheets, or CRM exports into a clean, live decision dashboard.',
+            features: ['Power BI, Looker Studio, or custom web dashboard', 'Clean data modeling & automated refresh', 'Sales, margin, ad ROAS & funnel KPI views', 'Mobile-friendly executive layout', 'Walkthrough video & team access setup']
+          },
+          {
+            key: 'dat-pipe', name: 'Automated Data & BI Engine', usd: 399, bdt: 47900, turnaround: '6–10 DAYS DELIVERY', featured: true,
+            summary: 'Connect Shopify, Stripe, Meta Ads, CRM & SQL into one live single-source-of-truth command center.',
+            features: ['Automated ETL pipelines (Python / SQL / APIs)', 'Multi-source unified warehouse & dashboards', 'Automated daily/weekly Slack or email reports', 'Anomaly & revenue-drop alert triggers', '30 days pipeline tuning & support']
+          },
+          {
+            key: 'dat-ai', name: 'Predictive Analytics & AI BI', usd: 799, bdt: 95900, turnaround: '10–16 DAYS DELIVERY', featured: false,
+            summary: 'Custom AI-powered analytics portal where leadership asks questions in plain English.',
+            features: ['Custom React/Next.js BI web portal', 'Natural-language AI SQL/data analyst chat', 'Churn, demand & revenue forecasting models', 'Role-based team permissions & audit logs', 'Full source code & cloud deployment']
+          }
+        ],
+        kdp: [
+          {
+            key: 'kdp-book', name: 'KDP Book Publish Kit', usd: 99, bdt: 11900, turnaround: '3–5 DAYS DELIVERY', featured: false,
+            summary: 'Get your paperback, hardcover, or ebook print-ready for Amazon KDP with a bestseller-grade cover.',
+            features: ['Print-ready paperback & Kindle EPUB formatting', 'High-converting front, spine & back cover design', 'KDP keyword, category & blurb optimization', 'Zero-bleed & margin compliance verification', 'Ready-to-upload KDP interior & cover files']
+          },
+          {
+            key: 'kdp-prod', name: 'Digital Product & Funnel', usd: 249, bdt: 29900, turnaround: '5–8 DAYS DELIVERY', featured: true,
+            summary: 'Launch an ebook, Notion system, or mini-course with a full sales page, checkout & email delivery.',
+            features: ['Polished PDF/Notion/course asset design', 'High-converting Gumroad / LemonSqueezy / Stripe page', 'Automated purchase delivery & upsell emails', '3D product mockups + 5 social promo graphics', 'Conversion copywriting included']
+          },
+          {
+            key: 'kdp-brand', name: 'Author / Creator Empire', usd: 499, bdt: 59900, turnaround: '8–14 DAYS DELIVERY', featured: false,
+            summary: 'Complete publishing & monetization engine: Amazon KDP + A+ content + author website + launch ads.',
+            features: ['Full book formatting, cover & Amazon A+ visuals', 'Custom author / course portal with Stripe/bKash', 'Book trailer video + 5 vertical ad reels', 'Automated reader lead magnet & email funnel', 'Full source ownership & launch support']
+          }
+        ],
+        games: [
+          {
+            key: 'gam-mini', name: 'Branded Web / Ad Game', usd: 249, bdt: 29900, turnaround: '5–8 DAYS DELIVERY', featured: false,
+            summary: 'Interactive HTML5 / WebGL mini-game for brand campaigns, websites, events, or lead capture.',
+            features: ['Custom 2D or 3D browser mini-game (60fps)', 'Desktop & mobile touch-ready controls', 'Custom brand art, SFX & score/lead capture', 'Embeddable on any website or landing page', 'Full source code & hosting setup']
+          },
+          {
+            key: 'gam-mob', name: 'Native Mobile Game Build', usd: 599, bdt: 71900, turnaround: '10–16 DAYS DELIVERY', featured: true,
+            summary: 'Publish-ready Android/iOS casual or arcade mobile game with AdMob monetization & leaderboards.',
+            features: ['Native Flutter / Unity / Godot mobile game', 'Custom characters, UI, physics & sound FX', 'AdMob / in-app purchase monetization setup', 'Signed Android APK/AAB + Play Store assets', 'Full source code & IP ownership']
+          },
+          {
+            key: 'gam-3d', name: '3D / Multiplayer Experience', usd: 1299, bdt: 155900, turnaround: '18–28 DAYS DELIVERY', featured: false,
+            summary: 'Flagship 3D game, gamified learning app, or real-time multiplayer backend built to scale.',
+            features: ['Full 3D game world or cross-platform build', 'Real-time multiplayer, auth & cloud leaderboards', 'Bespoke 3D models, animations & soundtrack', 'QA playtesting, performance tuning & launch trailer', 'Complete source, assets & IP transfer']
           }
         ],
         security: [
