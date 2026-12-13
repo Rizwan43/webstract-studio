@@ -144,7 +144,7 @@
       padding: 0 24px;
     }
 
-    /* Top Navbar */
+    /* Top Navbar — Morphs into Floating Luxury Capsule on Scroll */
     .navbar {
       position: fixed;
       top: 0;
@@ -152,10 +152,50 @@
       right: 0;
       height: var(--nav-h);
       z-index: 100;
-      background: rgba(9, 11, 16, 0.78);
+      background: rgba(9, 11, 16, 0.58);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: top 0.42s var(--ease), max-width 0.42s var(--ease), border-radius 0.42s var(--ease), background 0.42s ease, box-shadow 0.42s ease, border-color 0.42s ease;
+    }
+
+    .navbar.scrolled {
+      top: 14px;
+      max-width: 980px;
+      margin: 0 auto;
+      height: 58px;
+      border-radius: 999px;
+      background: rgba(12, 15, 24, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 50px -16px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-links a {
+      position: relative;
+      font-size: 0.875rem;
+      font-weight: 450;
+      color: var(--text-secondary);
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #93C5FD;
+      box-shadow: 0 0 10px rgba(147, 197, 253, 0.9);
+      transform: translateX(-50%) scale(0);
+      opacity: 0;
+      transition: transform 0.3s var(--ease), opacity 0.3s ease;
+    }
+
+    .nav-links a.active::after {
+      transform: translateX(-50%) scale(1);
+      opacity: 1;
     }
 
     .nav-inner {
@@ -1785,16 +1825,34 @@
       cursor: pointer;
     }
 
-    /* Subtle Scroll Reveal */
+    /* Keynote Blurred-Unveil Scroll Choreography */
     .reveal {
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+      transform: translateY(28px) scale(0.985);
+      filter: blur(6px);
+      transition:
+        opacity 0.78s var(--ease),
+        transform 0.82s var(--ease),
+        filter 0.78s var(--ease);
+      will-change: opacity, transform, filter;
     }
 
     .reveal.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .value-grid.reveal.visible .card:nth-child(1),
+    .pricing-grid.reveal.visible .card:nth-child(1) { transition-delay: 0ms; }
+    .value-grid.reveal.visible .card:nth-child(2),
+    .pricing-grid.reveal.visible .card:nth-child(2) { transition-delay: 90ms; }
+    .value-grid.reveal.visible .card:nth-child(3),
+    .pricing-grid.reveal.visible .card:nth-child(3) { transition-delay: 180ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+      .craft-track { animation: none; }
     }
 
     /* Responsive */
@@ -2384,7 +2442,7 @@
 
   <!-- ================= PAYMENT & CHECKOUT MODAL ================= -->
   <div class="modal-backdrop" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
-    <div class="modal-dialog">
+    <div class="modal-dialog" data-lenis-prevent>
       <div class="modal-head">
         <div>
           <h3 class="modal-title" id="checkout-modal-title">Growth Engine — 50/50 Kickoff</h3>
@@ -2464,7 +2522,7 @@
       <button type="button" class="modal-close" id="chat-close" aria-label="Close chat">×</button>
     </div>
 
-    <div class="chat-messages" id="chat-messages">
+    <div class="chat-messages" id="chat-messages" data-lenis-prevent>
       <div class="chat-msg bot">
         Welcome to Webstract Studio. Ask me about our 30 capabilities, fixed pricing, 50/50 milestone protection, or delivery timelines.
       </div>
@@ -2483,6 +2541,7 @@
     </form>
   </aside>
 
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="https://unpkg.com/three@0.158.0/build/three.min.js"></script>
   <script>
     (function () {
@@ -2640,22 +2699,53 @@
           let mouseY = 0;
           let targetRotX = 0;
           let targetRotY = 0;
+          let scrollNorm = 0;
+          let scrollVel = 0;
+          let lastScrollY = window.scrollY || 0;
+          let smoothPosX = getBaseX();
+          let smoothPosY = 0.05;
+          let smoothScale = 1;
 
           window.addEventListener('pointermove', (e) => {
             mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
             mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
           }, { passive: true });
 
-          function updateScrollOpacity() {
+          const navbarEl = document.querySelector('.navbar');
+          const navSectionIds = ['solution', 'workflow', 'services', 'pricing', 'contact'];
+          const navAnchorMap = {};
+          navSectionIds.forEach((id) => {
+            const a = document.querySelector('.nav-links a[href="#' + id + '"]');
+            if (a) navAnchorMap[id] = a;
+          });
+
+          function updateScrollChoreography() {
+            const sy = window.scrollY || 0;
+            const docH = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+            scrollNorm = Math.min(Math.max(sy / docH, 0), 1);
+            scrollVel = Math.max(-40, Math.min(40, sy - lastScrollY));
+            lastScrollY = sy;
+
             const heroSpan = Math.max(window.innerHeight * 0.9, 500);
-            const progress = Math.min(Math.max(window.scrollY / heroSpan, 0), 1);
-            const opacity = 0.92 - progress * 0.72; // 0.92 -> 0.20
+            const heroProg = Math.min(Math.max(sy / heroSpan, 0), 1);
+            const opacity = 0.94 - heroProg * 0.66; // 0.94 -> 0.28 serene presence
             canvas.style.opacity = opacity.toFixed(3);
+
             const bar = document.getElementById('scroll-progress');
-            if (bar) {
-              const docH = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-              bar.style.width = ((window.scrollY / docH) * 100).toFixed(2) + '%';
-            }
+            if (bar) bar.style.width = (scrollNorm * 100).toFixed(2) + '%';
+
+            if (navbarEl) navbarEl.classList.toggle('scrolled', sy > 48);
+
+            /* Active Nav Section Spy */
+            let currentId = '';
+            const probeY = sy + window.innerHeight * 0.35;
+            navSectionIds.forEach((id) => {
+              const sec = document.getElementById(id);
+              if (sec && sec.offsetTop <= probeY) currentId = id;
+            });
+            navSectionIds.forEach((id) => {
+              if (navAnchorMap[id]) navAnchorMap[id].classList.toggle('active', id === currentId);
+            });
           }
 
           /* Linear-Style Cursor Spotlight on Glass Cards */
@@ -2667,30 +2757,46 @@
             card.style.setProperty('--my', (e.clientY - rect.top).toFixed(1) + 'px');
           }, { passive: true });
 
-          window.addEventListener('scroll', updateScrollOpacity, { passive: true });
-          updateScrollOpacity();
+          window.addEventListener('scroll', updateScrollChoreography, { passive: true });
+          updateScrollChoreography();
 
           window.addEventListener('resize', () => {
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
-            group.position.x = getBaseX();
           });
 
           const clock = new THREE.Clock();
           function animate() {
             requestAnimationFrame(animate);
             const t = clock.getElapsedTime();
-            coreMat.uniforms.uTime.value = t;
+            scrollVel *= 0.9;
+            coreMat.uniforms.uTime.value = t + scrollNorm * 2.2;
 
-            targetRotY += (mouseX * 0.22 - targetRotY) * 0.035;
-            targetRotX += (mouseY * 0.16 - targetRotX) * 0.035;
+            targetRotY += (mouseX * 0.24 - targetRotY) * 0.04;
+            targetRotX += (mouseY * 0.16 - targetRotX) * 0.04;
 
-            group.rotation.y = targetRotY + t * 0.07;
-            group.rotation.x = targetRotX + Math.sin(t * 0.25) * 0.04;
-            cageMesh.rotation.y = -t * 0.05;
-            ring1.rotation.z = t * 0.06;
-            ring2.rotation.z = -t * 0.045;
+            /* Graceful Horizontal & Depth Scroll Choreography */
+            const baseX = getBaseX();
+            const desiredX = window.innerWidth < 900
+              ? Math.sin(scrollNorm * Math.PI * 2) * 0.5
+              : baseX * Math.cos(scrollNorm * Math.PI * 1.65);
+            const desiredY = 0.05 - Math.sin(scrollNorm * Math.PI) * 0.45;
+            const desiredScale = 1 - Math.sin(scrollNorm * Math.PI) * 0.12 + Math.min(Math.abs(scrollVel) * 0.002, 0.04);
+
+            smoothPosX += (desiredX - smoothPosX) * 0.045;
+            smoothPosY += (desiredY - smoothPosY) * 0.045;
+            smoothScale += (desiredScale - smoothScale) * 0.05;
+
+            group.position.set(smoothPosX, smoothPosY, -scrollNorm * 0.8);
+            group.scale.setScalar(smoothScale);
+
+            group.rotation.y = targetRotY + t * 0.075 + scrollNorm * Math.PI * 1.1;
+            group.rotation.x = targetRotX + Math.sin(t * 0.25) * 0.05 + scrollVel * 0.004;
+            cageMesh.rotation.y = -t * 0.055 - scrollNorm * 0.9;
+            ring1.rotation.z = t * 0.065 + scrollNorm * 0.8;
+            ring2.rotation.z = -t * 0.05 - scrollNorm * 0.6;
+            dustPoints.rotation.y = t * 0.02 + scrollNorm * 0.5;
 
             renderer.render(scene, camera);
           }
@@ -3634,7 +3740,7 @@
       function getConciergeReply(q) {
         const s = q.toLowerCase();
         if (s.includes('price') || s.includes('cost') || s.includes('plan') || s.includes('tier') || s.includes('bdt')) {
-          return 'We offer three fixed-scope tiers: Starter Sprint ($149 / ৳17,900 · 3–5 days), Growth Engine ($399 / ৳47,900 · 7–10 days), and Full App / SaaS Pod ($899 / ৳107,900 · 14–21 days).';
+          return 'We offer 54 fixed-scope plans across 18 high-demand solution suites—starting from $49 (৳5,900) for Mixing & Mastering, $79 for Creators & Portfolios, $149 for Business Websites & Digital Marketing, up to $699–$1,499 for Native Apps, SaaS & ERP. Every plan supports USD/BDT and 50/50 milestone protection.';
         }
         if (s.includes('50') || s.includes('pay') || s.includes('bkash') || s.includes('stripe') || s.includes('paypal') || s.includes('wise')) {
           return 'Every project is protected by 50/50 Milestone Safety: pay 50% to lock your specialist pod and the final 50% only after approving the live delivery. We accept Stripe/Card, PayPal, Wise, bKash, Nagad, and Bank Transfer.';
@@ -3675,7 +3781,37 @@
         setTimeout(() => appendChat('bot', getConciergeReply(q)), 240);
       });
 
-      /* ================= 11. SCROLL REVEAL & INIT ================= */
+      /* ================= 11. BUTTER-SMOOTH LENIS SCROLL & REVEALS ================= */
+      if (typeof window.Lenis !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        try {
+          const lenis = new window.Lenis({
+            duration: 1.15,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true,
+            wheelMultiplier: 0.95,
+            touchMultiplier: 1.4
+          });
+          function rafLenis(time) {
+            lenis.raf(time);
+            requestAnimationFrame(rafLenis);
+          }
+          requestAnimationFrame(rafLenis);
+
+          /* Smooth anchor clicks via Lenis */
+          document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+            anchor.addEventListener('click', (e) => {
+              const targetId = anchor.getAttribute('href');
+              if (!targetId || targetId === '#') return;
+              const targetEl = document.querySelector(targetId);
+              if (targetEl) {
+                e.preventDefault();
+                lenis.scrollTo(targetEl, { offset: -72, duration: 1.15 });
+              }
+            });
+          });
+        } catch (e) {}
+      }
+
       const reveals = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(
