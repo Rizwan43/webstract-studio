@@ -2077,10 +2077,10 @@
       <div class="container">
         <div class="pricing-header-row reveal">
           <div class="section-header">
-            <div class="mono-label">Tailored Plans · 6 Audiences</div>
-            <h2 class="section-title">Fixed-scope plans built for <span class="serif-accent">your craft.</span></h2>
+            <div class="mono-label">8 High-Demand Complete Solutions</div>
+            <h2 class="section-title">Pick what you need. We deliver the <span class="serif-accent">complete solution.</span></h2>
             <p class="section-subtitle">
-              Choose your track—from businesses and SaaS founders to content creators and audio artists. Every plan includes 50/50 milestone protection.
+              Real packages built around what businesses, stores, creators, founders, and artists actually demand—fixed scope, fast turnaround, 50/50 milestone protection.
             </p>
           </div>
 
@@ -2090,13 +2090,15 @@
           </div>
         </div>
 
-        <div class="division-tabs reveal" id="audience-tabs" role="tablist" aria-label="Audience plans" style="margin-bottom: 28px;">
-          <button type="button" class="div-tab active" data-audience="business">Businesses</button>
-          <button type="button" class="div-tab" data-audience="creators">Content Creators</button>
-          <button type="button" class="div-tab" data-audience="audio">Sound Mixing &amp; Mastering</button>
-          <button type="button" class="div-tab" data-audience="saas">Apps &amp; SaaS</button>
-          <button type="button" class="div-tab" data-audience="ai">AI &amp; Automation</button>
-          <button type="button" class="div-tab" data-audience="motion">3D &amp; Motion</button>
+        <div class="division-tabs reveal" id="audience-tabs" role="tablist" aria-label="Demand-based solution plans" style="margin-bottom: 28px;">
+          <button type="button" class="div-tab active" data-audience="business">Business Websites</button>
+          <button type="button" class="div-tab" data-audience="ecommerce">E-Commerce &amp; Stores</button>
+          <button type="button" class="div-tab" data-audience="creators">YouTube &amp; Reels</button>
+          <button type="button" class="div-tab" data-audience="audio">Mixing &amp; Mastering</button>
+          <button type="button" class="div-tab" data-audience="saas">Mobile Apps &amp; SaaS</button>
+          <button type="button" class="div-tab" data-audience="ai">AI Bots &amp; Automation</button>
+          <button type="button" class="div-tab" data-audience="motion">Branding, 3D &amp; Ads</button>
+          <button type="button" class="div-tab" data-audience="security">Security &amp; Speed Fix</button>
         </div>
 
         <div class="pricing-grid reveal" id="pricing-grid"></div>
@@ -2774,6 +2776,23 @@
             features: ['Full-stack web platform or mobile app', 'Custom AI agents & workflow automation', 'Security audit & cloud auto-scaling', 'Brand kit + commercial explainer video', 'Full IP transfer & source ownership']
           }
         ],
+        ecommerce: [
+          {
+            key: 'eco-launch', name: 'Storefront Launch', usd: 199, bdt: 23900, turnaround: '4–6 DAYS DELIVERY', featured: false,
+            summary: 'Start selling online fast with a clean store, product pages, and instant local/global checkout.',
+            features: ['Custom Shopify / WooCommerce / Next.js store', 'Stripe, PayPal, bKash, Nagad & COD setup', 'Up to 25 products uploaded & mobile-tuned', 'WhatsApp order button & shipping rules', 'Live launch + store management guide']
+          },
+          {
+            key: 'eco-growth', name: 'Conversion Store Engine', usd: 449, bdt: 53900, turnaround: '7–10 DAYS DELIVERY', featured: true,
+            summary: 'Complete sales machine: high-converting store + AI shopping assistant + ad creatives & recovery.',
+            features: ['High-speed custom storefront + upsell cart', '24/7 AI product finder & order support bot', 'Abandoned-cart email & WhatsApp recovery', '5 high-converting ad banners + 2 promo reels', 'Meta Pixel, Google Analytics & SEO setup']
+          },
+          {
+            key: 'eco-scale', name: 'Headless Brand Flagship', usd: 999, bdt: 119900, turnaround: '14–21 DAYS DELIVERY', featured: false,
+            summary: 'Luxury multi-currency storefront with 3D product views, inventory sync & full ad campaign.',
+            features: ['Headless Next.js storefront + multi-currency', 'Interactive 3D product viewer & studio renders', 'ERP / inventory & automated fulfillment sync', 'Commercial launch video + 10 ad variations', 'Full source code & 30-day growth support']
+          }
+        ],
         creators: [
           {
             key: 'cr-starter', name: 'Creator Sprint', usd: 79, bdt: 9500, turnaround: '2–4 DAYS DELIVERY', featured: false,
@@ -2857,6 +2876,23 @@
             key: 'mot-webgl', name: 'Flagship 3D / WebGL World', usd: 749, bdt: 89900, turnaround: '10–16 DAYS DELIVERY', featured: false,
             summary: 'Interactive Three.js 3D product experience paired with a full commercial launch campaign.',
             features: ['Custom Three.js / WebGL interactive showcase', 'Photorealistic 3D product models & lighting', 'Flagship launch film + 5 social ad cuts', '60fps desktop & mobile optimization', 'Full source code & 3D asset delivery']
+          }
+        ],
+        security: [
+          {
+            key: 'sec-fix', name: 'Speed & Bug Rescue', usd: 99, bdt: 11900, turnaround: '24–48 HOURS DELIVERY', featured: false,
+            summary: 'Fix broken layouts, slow load times, SSL/DNS errors, and Core Web Vitals hurting sales.',
+            features: ['Full performance & Core Web Vitals tune-up', 'Critical frontend/backend bug resolution', 'SSL, DNS, caching & CDN optimization', 'Before/after Lighthouse speed report', 'Zero-downtime deployment guarantee']
+          },
+          {
+            key: 'sec-audit', name: 'AppSec & Pentest Shield', usd: 299, bdt: 35900, turnaround: '3–5 DAYS DELIVERY', featured: true,
+            summary: 'Find and patch OWASP vulnerabilities, API leaks, and auth flaws before attackers do.',
+            features: ['Manual + automated OWASP penetration test', 'API, auth, SQLi & XSS vulnerability patching', 'Cloud IAM, firewall & secrets hardening', 'Executive security report + remediation proof', 'Re-test verification after fixes']
+          },
+          {
+            key: 'sec-ops', name: 'Cloud & Reliability Guard', usd: 649, bdt: 77900, turnaround: '7–10 DAYS DELIVERY', featured: false,
+            summary: 'Enterprise uptime, automated CI/CD, database tuning, and 24/7 monitoring for scaling apps.',
+            features: ['Zero-downtime CI/CD & Docker/Cloud setup', 'Database query indexing & backup automation', 'Rate-limiting, DDoS & bot protection', '24/7 uptime alerts & automated QA suite', '30 days DevOps & security advisory']
           }
         ]
       };
