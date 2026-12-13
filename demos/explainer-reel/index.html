@@ -513,10 +513,10 @@
           <div class="screen" id="video-stage" role="button" tabindex="0" aria-label="Toggle video playback">
             <video
               id="vid"
-              src="../../assets/Webstract_Commercial_Ad.mp4"
-              poster="../../assets/work_explainer_reel.jpg"
+              src="../../assets/Webstract_Commercial_Ad.mp4?v=2"
+              poster="../../assets/work_commercial_ad_v2.jpg"
               playsinline
-              preload="metadata"
+              preload="auto"
             ></video>
             <span class="screen-badge">9:16 MASTER</span>
             <div class="play-overlay" id="play-overlay" aria-hidden="true">
@@ -790,6 +790,10 @@
       vid.addEventListener('play', syncPlayUI);
       vid.addEventListener('pause', syncPlayUI);
       vid.addEventListener('ended', syncPlayUI);
+      vid.addEventListener('waiting', function () {
+        playLabel.textContent = 'Buffering...';
+      });
+      vid.addEventListener('playing', syncPlayUI);
       vid.addEventListener('loadedmetadata', syncTimeline);
       vid.addEventListener('timeupdate', syncTimeline);
 
