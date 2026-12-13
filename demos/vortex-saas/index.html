@@ -1,0 +1,3743 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VORTEX OS — Autonomous Revenue &amp; AI Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #06080E;
+      --bg-surface: #0B0F19;
+      --bg-elevated: #101625;
+      --bg-hover: #141C2F;
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --border-strong: rgba(255, 255, 255, 0.13);
+      --text-primary: #F3F6FC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --gold: #FDE68A;
+      --gold-dim: rgba(253, 230, 138, 0.12);
+      --gold-border: rgba(253, 230, 138, 0.28);
+      --sapphire: #60A5FA;
+      --sapphire-dim: rgba(96, 165, 250, 0.12);
+      --sapphire-border: rgba(96, 165, 250, 0.30);
+      --emerald: #34D399;
+      --emerald-dim: rgba(52, 211, 153, 0.12);
+      --emerald-border: rgba(52, 211, 153, 0.28);
+      --rose: #FB7185;
+      --rose-dim: rgba(251, 113, 133, 0.12);
+      --sidebar-w: 260px;
+      --header-h: 64px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --transition-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-med: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Ambient luxury top glow */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -220px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1100px;
+      height: 460px;
+      background: radial-gradient(ellipse at center, rgba(96, 165, 250, 0.08) 0%, rgba(253, 230, 138, 0.04) 42%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.18);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.32);
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: rgba(11, 15, 25, 0.92);
+      backdrop-filter: blur(18px);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 40;
+      transition: transform var(--transition-med);
+    }
+
+    .sidebar-brand {
+      height: var(--header-h);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, rgba(96, 165, 250, 0.2), rgba(253, 230, 138, 0.16));
+      border: 1px solid rgba(253, 230, 138, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 24px rgba(96, 165, 250, 0.16);
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-version {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--gold);
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-border);
+      padding: 1px 6px;
+      border-radius: 99px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .sidebar-close-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .workspace-pill {
+      margin: 16px 14px 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .workspace-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .workspace-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #1E293B, #0F172A);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .workspace-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .workspace-plan {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      padding: 14px 20px 8px;
+    }
+
+    .sidebar-nav {
+      padding: 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .nav-item {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      text-align: left;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-item svg {
+      width: 17px;
+      height: 17px;
+      color: var(--text-muted);
+      transition: color var(--transition-fast);
+      flex-shrink: 0;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--text-primary);
+    }
+
+    .nav-item:hover svg {
+      color: var(--text-secondary);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(96, 165, 250, 0.13) 0%, rgba(96, 165, 250, 0.03) 100%);
+      border-color: rgba(96, 165, 250, 0.25);
+      color: var(--text-primary);
+      box-shadow: inset 2px 0 0 var(--sapphire);
+    }
+
+    .nav-item.active svg {
+      color: var(--sapphire);
+    }
+
+    .nav-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .nav-item.active .nav-badge {
+      background: var(--sapphire-dim);
+      color: var(--sapphire);
+      border-color: var(--sapphire-border);
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background: var(--border-subtle);
+      margin: 14px 16px;
+    }
+
+    .sidebar-telemetry {
+      margin: 0 14px 14px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, rgba(16, 22, 37, 0.8), rgba(11, 15, 25, 0.9));
+      border: 1px solid var(--border-subtle);
+    }
+
+    .telemetry-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .telemetry-status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--emerald);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
+      animation: pulseRing 2.2s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
+      70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .telemetry-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .telemetry-bar {
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .telemetry-bar-fill {
+      height: 100%;
+      width: 84%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--sapphire), var(--gold));
+    }
+
+    .sidebar-footer {
+      padding: 12px 14px 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .cmd-hint-btn {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 8px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-secondary);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .cmd-hint-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .kbd-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-secondary);
+      line-height: 1;
+    }
+
+    /* Mobile backdrop */
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 10, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 35;
+    }
+    .sidebar-backdrop.open {
+      display: block;
+    }
+
+    /* Main Content Wrapper */
+    .main-area {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header */
+    .topbar {
+      height: var(--header-h);
+      padding: 0 28px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(6, 8, 14, 0.78);
+      backdrop-filter: blur(16px);
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .menu-toggle-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      min-width: 0;
+    }
+
+    .breadcrumb-root {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .breadcrumb-sep {
+      color: rgba(148, 163, 184, 0.35);
+    }
+
+    .breadcrumb-current {
+      color: var(--text-primary);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .search-trigger {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 7px 12px;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      min-width: 220px;
+      justify-content: space-between;
+    }
+
+    .search-trigger:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .search-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(96, 165, 250, 0.22), rgba(96, 165, 250, 0.10));
+      border-color: rgba(96, 165, 250, 0.42);
+      color: #E0F2FE;
+      box-shadow: 0 0 20px rgba(96, 165, 250, 0.14);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, rgba(96, 165, 250, 0.32), rgba(96, 165, 250, 0.16));
+      border-color: rgba(96, 165, 250, 0.65);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, rgba(253, 230, 138, 0.18), rgba(253, 230, 138, 0.07));
+      border-color: rgba(253, 230, 138, 0.36);
+      color: var(--gold);
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, rgba(253, 230, 138, 0.26), rgba(253, 230, 138, 0.12));
+      border-color: rgba(253, 230, 138, 0.56);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Content Canvas */
+    .content-wrap {
+      padding: 26px 28px 48px;
+      max-width: 1460px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .view-section {
+      display: none;
+      animation: viewFadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    .page-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Segmented Timeframe Control */
+    .segmented-control {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .seg-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .seg-btn.active {
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+      color: var(--gold);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Card Surface */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      position: relative;
+      overflow: hidden;
+      transition: border-color var(--transition-fast);
+    }
+
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.11);
+    }
+
+    .card-header {
+      padding: 18px 22px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      padding: 18px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .kpi-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(280px circle at 100% 0%, rgba(96, 165, 250, 0.06), transparent 65%);
+      pointer-events: none;
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .kpi-icon-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .kpi-main {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .kpi-delta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 99px;
+      margin-top: 8px;
+    }
+
+    .kpi-delta.positive {
+      background: var(--emerald-dim);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .kpi-delta.gold {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+    }
+
+    .sparkline-wrap {
+      width: 96px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    /* Main Revenue Chart Card */
+    .chart-card {
+      margin-bottom: 20px;
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+    }
+
+    .legend-dot.actual {
+      background: var(--sapphire);
+      box-shadow: 0 0 10px rgba(96, 165, 250, 0.6);
+    }
+
+    .legend-dot.forecast {
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(253, 230, 138, 0.5);
+    }
+
+    .chart-canvas-wrap {
+      position: relative;
+      height: 320px;
+      padding: 6px 20px 18px;
+      width: 100%;
+    }
+
+    #revenueChart {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(11, 15, 25, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 11px 14px;
+      min-width: 196px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 120ms ease, transform 120ms ease;
+      z-index: 10;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tooltip-date {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .tooltip-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .tooltip-row-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+    }
+
+    .tooltip-row-val {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Overview Bento Bottom */
+    .bento-2col {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+    }
+
+    .channel-list {
+      padding: 6px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .channel-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 6px;
+    }
+
+    .channel-name {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .channel-val {
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+
+    .channel-track {
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+    }
+
+    .channel-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .event-list {
+      padding: 4px 22px 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .event-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .event-item:last-child {
+      border-bottom: none;
+    }
+
+    .event-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .event-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .event-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .event-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .event-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       VIEW 2: AI AUTOMATION PIPELINES
+       ============================================================ */
+    .pipeline-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .pipeline-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pipe-tab {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pipe-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .pipe-tab.active {
+      background: var(--sapphire-dim);
+      border-color: var(--sapphire-border);
+      color: var(--text-primary);
+    }
+
+    .pipeline-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .mini-stat {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+    }
+
+    .mini-stat-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .mini-stat-val {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .pipeline-workspace {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .nodes-stage {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .agent-node {
+      background: rgba(16, 22, 37, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 15px 17px;
+      transition: all 220ms ease;
+      position: relative;
+    }
+
+    .agent-node.disabled {
+      opacity: 0.45;
+      border-style: dashed;
+    }
+
+    .agent-node.running {
+      border-color: var(--sapphire);
+      box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.28), 0 0 28px rgba(96, 165, 250, 0.14);
+      background: rgba(20, 30, 52, 0.92);
+    }
+
+    .agent-node.completed {
+      border-color: var(--emerald-border);
+      background: rgba(16, 26, 36, 0.84);
+    }
+
+    .node-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .node-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .node-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--sapphire);
+    }
+
+    .agent-node.completed .node-icon {
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+      background: var(--emerald-dim);
+    }
+
+    .agent-node.running .node-icon {
+      color: var(--gold);
+      border-color: var(--gold-border);
+      background: var(--gold-dim);
+    }
+
+    .node-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .node-model {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .node-role {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .node-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .node-status-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 3px 8px;
+      border-radius: 99px;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.025);
+      min-width: 72px;
+      text-align: center;
+    }
+
+    .node-status-tag.running {
+      color: var(--gold);
+      border-color: var(--gold-border);
+      background: var(--gold-dim);
+    }
+
+    .node-status-tag.done {
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+      background: var(--emerald-dim);
+    }
+
+    .node-status-tag.skipped {
+      color: var(--text-muted);
+      border-style: dashed;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 21px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: rgba(255, 255, 255, 0.09);
+      border: 1px solid var(--border-strong);
+      border-radius: 99px;
+      transition: all 180ms ease;
+    }
+
+    .slider::before {
+      content: '';
+      position: absolute;
+      height: 15px;
+      width: 15px;
+      left: 2px;
+      bottom: 2px;
+      background-color: var(--text-secondary);
+      border-radius: 50%;
+      transition: all 180ms ease;
+    }
+
+    .switch input:checked + .slider {
+      background-color: rgba(52, 211, 153, 0.22);
+      border-color: var(--emerald-border);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(17px);
+      background-color: var(--emerald);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.65);
+    }
+
+    .node-progress-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .node-progress-track {
+      flex: 1;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .node-progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--sapphire), var(--gold));
+      transition: width 90ms linear;
+    }
+
+    .agent-node.completed .node-progress-bar {
+      background: linear-gradient(90deg, var(--emerald), #6EE7B7);
+    }
+
+    .node-latency {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      min-width: 56px;
+      text-align: right;
+    }
+
+    .node-connector {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 24px;
+      position: relative;
+    }
+
+    .connector-line {
+      width: 2px;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.09);
+      position: relative;
+      overflow: hidden;
+      transition: background 220ms ease;
+    }
+
+    .connector-line.active {
+      background: var(--sapphire);
+      box-shadow: 0 0 10px rgba(96, 165, 250, 0.65);
+    }
+
+    .connector-line.done {
+      background: var(--emerald);
+    }
+
+    /* Streaming Execution Log */
+    .terminal-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 460px;
+    }
+
+    .terminal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .terminal-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .terminal-body {
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      flex: 1;
+      max-height: 480px;
+      overflow-y: auto;
+      background: #070A12;
+    }
+
+    .log-line {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 5px;
+      animation: logIn 150ms ease;
+    }
+
+    @keyframes logIn {
+      from { opacity: 0; transform: translateX(-4px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .log-ts { color: #475569; flex-shrink: 0; }
+    .log-tag-info { color: var(--sapphire); flex-shrink: 0; font-weight: 600; }
+    .log-tag-ok { color: var(--emerald); flex-shrink: 0; font-weight: 600; }
+    .log-tag-gold { color: var(--gold); flex-shrink: 0; font-weight: 600; }
+    .log-tag-skip { color: #94A3B8; flex-shrink: 0; }
+    .log-msg { color: #CBD5E1; word-break: break-word; }
+
+    /* ============================================================
+       VIEW 3: REVENUE & CUSTOMERS CRM
+       ============================================================ */
+    .crm-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .crm-search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+    }
+
+    .crm-search-wrap svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .crm-search-input {
+      width: 100%;
+      background: rgba(6, 8, 14, 0.7);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 8px 12px 8px 34px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      outline: none;
+      transition: border-color var(--transition-fast);
+    }
+
+    .crm-search-input:focus {
+      border-color: var(--sapphire-border);
+    }
+
+    .crm-filters {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .filter-pill.active {
+      background: var(--gold-dim);
+      border-color: var(--gold-border);
+      color: var(--gold);
+    }
+
+    .filter-count {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      opacity: 0.78;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .crm-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    .crm-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .crm-table td {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px;
+      vertical-align: middle;
+    }
+
+    .crm-table tbody tr {
+      cursor: pointer;
+      transition: background var(--transition-fast);
+    }
+
+    .crm-table tbody tr:hover {
+      background: rgba(96, 165, 250, 0.055);
+    }
+
+    .crm-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .client-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .client-monogram {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .client-name {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .client-domain {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+
+    .tier-Enterprise {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+    }
+
+    .tier-Growth {
+      background: var(--sapphire-dim);
+      color: var(--sapphire);
+      border: 1px solid var(--sapphire-border);
+    }
+
+    .tier-Trial {
+      background: var(--emerald-dim);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .health-cell {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .health-bar {
+      width: 68px;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+
+    .health-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+
+    .empty-state {
+      padding: 46px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* ============================================================
+       SLIDE-OVER CUSTOMER DOSSIER DRAWER
+       ============================================================ */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 10, 0.68);
+      backdrop-filter: blur(5px);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .dossier-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 460px;
+      max-width: 94vw;
+      background: #0B0F19;
+      border-left: 1px solid var(--border-strong);
+      z-index: 65;
+      transform: translateX(100%);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .dossier-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .drawer-close:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .drawer-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .dossier-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .dossier-metric-box {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .dossier-section-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .dossier-insight {
+      background: linear-gradient(135deg, rgba(253, 230, 138, 0.08), rgba(96, 165, 250, 0.05));
+      border: 1px solid rgba(253, 230, 138, 0.24);
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 12.5px;
+      color: #E2E8F0;
+      line-height: 1.55;
+    }
+
+    .dossier-footer {
+      padding: 16px 22px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      gap: 10px;
+    }
+
+    /* ============================================================
+       COMMAND PALETTE (CTRL+K)
+       ============================================================ */
+    .cmd-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 10, 0.72);
+      backdrop-filter: blur(8px);
+      z-index: 80;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 12vh;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms ease;
+    }
+
+    .cmd-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cmd-modal {
+      width: 580px;
+      max-width: 92vw;
+      background: #0D1220;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(96, 165, 250, 0.12);
+      overflow: hidden;
+      transform: scale(0.97) translateY(-6px);
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cmd-overlay.open .cmd-modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .cmd-input-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .cmd-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+    }
+
+    .cmd-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .cmd-list {
+      max-height: 350px;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    .cmd-group-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 8px 10px 5px;
+    }
+
+    .cmd-item {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 100ms ease;
+    }
+
+    .cmd-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cmd-item.selected,
+    .cmd-item:hover {
+      background: rgba(96, 165, 250, 0.12);
+      border-color: rgba(96, 165, 250, 0.25);
+      color: var(--text-primary);
+    }
+
+    .cmd-item.selected svg {
+      color: var(--gold);
+    }
+
+    .cmd-footer {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.015);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: rgba(13, 18, 32, 0.96);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--emerald);
+      border-radius: 10px;
+      padding: 11px 15px;
+      color: var(--text-primary);
+      font-size: 12.5px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      animation: toastIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1180px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .bento-2col,
+      .pipeline-workspace {
+        grid-template-columns: 1fr;
+      }
+      .pipeline-stats-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-close-btn,
+      .menu-toggle-btn {
+        display: inline-flex;
+      }
+      .main-area {
+        margin-left: 0;
+      }
+      .topbar {
+        padding: 0 16px;
+      }
+      .content-wrap {
+        padding: 20px 16px 40px;
+      }
+      .search-trigger {
+        min-width: auto;
+      }
+      .search-trigger-text {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .kpi-grid,
+      .pipeline-stats-strip {
+        grid-template-columns: 1fr;
+      }
+      .chart-canvas-wrap {
+        height: 260px;
+        padding: 4px 10px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Workspace navigation">
+      <div class="sidebar-brand">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" stroke="#FDE68A" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M12 7L16.5 9.6V14.8L12 17.4L7.5 14.8V9.6L12 7Z" fill="#60A5FA" fill-opacity="0.28" stroke="#60A5FA" stroke-width="1.5"/>
+              <circle cx="12" cy="12" r="2" fill="#FDE68A"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">VORTEX <span class="brand-version">OS 4.2</span></div>
+            <div class="brand-sub">Autonomous Revenue Core</div>
+          </div>
+        </div>
+        <button id="sidebarCloseBtn" class="sidebar-close-btn" aria-label="Close navigation">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="workspace-pill">
+        <div class="workspace-info">
+          <div class="workspace-avatar">VX</div>
+          <div style="min-width:0;">
+            <div class="workspace-name">Vortex Enterprise HQ</div>
+            <div class="workspace-plan">Global Production Cluster</div>
+          </div>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round">
+          <path d="M7 15l5 5 5-5M7 9l5-5 5 5"/>
+        </svg>
+      </div>
+
+      <div class="nav-section-label">Intelligence Workspace</div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="overview">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="9" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="5" rx="1.5"/>
+              <rect x="14" y="12" width="7" height="9" rx="1.5"/>
+              <rect x="3" y="16" width="7" height="5" rx="1.5"/>
+            </svg>
+            <span>Executive Overview</span>
+          </span>
+          <span class="nav-badge">Live</span>
+        </button>
+
+        <button class="nav-item" data-view="pipelines">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="6" r="3"/>
+              <circle cx="18" cy="6" r="3"/>
+              <circle cx="12" cy="18" r="3"/>
+              <path d="M8.6 7.5L10.8 15.2M15.4 7.5L13.2 15.2"/>
+            </svg>
+            <span>AI Pipelines</span>
+          </span>
+          <span class="nav-badge" id="navActiveAgentsCount">5/5</span>
+        </button>
+
+        <button class="nav-item" data-view="customers">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <span>Revenue &amp; CRM</span>
+          </span>
+          <span class="nav-badge" id="navClientCount">10</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="sidebar-telemetry">
+        <div class="telemetry-head">
+          <div class="telemetry-status">
+            <span class="pulse-dot"></span>
+            <span>Neural Mesh Online</span>
+          </div>
+          <span class="mono" style="font-size:11px;color:var(--text-muted);">99.98%</span>
+        </div>
+        <div class="telemetry-meta">
+          <span>Inference Throughput</span>
+          <span class="mono" style="color:var(--text-secondary);">14.2k req/m</span>
+        </div>
+        <div class="telemetry-bar">
+          <div class="telemetry-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="sidebarCmdBtn" class="cmd-hint-btn">
+          <span>Command Palette</span>
+          <span class="kbd-group"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggleBtn" class="menu-toggle-btn" aria-label="Open navigation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+          <div class="breadcrumb">
+            <span class="breadcrumb-root">VORTEX OS</span>
+            <span class="breadcrumb-sep">/</span>
+            <span id="topbarViewTitle" class="breadcrumb-current">Executive Overview</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="topSearchTrigger" class="search-trigger" aria-label="Open command palette">
+            <span class="search-trigger-left">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="M21 21l-4.35-4.35"/>
+              </svg>
+              <span class="search-trigger-text">Jump to view or action...</span>
+            </span>
+            <span class="kbd-group"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+          </button>
+
+          <button id="topQuickRunBtn" class="btn btn-primary">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5.14v14l11-7-11-7z"/>
+            </svg>
+            <span>Run AI Sync</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-wrap">
+        <!-- ======================================================
+             VIEW 1: EXECUTIVE OVERVIEW
+             ====================================================== -->
+        <section id="view-overview" class="view-section active" aria-label="Executive Overview">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Executive Revenue Intelligence</h1>
+              <p class="page-subtitle">Real-time recurring revenue telemetry, AI workflow velocity, and 30-day predictive modeling.</p>
+            </div>
+            <div class="segmented-control" role="tablist" aria-label="Time range">
+              <button class="seg-btn" data-range="7D">7D</button>
+              <button class="seg-btn active" data-range="30D">30D</button>
+              <button class="seg-btn" data-range="90D">90D</button>
+              <button class="seg-btn" data-range="1Y">1Y</button>
+            </div>
+          </div>
+
+          <!-- 4 Animated KPI Cards -->
+          <div class="kpi-grid" id="kpiGrid">
+            <article class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Monthly Recurring Revenue</span>
+                <div class="kpi-icon-box" style="color:var(--gold);border-color:var(--gold-border);background:var(--gold-dim);">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-main">
+                <div>
+                  <div class="kpi-value" id="kpi-mrr-val">$148,920</div>
+                  <div class="kpi-delta positive" id="kpi-mrr-delta">+24.8% vs prior</div>
+                </div>
+                <div class="sparkline-wrap" id="spark-mrr"></div>
+              </div>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Active AI Workflows</span>
+                <div class="kpi-icon-box" style="color:var(--sapphire);border-color:var(--sapphire-border);background:var(--sapphire-dim);">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-main">
+                <div>
+                  <div class="kpi-value" id="kpi-wf-val">1,428</div>
+                  <div class="kpi-delta positive" id="kpi-wf-delta">+18.4% velocity</div>
+                </div>
+                <div class="sparkline-wrap" id="spark-wf"></div>
+              </div>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Conversion Rate</span>
+                <div class="kpi-icon-box" style="color:var(--emerald);border-color:var(--emerald-border);background:var(--emerald-dim);">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-main">
+                <div>
+                  <div class="kpi-value" id="kpi-conv-val">6.42%</div>
+                  <div class="kpi-delta positive" id="kpi-conv-delta">+1.14% lift</div>
+                </div>
+                <div class="sparkline-wrap" id="spark-conv"></div>
+              </div>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Net Dollar Retention</span>
+                <div class="kpi-icon-box" style="color:var(--gold);border-color:var(--gold-border);background:var(--gold-dim);">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-main">
+                <div>
+                  <div class="kpi-value" id="kpi-ndr-val">118%</div>
+                  <div class="kpi-delta gold" id="kpi-ndr-delta">Top decile SaaS</div>
+                </div>
+                <div class="sparkline-wrap" id="spark-ndr"></div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Dual-Area Canvas Revenue & Forecast Chart -->
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Revenue Trajectory &amp; AI Forecast</h2>
+                <p class="card-desc" id="chartSubtitle">Realized MRR vs. Vortex Neural Projection — Last 30 Days</p>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-dot actual"></span>Actual Revenue</span>
+                <span class="legend-item"><span class="legend-dot forecast"></span>AI Forecast</span>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap" id="chartContainer">
+              <canvas id="revenueChart"></canvas>
+              <div id="chartTooltip" class="chart-tooltip">
+                <div class="tooltip-date" id="ttDate">Day 14</div>
+                <div class="tooltip-row">
+                  <span class="tooltip-row-label"><span class="legend-dot actual" style="width:7px;height:7px;"></span>Actual</span>
+                  <span class="tooltip-row-val" id="ttActual">$0</span>
+                </div>
+                <div class="tooltip-row">
+                  <span class="tooltip-row-label"><span class="legend-dot forecast" style="width:7px;height:7px;"></span>AI Forecast</span>
+                  <span class="tooltip-row-val" style="color:var(--gold);" id="ttForecast">$0</span>
+                </div>
+                <div class="tooltip-row" style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border-subtle);">
+                  <span class="tooltip-row-label">Variance</span>
+                  <span class="tooltip-row-val" style="color:var(--emerald);" id="ttVariance">+0.0%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary Bento Row -->
+          <div class="bento-2col">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Revenue Attribution by Engine</h2>
+                  <p class="card-desc">Share of net new ARR influenced by autonomous agents</p>
+                </div>
+                <span class="mono" style="font-size:11.5px;color:var(--gold);">94.2% Attributed</span>
+              </div>
+              <div class="channel-list" id="channelList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Live Executive Signal Feed</h2>
+                  <p class="card-desc">High-priority billing, expansion, and pipeline triggers</p>
+                </div>
+                <button class="btn" style="padding:5px 10px;font-size:12px;" data-jump="customers">View CRM</button>
+              </div>
+              <div class="event-list" id="eventFeed"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================
+             VIEW 2: AI AUTOMATION PIPELINES
+             ====================================================== -->
+        <section id="view-pipelines" class="view-section" aria-label="AI Automation Pipelines">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">AI Automation Pipelines</h1>
+              <p class="page-subtitle">Toggle autonomous agents, inspect orchestration flow, and execute live node-by-node runs.</p>
+            </div>
+            <button id="runPipelineBtn" class="btn btn-gold">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.14v14l11-7-11-7z"/>
+              </svg>
+              <span id="runPipelineBtnText">Run Pipeline Now</span>
+            </button>
+          </div>
+
+          <div class="pipeline-toolbar">
+            <div class="pipeline-tabs" id="pipelineTabs"></div>
+            <div style="font-size:12px;color:var(--text-muted);" class="mono" id="pipelineStatusLabel">STATUS: STANDBY</div>
+          </div>
+
+          <div class="pipeline-stats-strip">
+            <div class="mini-stat">
+              <div class="mini-stat-label">Active Nodes</div>
+              <div class="mini-stat-val" id="pipeStatNodes">5 / 5</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Last Run Latency</div>
+              <div class="mini-stat-val" id="pipeStatLatency">1,184 ms</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Tokens Processed</div>
+              <div class="mini-stat-val" id="pipeStatTokens">18,420</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Confidence Score</div>
+              <div class="mini-stat-val" style="color:var(--emerald);" id="pipeStatConfidence">98.7%</div>
+            </div>
+          </div>
+
+          <div class="pipeline-workspace">
+            <div class="card">
+              <div class="card-header" style="border-bottom:1px solid var(--border-subtle);">
+                <div>
+                  <h2 class="card-title" id="activePipelineName">Enterprise Revenue Qualification Mesh</h2>
+                  <p class="card-desc" id="activePipelineDesc">Enriches inbound accounts, scores buying intent, and dispatches tailored proposals.</p>
+                </div>
+                <span class="mono" style="font-size:11px;color:var(--sapphire);" id="pipelineProgressPct">0%</span>
+              </div>
+              <div class="nodes-stage" id="nodesStage"></div>
+            </div>
+
+            <div class="card terminal-card">
+              <div class="terminal-header">
+                <div class="terminal-title">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round">
+                    <polyline points="4 17 10 11 4 5"/>
+                    <line x1="12" y1="19" x2="20" y2="19"/>
+                  </svg>
+                  <span>EXECUTION STREAM</span>
+                </div>
+                <button id="clearLogBtn" class="btn" style="padding:4px 9px;font-size:11.5px;">Clear</button>
+              </div>
+              <div class="terminal-body" id="executionLog"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================
+             VIEW 3: REVENUE & CUSTOMERS CRM
+             ====================================================== -->
+        <section id="view-customers" class="view-section" aria-label="Revenue and Customers CRM">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Revenue &amp; Customers CRM</h1>
+              <p class="page-subtitle">High-ticket account portfolio, real-time health telemetry, and instant executive dossiers.</p>
+            </div>
+            <button id="exportCsvBtn" class="btn btn-primary">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Export CSV</span>
+            </button>
+          </div>
+
+          <div class="pipeline-stats-strip" style="margin-bottom:18px;">
+            <div class="mini-stat">
+              <div class="mini-stat-label">Filtered MRR</div>
+              <div class="mini-stat-val" id="crmStatMrr">$0</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Annualized Run Rate</div>
+              <div class="mini-stat-val" style="color:var(--gold);" id="crmStatArr">$0</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Avg Health Score</div>
+              <div class="mini-stat-val" style="color:var(--emerald);" id="crmStatHealth">0%</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Accounts Shown</div>
+              <div class="mini-stat-val" id="crmStatCount">0</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="crm-controls">
+              <div class="crm-search-wrap">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="8"/>
+                  <path d="M21 21l-4.35-4.35"/>
+                </svg>
+                <input type="text" id="crmSearchInput" class="crm-search-input" placeholder="Search company, contact, or sector..." autocomplete="off" />
+              </div>
+              <div class="crm-filters" id="crmFilters">
+                <button class="filter-pill active" data-tier="All">All <span class="filter-count" id="cnt-All">0</span></button>
+                <button class="filter-pill" data-tier="Enterprise">Enterprise <span class="filter-count" id="cnt-Enterprise">0</span></button>
+                <button class="filter-pill" data-tier="Growth">Growth <span class="filter-count" id="cnt-Growth">0</span></button>
+                <button class="filter-pill" data-tier="Trial">Trial <span class="filter-count" id="cnt-Trial">0</span></button>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table class="crm-table">
+                <thead>
+                  <tr>
+                    <th>Account</th>
+                    <th>Tier</th>
+                    <th>MRR</th>
+                    <th>AI Health</th>
+                    <th>Active Agents</th>
+                    <th>Primary Contact</th>
+                    <th>Renewal</th>
+                  </tr>
+                </thead>
+                <tbody id="crmTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-Over Customer Dossier Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="dossierDrawer" class="dossier-drawer" aria-label="Customer Dossier">
+    <div class="drawer-head">
+      <div class="client-cell">
+        <div id="dossierMonogram" class="client-monogram">AX</div>
+        <div>
+          <div id="dossierName" style="font-size:16px;font-weight:700;color:var(--text-primary);">Account Name</div>
+          <div id="dossierMeta" style="font-size:12px;color:var(--text-muted);margin-top:2px;">domain.io · Sector</div>
+        </div>
+      </div>
+      <button id="drawerCloseBtn" class="drawer-close" aria-label="Close dossier">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="dossierBody"></div>
+
+    <div class="dossier-footer">
+      <button id="dossierRunAuditBtn" class="btn btn-gold" style="flex:1;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+        <span>Run Account Pipeline</span>
+      </button>
+      <button id="dossierCopyEmailBtn" class="btn" style="flex:1;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="9" y="9" width="13" height="13" rx="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span>Copy Contact</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Command Palette (Ctrl+K) -->
+  <div id="cmdOverlay" class="cmd-overlay" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmd-modal">
+      <div class="cmd-input-row">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input type="text" id="cmdInput" class="cmd-input" placeholder="Type a command, view, timeframe, or action..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+      <div class="cmd-footer">
+        <span>Navigate with <kbd>Up</kbd> <kbd>Down</kbd> &middot; Execute with <kbd>Enter</kbd></span>
+        <span class="mono">VORTEX CMD</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==============================================================
+         DATA MODELS
+         ============================================================== */
+      const TIMEFRAME_DATA = {
+        '7D': {
+          subtitle: 'Realized MRR vs. Vortex Neural Projection — Last 7 Days',
+          kpis: {
+            mrr: { raw: 148920, format: 'currency', delta: '+6.2% vs prior 7D', spark: [139, 141, 142.5, 144, 145.8, 147.2, 148.9] },
+            wf: { raw: 1428, format: 'integer', delta: '+4.9% this week', spark: [1340, 1358, 1372, 1385, 1402, 1415, 1428] },
+            conv: { raw: 6.42, format: 'percent', delta: '+0.38% lift', spark: [5.95, 6.08, 6.12, 6.20, 6.29, 6.36, 6.42] },
+            ndr: { raw: 118, format: 'percentInt', delta: 'Top decile SaaS', spark: [116, 116.4, 116.8, 117.1, 117.4, 117.8, 118] }
+          },
+          labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+          actual: [138400, 140200, 141950, 143800, 145600, 147100, 148920],
+          forecast: [139800, 141600, 143400, 145500, 147800, 149600, 152400],
+          channels: [
+            { name: 'Enterprise Direct AI', value: '$64,200', pct: 43, color: '#FDE68A' },
+            { name: 'Autonomous Outbound Mesh', value: '$46,180', pct: 31, color: '#60A5FA' },
+            { name: 'Product-Led Expansion', value: '$25,310', pct: 17, color: '#34D399' },
+            { name: 'Partner API Ecosystem', value: '$13,230', pct: 9, color: '#818CF8' }
+          ]
+        },
+        '30D': {
+          subtitle: 'Realized MRR vs. Vortex Neural Projection — Last 30 Days',
+          kpis: {
+            mrr: { raw: 148920, format: 'currency', delta: '+24.8% vs prior', spark: [118, 121, 124, 126, 130, 133, 137, 141, 145, 148.9] },
+            wf: { raw: 1428, format: 'integer', delta: '+18.4% velocity', spark: [1190, 1215, 1248, 1260, 1295, 1320, 1352, 1384, 1405, 1428] },
+            conv: { raw: 6.42, format: 'percent', delta: '+1.14% lift', spark: [5.28, 5.41, 5.55, 5.62, 5.80, 5.96, 6.08, 6.21, 6.33, 6.42] },
+            ndr: { raw: 118, format: 'percentInt', delta: 'Top decile SaaS', spark: [113, 113.8, 114.2, 115, 115.6, 116.2, 116.9, 117.3, 117.6, 118] }
+          },
+          labels: ['Day 1', 'Day 4', 'Day 7', 'Day 10', 'Day 13', 'Day 16', 'Day 19', 'Day 22', 'Day 26', 'Day 30'],
+          actual: [119200, 122800, 125400, 128900, 131700, 135200, 138600, 142100, 145800, 148920],
+          forecast: [120500, 124100, 127800, 131400, 135200, 139600, 143900, 148400, 153200, 158600],
+          channels: [
+            { name: 'Enterprise Direct AI', value: '$68,500', pct: 46, color: '#FDE68A' },
+            { name: 'Autonomous Outbound Mesh', value: '$43,190', pct: 29, color: '#60A5FA' },
+            { name: 'Product-Led Expansion', value: '$23,830', pct: 16, color: '#34D399' },
+            { name: 'Partner API Ecosystem', value: '$13,400', pct: 9, color: '#818CF8' }
+          ]
+        },
+        '90D': {
+          subtitle: 'Realized MRR vs. Vortex Neural Projection — Last 90 Days',
+          kpis: {
+            mrr: { raw: 148920, format: 'currency', delta: '+41.6% QoQ growth', spark: [98, 104, 109, 115, 121, 127, 133, 139, 144, 148.9] },
+            wf: { raw: 1428, format: 'integer', delta: '+36.2% QoQ scale', spark: [980, 1020, 1075, 1120, 1180, 1235, 1285, 1340, 1388, 1428] },
+            conv: { raw: 6.42, format: 'percent', delta: '+1.85% QoQ lift', spark: [4.57, 4.78, 4.96, 5.18, 5.42, 5.65, 5.88, 6.09, 6.26, 6.42] },
+            ndr: { raw: 118, format: 'percentInt', delta: '+5.4% QoQ gain', spark: [112, 112.8, 113.5, 114.2, 115.0, 115.8, 116.4, 117.0, 117.6, 118] }
+          },
+          labels: ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8', 'W9', 'W10', 'W11', 'W12'],
+          actual: [104200, 108100, 111800, 115900, 119400, 123600, 128100, 132500, 136800, 140900, 145100, 148920],
+          forecast: [106000, 110200, 114600, 119200, 124100, 129500, 135100, 140800, 146700, 152400, 158900, 166200],
+          channels: [
+            { name: 'Enterprise Direct AI', value: '$71,480', pct: 48, color: '#FDE68A' },
+            { name: 'Autonomous Outbound Mesh', value: '$41,700', pct: 28, color: '#60A5FA' },
+            { name: 'Product-Led Expansion', value: '$22,340', pct: 15, color: '#34D399' },
+            { name: 'Partner API Ecosystem', value: '$13,400', pct: 9, color: '#818CF8' }
+          ]
+        },
+        '1Y': {
+          subtitle: 'Realized MRR vs. Vortex Neural Projection — Trailing 12 Months',
+          kpis: {
+            mrr: { raw: 148920, format: 'currency', delta: '+162.4% YoY', spark: [56, 63, 71, 79, 88, 96, 105, 114, 123, 132, 141, 148.9] },
+            wf: { raw: 1428, format: 'integer', delta: '+214% YoY scale', spark: [420, 490, 560, 645, 730, 820, 910, 1020, 1135, 1240, 1335, 1428] },
+            conv: { raw: 6.42, format: 'percent', delta: '+2.94% YoY lift', spark: [3.48, 3.72, 3.98, 4.21, 4.50, 4.82, 5.10, 5.38, 5.65, 5.94, 6.18, 6.42] },
+            ndr: { raw: 118, format: 'percentInt', delta: '+11% YoY gain', spark: [107, 108, 109.5, 110.8, 112, 113, 114.2, 115, 116, 116.8, 117.4, 118] }
+          },
+          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+          actual: [56800, 63400, 71200, 79600, 88400, 96900, 105400, 114800, 123600, 132400, 140800, 148920],
+          forecast: [58000, 65200, 73800, 82900, 92400, 102200, 112600, 123900, 135400, 147800, 161200, 176500],
+          channels: [
+            { name: 'Enterprise Direct AI', value: '$74,460', pct: 50, color: '#FDE68A' },
+            { name: 'Autonomous Outbound Mesh', value: '$40,210', pct: 27, color: '#60A5FA' },
+            { name: 'Product-Led Expansion', value: '$20,850', pct: 14, color: '#34D399' },
+            { name: 'Partner API Ecosystem', value: '$13,400', pct: 9, color: '#818CF8' }
+          ]
+        }
+      };
+
+      const SIGNAL_EVENTS = [
+        { title: 'Helios Quantum upgraded to Enterprise Global', sub: '+$8,400 MRR expansion via automated seat provisioning', time: '4m ago', tone: 'gold' },
+        { title: 'Churn Shield Agent intervened on Stratos Cloud', sub: 'Executive QBR brief dispatched · Health restored to 91%', time: '19m ago', tone: 'emerald' },
+        { title: 'Neural Forecast Model v4.2 recalibrated', sub: 'Q4 revenue confidence tightened to +/-1.4% band', time: '42m ago', tone: 'sapphire' },
+        { title: 'Meridian FinTech signed annual contract', sub: '$18,500 MRR · 24 autonomous workflows deployed', time: '1h ago', tone: 'gold' }
+      ];
+
+      const PIPELINES = [
+        {
+          id: 'rev-qual',
+          name: 'Enterprise Revenue Qualification Mesh',
+          shortName: 'Revenue Qualification',
+          desc: 'Enriches inbound accounts, scores buying intent, and dispatches tailored executive proposals.',
+          nodes: [
+            { id: 'n1', name: 'Signal Ingestor', model: 'vortex-stream-2', role: 'Captures CRM webhooks, billing events, and product usage telemetry.', enabled: true, baseMs: 180, tokens: 2410, log: 'Ingested 48 high-intent enterprise signals from Stripe & Segment.' },
+            { id: 'n2', name: 'Entity Enrichment Agent', model: 'gpt-4.1-mini', role: 'Hydrates firmographics, funding stage, and tech-stack graphs.', enabled: true, baseMs: 290, tokens: 4180, log: 'Enriched 48 accounts with ARR bands, hiring velocity, and cloud stack.' },
+            { id: 'n3', name: 'Intent Scoring Neural Core', model: 'vortex-rank-v4', role: 'Computes 30-day close probability and expansion propensity.', enabled: true, baseMs: 240, tokens: 3890, log: 'Scored 11 accounts above 0.88 conversion threshold (Top: Helios Quantum).' },
+            { id: 'n4', name: 'Proposal Synthesis Agent', model: 'claude-3.7-sonnet', role: 'Drafts bespoke ROI models and multi-year pricing tiers.', enabled: true, baseMs: 310, tokens: 5620, log: 'Generated 11 tailored executive decks with live ROI calculators.' },
+            { id: 'n5', name: 'Autonomous CRM Dispatcher', model: 'vortex-ops-sync', role: 'Syncs deal rooms, Slack executive alerts, and HubSpot stages.', enabled: true, baseMs: 164, tokens: 2320, log: 'Committed 11 deal briefs to CRM and alerted enterprise AEs.' }
+          ]
+        },
+        {
+          id: 'churn-shield',
+          name: 'Autonomous Churn Prevention Engine',
+          shortName: 'Churn Prevention',
+          desc: 'Detects subtle seat-utilization drops early and orchestrates white-glove executive saves.',
+          nodes: [
+            { id: 'c1', name: 'Usage Anomaly Detector', model: 'vortex-anomaly-3', role: 'Monitors API call dips and login cadence across 1,400+ workspaces.', enabled: true, baseMs: 210, tokens: 3120, log: 'Flagged 2 Growth accounts with >14% weekly API contraction.' },
+            { id: 'c2', name: 'Support Sentiment Auditor', model: 'gemini-2.5-flash', role: 'Scans ticket threads and NPS verbatims for friction signals.', enabled: true, baseMs: 260, tokens: 4450, log: 'Extracted onboarding bottleneck on SSO configuration for Nimbus Labs.' },
+            { id: 'c3', name: 'Playbook Orchestrator', model: 'vortex-play-v2', role: 'Selects highest-lift retention offer and technical escalation path.', enabled: true, baseMs: 220, tokens: 3290, log: 'Assigned dedicated solutions engineer + custom SSO migration script.' },
+            { id: 'c4', name: 'Executive Brief Sender', model: 'vortex-comms', role: 'Queues personalized CSM outreach with one-click scheduling.', enabled: true, baseMs: 150, tokens: 1980, log: 'Dispatched retention briefs; projected $14,200 MRR protected.' }
+          ]
+        },
+        {
+          id: 'forecast-sync',
+          name: 'Dynamic Revenue Forecasting Sync',
+          shortName: 'Forecast Sync',
+          desc: 'Re-trains Monte Carlo MRR projections against live pipeline velocity and net retention.',
+          nodes: [
+            { id: 'f1', name: 'Ledger Snapshot Reader', model: 'stripe-sync-v3', role: 'Pulls real-time invoices, proration deltas, and expansion MRR.', enabled: true, baseMs: 170, tokens: 2050, log: 'Verified $148,920 current MRR across 10 flagship cohorts.' },
+            { id: 'f2', name: 'Cohort Retention Modeler', model: 'vortex-ndr-4', role: 'Simulates 10,000 expansion and contraction paths over 90 days.', enabled: true, baseMs: 340, tokens: 5110, log: 'Simulated 118.4% projected NDR with 98.9% interval confidence.' },
+            { id: 'f3', name: 'Boardroom Telemetry Writer', model: 'vortex-bi-core', role: 'Publishes updated curves directly to Executive Overview.', enabled: true, baseMs: 145, tokens: 1640, log: 'Updated Executive Overview forecast telemetry cache.' }
+          ]
+        }
+      ];
+
+      const CUSTOMERS = [
+        {
+          id: 'cus-01', name: 'Helios Quantum', domain: 'heliosquantum.ai', sector: 'AI Infrastructure',
+          tier: 'Enterprise', mrr: 28400, health: 97, agents: 34, contact: 'Elena Vance',
+          email: 'e.vance@heliosquantum.ai', renewal: '2026-11-15', color: '#FDE68A',
+          workflows: ['Global Deal Desk AI', 'GPU Spend Optimizer', 'Executive QBR Synthesizer'],
+          insight: 'Usage grew 38% over the past 30 days. Prime candidate for multi-region Enterprise Plus expansion (+$12k MRR).'
+        },
+        {
+          id: 'cus-02', name: 'Meridian FinTech', domain: 'meridianfin.com', sector: 'Capital Markets',
+          tier: 'Enterprise', mrr: 24500, health: 94, agents: 28, contact: 'Marcus Sterling',
+          email: 'm.sterling@meridianfin.com', renewal: '2026-09-01', color: '#60A5FA',
+          workflows: ['Compliance Audit Mesh', 'Real-Time Fraud Triage', 'Treasury Forecast Agent'],
+          insight: 'Zero critical support tickets in 90 days. CFO requested automated board-pack API integration.'
+        },
+        {
+          id: 'cus-03', name: 'Aether Robotics', domain: 'aetherrobotics.io', sector: 'Autonomous Systems',
+          tier: 'Enterprise', mrr: 21200, health: 92, agents: 22, contact: 'Dr. Kenji Sato',
+          email: 'ksato@aetherrobotics.io', renewal: '2027-01-20', color: '#34D399',
+          workflows: ['Fleet Telemetry Scorer', 'Supply Chain Predictor'],
+          insight: 'High API throughput across 3 manufacturing hubs. Annual multi-year lock-in recommended.'
+        },
+        {
+          id: 'cus-04', name: 'Obsidian BioLabs', domain: 'obsidianbio.com', sector: 'Computational Biotech',
+          tier: 'Enterprise', mrr: 19800, health: 89, agents: 19, contact: 'Claire Beaumont',
+          email: 'c.beaumont@obsidianbio.com', renewal: '2026-08-10', color: '#A78BFA',
+          workflows: ['Clinical Trial Sorter', 'Grant Attribution AI'],
+          insight: 'Strong champion engagement. Adding 14 research seats next billing cycle.'
+        },
+        {
+          id: 'cus-05', name: 'Stratos Cloud', domain: 'stratoscloud.dev', sector: 'Developer Platforms',
+          tier: 'Growth', mrr: 14600, health: 91, agents: 15, contact: 'Devon Brooks',
+          email: 'devon@stratoscloud.dev', renewal: '2026-07-04', color: '#60A5FA',
+          workflows: ['PLG Activation Router', 'Churn Shield Monitor'],
+          insight: 'Recently recovered from minor API dip after Churn Shield intervention. Expansion ready.'
+        },
+        {
+          id: 'cus-06', name: 'Vanguard Logistics', domain: 'vanguardlog.co', sector: 'Global Freight',
+          tier: 'Growth', mrr: 12900, health: 84, agents: 12, contact: 'Priya Nair',
+          email: 'pnair@vanguardlog.co', renewal: '2026-10-12', color: '#FDE68A',
+          workflows: ['Route Margin Estimator', 'Invoice Reconciliation AI'],
+          insight: 'Automated 82% of carrier invoice disputes. Evaluating Enterprise SLA upgrade.'
+        },
+        {
+          id: 'cus-07', name: 'Kinetix Commerce', domain: 'kinetixshop.com', sector: 'Headless Retail',
+          tier: 'Growth', mrr: 10800, health: 87, agents: 11, contact: 'Lucas Meyer',
+          email: 'lucas@kinetixshop.com', renewal: '2026-06-28', color: '#34D399',
+          workflows: ['Dynamic Pricing Agent', 'VIP Retention Concierge'],
+          insight: 'Conversion rate rose 1.9% since deploying Dynamic Pricing Agent.'
+        },
+        {
+          id: 'cus-08', name: 'Nimbus Cyber', domain: 'nimbuscyber.sec', sector: 'Zero-Trust Security',
+          tier: 'Growth', mrr: 9420, health: 76, agents: 9, contact: 'Hannah Lindqvist',
+          email: 'hannah@nimbuscyber.sec', renewal: '2026-05-30', color: '#FB7185',
+          workflows: ['SOC Alert Enricher', 'Outbound Enterprise Scout'],
+          insight: 'SSO migration pending — solutions engineer assigned to clear onboarding friction.'
+        },
+        {
+          id: 'cus-09', name: 'Solstice Energy', domain: 'solsticegrid.io', sector: 'Grid Intelligence',
+          tier: 'Trial', mrr: 4200, health: 88, agents: 6, contact: 'Omar Farooq',
+          email: 'omar@solsticegrid.io', renewal: '2026-04-29', color: '#34D399',
+          workflows: ['Demand Curve Forecaster'],
+          insight: 'Day 11 of Enterprise Pilot. 94% likelihood to convert to $14k/mo Growth tier.'
+        },
+        {
+          id: 'cus-10', name: 'Cinder Media Group', domain: 'cindermedia.co', sector: 'Digital Publishing',
+          tier: 'Trial', mrr: 3100, health: 81, agents: 4, contact: 'Sofia Alvarez',
+          email: 'sofia@cindermedia.co', renewal: '2026-05-05', color: '#60A5FA',
+          workflows: ['Sponsor Attribution Bot'],
+          insight: 'Active daily logins from RevOps lead. Scheduled final pricing review for Thursday.'
+        }
+      ];
+
+      /* ==============================================================
+         APPLICATION STATE
+         ============================================================== */
+      const state = {
+        view: 'overview',
+        range: '30D',
+        activePipelineId: 'rev-qual',
+        pipelineRunning: false,
+        crmSearch: '',
+        crmTier: 'All',
+        selectedCustomerId: null,
+        cmdOpen: false,
+        cmdSelectedIdx: 0,
+        chartHoverIdx: -1,
+        chartAnimProgress: 1,
+        prevActual: null,
+        prevForecast: null
+      };
+
+      /* ==============================================================
+         DOM REFERENCES
+         ============================================================== */
+      const sidebar = document.getElementById('sidebar');
+      const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+      const topbarViewTitle = document.getElementById('topbarViewTitle');
+      const navItems = document.querySelectorAll('.nav-item[data-view]');
+      const viewSections = document.querySelectorAll('.view-section');
+      const rangeBtns = document.querySelectorAll('.seg-btn[data-range]');
+      const canvas = document.getElementById('revenueChart');
+      const ctx = canvas.getContext('2d');
+      const chartContainer = document.getElementById('chartContainer');
+      const chartTooltip = document.getElementById('chartTooltip');
+
+      /* ==============================================================
+         UTILITIES
+         ============================================================== */
+      function formatCurrency(val) {
+        return '$' + Math.round(val).toLocaleString('en-US');
+      }
+
+      function formatKpi(val, format) {
+        if (format === 'currency') return formatCurrency(val);
+        if (format === 'integer') return Math.round(val).toLocaleString('en-US');
+        if (format === 'percent') return val.toFixed(2) + '%';
+        if (format === 'percentInt') return Math.round(val) + '%';
+        return String(val);
+      }
+
+      function getInitials(name) {
+        return name.split(' ').slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase();
+      }
+
+      function nowTimestamp() {
+        const d = new Date();
+        return d.toTimeString().split(' ')[0];
+      }
+
+      function showToast(message, accentColor) {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        if (accentColor) el.style.borderLeftColor = accentColor;
+        el.innerHTML =
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="' + (accentColor || '#34D399') + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+          '<polyline points="20 6 9 17 4 12"/></svg>' +
+          '<span>' + message + '</span>';
+        container.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          el.style.transition = 'all 200ms ease';
+          setTimeout(function () { el.remove(); }, 220);
+        }, 3200);
+      }
+
+      /* ==============================================================
+         NAVIGATION & MOBILE DRAWER
+         ============================================================== */
+      const VIEW_TITLES = {
+        overview: 'Executive Overview',
+        pipelines: 'AI Automation Pipelines',
+        customers: 'Revenue & Customers CRM'
+      };
+
+      function switchView(viewName) {
+        state.view = viewName;
+        topbarViewTitle.textContent = VIEW_TITLES[viewName] || 'Workspace';
+        navItems.forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.view === viewName);
+        });
+        viewSections.forEach(function (sec) {
+          sec.classList.toggle('active', sec.id === 'view-' + viewName);
+        });
+        closeMobileSidebar();
+        if (viewName === 'overview') {
+          requestAnimationFrame(function () {
+            resizeCanvas();
+            drawRevenueChart();
+          });
+        }
+      }
+
+      function openMobileSidebar() {
+        sidebar.classList.add('open');
+        sidebarBackdrop.classList.add('open');
+      }
+
+      function closeMobileSidebar() {
+        sidebar.classList.remove('open');
+        sidebarBackdrop.classList.remove('open');
+      }
+
+      navItems.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchView(btn.dataset.view);
+        });
+      });
+
+      document.querySelectorAll('[data-jump]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchView(btn.dataset.jump);
+        });
+      });
+
+      document.getElementById('menuToggleBtn').addEventListener('click', openMobileSidebar);
+      document.getElementById('sidebarCloseBtn').addEventListener('click', closeMobileSidebar);
+      sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+
+      /* ==============================================================
+         VIEW 1: EXECUTIVE OVERVIEW (SPARKLINES + KPI + CANVAS CHART)
+         ============================================================== */
+      function renderSparkline(containerId, points, strokeColor, gradId) {
+        const el = document.getElementById(containerId);
+        if (!el || !points.length) return;
+        const w = 96;
+        const h = 40;
+        const pad = 4;
+        const min = Math.min.apply(null, points);
+        const max = Math.max.apply(null, points);
+        const span = max - min || 1;
+
+        const coords = points.map(function (v, idx) {
+          const x = pad + (idx / (points.length - 1)) * (w - pad * 2);
+          const y = h - pad - ((v - min) / span) * (h - pad * 2);
+          return [x, y];
+        });
+
+        const linePath = coords.map(function (p, i) {
+          return (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1);
+        }).join(' ');
+
+        const areaPath = linePath + ' L' + coords[coords.length - 1][0].toFixed(1) + ',' + h + ' L' + coords[0][0].toFixed(1) + ',' + h + ' Z';
+        const last = coords[coords.length - 1];
+
+        el.innerHTML =
+          '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" fill="none">' +
+          '<defs><linearGradient id="' + gradId + '" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="' + strokeColor + '" stop-opacity="0.32"/>' +
+          '<stop offset="100%" stop-color="' + strokeColor + '" stop-opacity="0"/>' +
+          '</linearGradient></defs>' +
+          '<path d="' + areaPath + '" fill="url(#' + gradId + ')"/>' +
+          '<path d="' + linePath + '" stroke="' + strokeColor + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="2.6" fill="' + strokeColor + '"/>' +
+          '</svg>';
+      }
+
+      function animateValue(el, fromVal, toVal, format, duration) {
+        const start = performance.now();
+        function step(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const cur = fromVal + (toVal - fromVal) * eased;
+          el.textContent = formatKpi(cur, format);
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function renderOverviewMetrics(rangeKey, animate) {
+        const data = TIMEFRAME_DATA[rangeKey];
+        document.getElementById('chartSubtitle').textContent = data.subtitle;
+
+        const mrrEl = document.getElementById('kpi-mrr-val');
+        const wfEl = document.getElementById('kpi-wf-val');
+        const convEl = document.getElementById('kpi-conv-val');
+        const ndrEl = document.getElementById('kpi-ndr-val');
+
+        if (animate) {
+          animateValue(mrrEl, data.kpis.mrr.raw * 0.92, data.kpis.mrr.raw, 'currency', 480);
+          animateValue(wfEl, data.kpis.wf.raw * 0.9, data.kpis.wf.raw, 'integer', 480);
+          animateValue(convEl, data.kpis.conv.raw * 0.88, data.kpis.conv.raw, 'percent', 480);
+          animateValue(ndrEl, data.kpis.ndr.raw * 0.95, data.kpis.ndr.raw, 'percentInt', 480);
+        } else {
+          mrrEl.textContent = formatKpi(data.kpis.mrr.raw, 'currency');
+          wfEl.textContent = formatKpi(data.kpis.wf.raw, 'integer');
+          convEl.textContent = formatKpi(data.kpis.conv.raw, 'percent');
+          ndrEl.textContent = formatKpi(data.kpis.ndr.raw, 'percentInt');
+        }
+
+        document.getElementById('kpi-mrr-delta').textContent = data.kpis.mrr.delta;
+        document.getElementById('kpi-wf-delta').textContent = data.kpis.wf.delta;
+        document.getElementById('kpi-conv-delta').textContent = data.kpis.conv.delta;
+        document.getElementById('kpi-ndr-delta').textContent = data.kpis.ndr.delta;
+
+        renderSparkline('spark-mrr', data.kpis.mrr.spark, '#FDE68A', 'sg-mrr');
+        renderSparkline('spark-wf', data.kpis.wf.spark, '#60A5FA', 'sg-wf');
+        renderSparkline('spark-conv', data.kpis.conv.spark, '#34D399', 'sg-conv');
+        renderSparkline('spark-ndr', data.kpis.ndr.spark, '#FDE68A', 'sg-ndr');
+
+        // Render Revenue Attribution channels
+        const channelList = document.getElementById('channelList');
+        channelList.innerHTML = data.channels.map(function (ch) {
+          return (
+            '<div>' +
+            '<div class="channel-row-top">' +
+            '<span class="channel-name">' + ch.name + '</span>' +
+            '<span class="channel-val">' + ch.value + ' <span style="color:var(--text-muted);">(' + ch.pct + '%)</span></span>' +
+            '</div>' +
+            '<div class="channel-track"><div class="channel-fill" style="width:' + ch.pct + '%;background:' + ch.color + ';"></div></div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderSignalFeed() {
+        const feed = document.getElementById('eventFeed');
+        const toneMap = {
+          gold: { bg: 'var(--gold-dim)', border: 'var(--gold-border)', color: '#FDE68A' },
+          emerald: { bg: 'var(--emerald-dim)', border: 'var(--emerald-border)', color: '#34D399' },
+          sapphire: { bg: 'var(--sapphire-dim)', border: 'var(--sapphire-border)', color: '#60A5FA' }
+        };
+        feed.innerHTML = SIGNAL_EVENTS.map(function (ev) {
+          const t = toneMap[ev.tone] || toneMap.sapphire;
+          return (
+            '<div class="event-item">' +
+            '<div class="event-left">' +
+            '<div class="event-icon" style="background:' + t.bg + ';border:1px solid ' + t.border + ';color:' + t.color + ';">' +
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>' +
+            '</div>' +
+            '<div><div class="event-title">' + ev.title + '</div><div class="event-sub">' + ev.sub + '</div></div>' +
+            '</div>' +
+            '<span class="event-time">' + ev.time + '</span>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      /* ==============================================================
+         HTML5 CANVAS DUAL-AREA REVENUE & FORECAST CHART
+         ============================================================== */
+      let chartGeometry = { padL: 62, padR: 22, padT: 18, padB: 34, w: 800, h: 300, pointsA: [], pointsF: [] };
+      let chartRafId = null;
+
+      function resizeCanvas() {
+        const rect = chartContainer.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(260, rect.width - 40);
+        const h = Math.max(200, rect.height - 24);
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        canvas.style.width = w + 'px';
+        canvas.style.height = h + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        chartGeometry.w = w;
+        chartGeometry.h = h;
+      }
+
+      function animateChartTransition() {
+        if (chartRafId) cancelAnimationFrame(chartRafId);
+        state.chartAnimProgress = 0;
+        const start = performance.now();
+        const duration = 560;
+        function frame(now) {
+          const t = Math.min(1, (now - start) / duration);
+          state.chartAnimProgress = 1 - Math.pow(1 - t, 3);
+          drawRevenueChart();
+          if (t < 1) {
+            chartRafId = requestAnimationFrame(frame);
+          } else {
+            chartRafId = null;
+          }
+        }
+        chartRafId = requestAnimationFrame(frame);
+      }
+
+      function drawSmoothCurve(pts) {
+        if (pts.length < 2) return;
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 0; i < pts.length - 1; i++) {
+          const xc = (pts[i].x + pts[i + 1].x) / 2;
+          const yc = (pts[i].y + pts[i + 1].y) / 2;
+          ctx.quadraticCurveTo(pts[i].x, pts[i].y, xc, yc);
+        }
+        const last = pts[pts.length - 1];
+        ctx.lineTo(last.x, last.y);
+      }
+
+      function drawRevenueChart() {
+        const data = TIMEFRAME_DATA[state.range];
+        const w = chartGeometry.w;
+        const h = chartGeometry.h;
+        const padL = chartGeometry.padL;
+        const padR = chartGeometry.padR;
+        const padT = chartGeometry.padT;
+        const padB = chartGeometry.padB;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        ctx.clearRect(0, 0, w, h);
+
+        const allVals = data.actual.concat(data.forecast);
+        const minRaw = Math.min.apply(null, allVals);
+        const maxRaw = Math.max.apply(null, allVals);
+        const minVal = Math.floor((minRaw * 0.9) / 5000) * 5000;
+        const maxVal = Math.ceil((maxRaw * 1.05) / 5000) * 5000;
+        const span = maxVal - minVal || 1;
+        const prog = state.chartAnimProgress;
+
+        // Horizontal Grid Lines & Y-Axis Labels
+        const gridSteps = 4;
+        ctx.font = '500 11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+
+        for (let i = 0; i <= gridSteps; i++) {
+          const y = padT + (i / gridSteps) * plotH;
+          const val = maxVal - (i / gridSteps) * span;
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.055)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(w - padR, y);
+          ctx.stroke();
+
+          ctx.fillStyle = '#64748B';
+          ctx.fillText('$' + Math.round(val / 1000) + 'k', padL - 10, y);
+        }
+
+        // Compute Points with vertical rise animation
+        const n = data.labels.length;
+        const baseY = padT + plotH;
+        const ptsA = [];
+        const ptsF = [];
+
+        for (let i = 0; i < n; i++) {
+          const x = padL + (i / (n - 1)) * plotW;
+          const targetYA = padT + (1 - (data.actual[i] - minVal) / span) * plotH;
+          const targetYF = padT + (1 - (data.forecast[i] - minVal) / span) * plotH;
+          const yA = baseY - (baseY - targetYA) * prog;
+          const yF = baseY - (baseY - targetYF) * prog;
+          ptsA.push({ x: x, y: yA, val: data.actual[i], label: data.labels[i] });
+          ptsF.push({ x: x, y: yF, val: data.forecast[i], label: data.labels[i] });
+        }
+
+        chartGeometry.pointsA = ptsA;
+        chartGeometry.pointsF = ptsF;
+
+        // X-Axis Labels
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = '#64748B';
+        const skipStep = n > 10 && w < 540 ? 2 : 1;
+        for (let i = 0; i < n; i += skipStep) {
+          ctx.fillText(data.labels[i], ptsA[i].x, baseY + 11);
+        }
+
+        // 1. Forecast Area (Champagne Gold subtle glow)
+        const gradF = ctx.createLinearGradient(0, padT, 0, baseY);
+        gradF.addColorStop(0, 'rgba(253, 230, 138, 0.16)');
+        gradF.addColorStop(1, 'rgba(253, 230, 138, 0.0)');
+        ctx.beginPath();
+        drawSmoothCurve(ptsF);
+        ctx.lineTo(ptsF[n - 1].x, baseY);
+        ctx.lineTo(ptsF[0].x, baseY);
+        ctx.closePath();
+        ctx.fillStyle = gradF;
+        ctx.fill();
+
+        // Forecast Dashed Line
+        ctx.save();
+        ctx.beginPath();
+        drawSmoothCurve(ptsF);
+        ctx.strokeStyle = '#FDE68A';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 5]);
+        ctx.stroke();
+        ctx.restore();
+
+        // 2. Actual Revenue Area (Electric Sapphire)
+        const gradA = ctx.createLinearGradient(0, padT, 0, baseY);
+        gradA.addColorStop(0, 'rgba(96, 165, 250, 0.28)');
+        gradA.addColorStop(0.75, 'rgba(96, 165, 250, 0.05)');
+        gradA.addColorStop(1, 'rgba(96, 165, 250, 0.0)');
+        ctx.beginPath();
+        drawSmoothCurve(ptsA);
+        ctx.lineTo(ptsA[n - 1].x, baseY);
+        ctx.lineTo(ptsA[0].x, baseY);
+        ctx.closePath();
+        ctx.fillStyle = gradA;
+        ctx.fill();
+
+        // Actual Revenue Line
+        ctx.save();
+        ctx.beginPath();
+        drawSmoothCurve(ptsA);
+        ctx.strokeStyle = '#60A5FA';
+        ctx.lineWidth = 2.4;
+        ctx.shadowColor = 'rgba(96, 165, 250, 0.45)';
+        ctx.shadowBlur = 10;
+        ctx.stroke();
+        ctx.restore();
+
+        // Hover Crosshair & Active Markers
+        if (state.chartHoverIdx >= 0 && state.chartHoverIdx < n) {
+          const pA = ptsA[state.chartHoverIdx];
+          const pF = ptsF[state.chartHoverIdx];
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(pA.x, padT);
+          ctx.lineTo(pA.x, baseY);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 4]);
+          ctx.stroke();
+          ctx.restore();
+
+          // Forecast dot
+          ctx.beginPath();
+          ctx.arc(pF.x, pF.y, 5, 0, Math.PI * 2);
+          ctx.fillStyle = '#0B0F19';
+          ctx.fill();
+          ctx.lineWidth = 2.4;
+          ctx.strokeStyle = '#FDE68A';
+          ctx.stroke();
+
+          // Actual dot
+          ctx.beginPath();
+          ctx.arc(pA.x, pA.y, 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#0B0F19';
+          ctx.fill();
+          ctx.lineWidth = 2.6;
+          ctx.strokeStyle = '#60A5FA';
+          ctx.stroke();
+        }
+      }
+
+      canvas.addEventListener('mousemove', function (e) {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const pts = chartGeometry.pointsA;
+        if (!pts.length) return;
+
+        let nearest = 0;
+        let minDist = Infinity;
+        for (let i = 0; i < pts.length; i++) {
+          const d = Math.abs(pts[i].x - mx);
+          if (d < minDist) {
+            minDist = d;
+            nearest = i;
+          }
+        }
+
+        if (state.chartHoverIdx !== nearest) {
+          state.chartHoverIdx = nearest;
+          drawRevenueChart();
+        }
+
+        const pA = chartGeometry.pointsA[nearest];
+        const pF = chartGeometry.pointsF[nearest];
+        const variance = ((pF.val - pA.val) / pA.val) * 100;
+
+        document.getElementById('ttDate').textContent = pA.label + ' (' + state.range + ' Window)';
+        document.getElementById('ttActual').textContent = formatCurrency(pA.val);
+        document.getElementById('ttForecast').textContent = formatCurrency(pF.val);
+        document.getElementById('ttVariance').textContent = (variance >= 0 ? '+' : '') + variance.toFixed(1) + '% upside';
+
+        const ttW = 208;
+        let left = pA.x + 34;
+        if (left + ttW > chartGeometry.w) {
+          left = pA.x - ttW + 4;
+        }
+        const top = Math.max(12, Math.min(pA.y - 36, chartGeometry.h - 125));
+        chartTooltip.style.left = left + 'px';
+        chartTooltip.style.top = top + 'px';
+        chartTooltip.classList.add('visible');
+      });
+
+      canvas.addEventListener('mouseleave', function () {
+        state.chartHoverIdx = -1;
+        chartTooltip.classList.remove('visible');
+        drawRevenueChart();
+      });
+
+      function setTimeframe(rangeKey) {
+        if (!TIMEFRAME_DATA[rangeKey]) return;
+        state.range = rangeKey;
+        rangeBtns.forEach(function (b) {
+          b.classList.toggle('active', b.dataset.range === rangeKey);
+        });
+        renderOverviewMetrics(rangeKey, true);
+        animateChartTransition();
+      }
+
+      rangeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setTimeframe(btn.dataset.range);
+        });
+      });
+
+      window.addEventListener('resize', function () {
+        if (state.view === 'overview') {
+          resizeCanvas();
+          drawRevenueChart();
+        }
+      });
+
+      /* ==============================================================
+         VIEW 2: AI AUTOMATION PIPELINES
+         ============================================================== */
+      function getActivePipeline() {
+        return PIPELINES.find(function (p) { return p.id === state.activePipelineId; }) || PIPELINES[0];
+      }
+
+      function appendLog(tag, tagClass, message) {
+        const logEl = document.getElementById('executionLog');
+        const line = document.createElement('div');
+        line.className = 'log-line';
+        line.innerHTML =
+          '<span class="log-ts">' + nowTimestamp() + '</span>' +
+          '<span class="' + tagClass + '">[' + tag + ']</span>' +
+          '<span class="log-msg">' + message + '</span>';
+        logEl.appendChild(line);
+        logEl.scrollTop = logEl.scrollHeight;
+      }
+
+      function updatePipelineStats() {
+        const pipe = getActivePipeline();
+        const enabledNodes = pipe.nodes.filter(function (n) { return n.enabled; });
+        document.getElementById('pipeStatNodes').textContent = enabledNodes.length + ' / ' + pipe.nodes.length;
+        document.getElementById('navActiveAgentsCount').textContent = enabledNodes.length + '/' + pipe.nodes.length;
+      }
+
+      function renderPipelineTabs() {
+        const wrap = document.getElementById('pipelineTabs');
+        wrap.innerHTML = PIPELINES.map(function (p) {
+          const active = p.id === state.activePipelineId ? ' active' : '';
+          return '<button class="pipe-tab' + active + '" data-pipe="' + p.id + '">' +
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83"/></svg>' +
+            '<span>' + p.shortName + '</span></button>';
+        }).join('');
+
+        wrap.querySelectorAll('.pipe-tab').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (state.pipelineRunning) return;
+            state.activePipelineId = btn.dataset.pipe;
+            renderPipelineTabs();
+            renderPipelineStage();
+          });
+        });
+      }
+
+      function renderPipelineStage() {
+        const pipe = getActivePipeline();
+        document.getElementById('activePipelineName').textContent = pipe.name;
+        document.getElementById('activePipelineDesc').textContent = pipe.desc;
+        document.getElementById('pipelineProgressPct').textContent = '0%';
+        updatePipelineStats();
+
+        const stage = document.getElementById('nodesStage');
+        stage.innerHTML = pipe.nodes.map(function (node, idx) {
+          const disabledCls = node.enabled ? '' : ' disabled';
+          const statusText = node.enabled ? 'READY' : 'OFFLINE';
+          const connector = idx < pipe.nodes.length - 1
+            ? '<div class="node-connector"><div class="connector-line" id="conn-' + node.id + '"></div></div>'
+            : '';
+
+          return (
+            '<div class="agent-node' + disabledCls + '" id="node-' + node.id + '">' +
+              '<div class="node-head">' +
+                '<div class="node-identity">' +
+                  '<div class="node-icon">' +
+                    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+                      '<rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>' +
+                    '</svg>' +
+                  '</div>' +
+                  '<div style="min-width:0;">' +
+                    '<div class="node-name">' + node.name + ' <span class="node-model">' + node.model + '</span></div>' +
+                    '<div class="node-role">' + node.role + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="node-controls">' +
+                  '<span class="node-status-tag" id="status-' + node.id + '">' + statusText + '</span>' +
+                  '<label class="switch" aria-label="Toggle ' + node.name + '">' +
+                    '<input type="checkbox" data-node-toggle="' + node.id + '"' + (node.enabled ? ' checked' : '') + ' />' +
+                    '<span class="slider"></span>' +
+                  '</label>' +
+                '</div>' +
+              '</div>' +
+              '<div class="node-progress-row">' +
+                '<div class="node-progress-track"><div class="node-progress-bar" id="bar-' + node.id + '"></div></div>' +
+                '<span class="node-latency" id="lat-' + node.id + '">-- ms</span>' +
+              '</div>' +
+            '</div>' +
+            connector
+          );
+        }).join('');
+
+        stage.querySelectorAll('[data-node-toggle]').forEach(function (checkbox) {
+          checkbox.addEventListener('change', function () {
+            const nid = checkbox.dataset.nodeToggle;
+            const target = pipe.nodes.find(function (n) { return n.id === nid; });
+            if (!target) return;
+            target.enabled = checkbox.checked;
+            const cardEl = document.getElementById('node-' + nid);
+            const tagEl = document.getElementById('status-' + nid);
+            cardEl.classList.toggle('disabled', !target.enabled);
+            tagEl.textContent = target.enabled ? 'READY' : 'OFFLINE';
+            tagEl.className = 'node-status-tag';
+            updatePipelineStats();
+            appendLog('CONFIG', 'log-tag-info', target.name + ' switched ' + (target.enabled ? 'ONLINE' : 'OFFLINE') + '.');
+          });
+        });
+      }
+
+      function sleep(ms) {
+        return new Promise(function (resolve) { setTimeout(resolve, ms); });
+      }
+
+      async function runActivePipeline(contextLabel) {
+        if (state.pipelineRunning) return;
+        const pipe = getActivePipeline();
+        const runBtn = document.getElementById('runPipelineBtn');
+        const runBtnText = document.getElementById('runPipelineBtnText');
+        const statusLabel = document.getElementById('pipelineStatusLabel');
+
+        state.pipelineRunning = true;
+        runBtn.disabled = true;
+        runBtnText.textContent = 'Executing Mesh...';
+        statusLabel.textContent = 'STATUS: EXECUTING';
+        statusLabel.style.color = 'var(--gold)';
+
+        // Reset node visuals
+        pipe.nodes.forEach(function (n) {
+          const card = document.getElementById('node-' + n.id);
+          const bar = document.getElementById('bar-' + n.id);
+          const lat = document.getElementById('lat-' + n.id);
+          const tag = document.getElementById('status-' + n.id);
+          const conn = document.getElementById('conn-' + n.id);
+          if (card) card.classList.remove('running', 'completed');
+          if (bar) bar.style.width = '0%';
+          if (lat) lat.textContent = '-- ms';
+          if (tag) {
+            tag.className = 'node-status-tag';
+            tag.textContent = n.enabled ? 'QUEUED' : 'OFFLINE';
+          }
+          if (conn) conn.className = 'connector-line';
+        });
+
+        appendLog('BOOT', 'log-tag-gold', 'Dispatching "' + pipe.name + '"' + (contextLabel ? ' for ' + contextLabel : '') + '...');
+
+        let totalMs = 0;
+        let totalTokens = 0;
+        const totalSteps = pipe.nodes.length;
+
+        for (let i = 0; i < totalSteps; i++) {
+          const node = pipe.nodes[i];
+          const card = document.getElementById('node-' + node.id);
+          const bar = document.getElementById('bar-' + node.id);
+          const lat = document.getElementById('lat-' + node.id);
+          const tag = document.getElementById('status-' + node.id);
+          const conn = document.getElementById('conn-' + node.id);
+
+          if (!node.enabled) {
+            if (tag) {
+              tag.textContent = 'SKIPPED';
+              tag.className = 'node-status-tag skipped';
+            }
+            if (lat) lat.textContent = '0 ms';
+            appendLog('SKIP', 'log-tag-skip', node.name + ' bypassed (agent toggled OFF).');
+            document.getElementById('pipelineProgressPct').textContent = Math.round(((i + 1) / totalSteps) * 100) + '%';
+            await sleep(160);
+            continue;
+          }
+
+          if (card) card.classList.add('running');
+          if (tag) {
+            tag.textContent = 'RUNNING';
+            tag.className = 'node-status-tag running';
+          }
+          appendLog('AGENT', 'log-tag-info', 'Invoking ' + node.name + ' (' + node.model + ')...');
+
+          const jitter = Math.floor(Math.random() * 65) - 20;
+          const duration = Math.max(120, node.baseMs + jitter);
+          const visualMs = 460 + Math.floor(Math.random() * 240);
+          const frames = 14;
+          for (let f = 1; f <= frames; f++) {
+            if (bar) bar.style.width = Math.round((f / frames) * 100) + '%';
+            await sleep(Math.round(visualMs / frames));
+          }
+
+          totalMs += duration;
+          totalTokens += node.tokens;
+
+          if (card) {
+            card.classList.remove('running');
+            card.classList.add('completed');
+          }
+          if (tag) {
+            tag.textContent = 'DONE';
+            tag.className = 'node-status-tag done';
+          }
+          if (lat) lat.textContent = duration + ' ms';
+          if (conn) conn.className = 'connector-line done';
+
+          appendLog('OK', 'log-tag-ok', node.log + ' (' + duration + ' ms)');
+          document.getElementById('pipelineProgressPct').textContent = Math.round(((i + 1) / totalSteps) * 100) + '%';
+        }
+
+        const conf = (97.6 + Math.random() * 1.9).toFixed(1) + '%';
+        document.getElementById('pipeStatLatency').textContent = totalMs.toLocaleString('en-US') + ' ms';
+        document.getElementById('pipeStatTokens').textContent = totalTokens.toLocaleString('en-US');
+        document.getElementById('pipeStatConfidence').textContent = conf;
+
+        appendLog('DONE', 'log-tag-gold', 'Pipeline completed in ' + totalMs + ' ms · ' + totalTokens.toLocaleString('en-US') + ' tokens · Confidence ' + conf + '.');
+
+        state.pipelineRunning = false;
+        runBtn.disabled = false;
+        runBtnText.textContent = 'Run Pipeline Now';
+        statusLabel.textContent = 'STATUS: COMPLETED';
+        statusLabel.style.color = 'var(--emerald)';
+        showToast('Pipeline "' + pipe.shortName + '" completed in ' + totalMs + ' ms', '#34D399');
+      }
+
+      document.getElementById('runPipelineBtn').addEventListener('click', function () {
+        runActivePipeline();
+      });
+
+      document.getElementById('clearLogBtn').addEventListener('click', function () {
+        document.getElementById('executionLog').innerHTML = '';
+        appendLog('SYS', 'log-tag-info', 'Execution stream cleared. Ready for next dispatch.');
+      });
+
+      document.getElementById('topQuickRunBtn').addEventListener('click', function () {
+        switchView('pipelines');
+        setTimeout(function () { runActivePipeline(); }, 120);
+      });
+
+      /* ==============================================================
+         VIEW 3: REVENUE & CUSTOMERS CRM + SLIDE-OVER DOSSIER + CSV
+         ============================================================== */
+      function getFilteredCustomers() {
+        const q = state.crmSearch.trim().toLowerCase();
+        return CUSTOMERS.filter(function (c) {
+          const tierMatch = state.crmTier === 'All' || c.tier === state.crmTier;
+          if (!tierMatch) return false;
+          if (!q) return true;
+          return (
+            c.name.toLowerCase().includes(q) ||
+            c.contact.toLowerCase().includes(q) ||
+            c.sector.toLowerCase().includes(q) ||
+            c.domain.toLowerCase().includes(q)
+          );
+        });
+      }
+
+      function renderCustomerCounts() {
+        const tiers = ['All', 'Enterprise', 'Growth', 'Trial'];
+        tiers.forEach(function (t) {
+          const count = t === 'All' ? CUSTOMERS.length : CUSTOMERS.filter(function (c) { return c.tier === t; }).length;
+          const el = document.getElementById('cnt-' + t);
+          if (el) el.textContent = count;
+        });
+        document.getElementById('navClientCount').textContent = CUSTOMERS.length;
+      }
+
+      function renderCrmTable() {
+        const rows = getFilteredCustomers();
+        const tbody = document.getElementById('crmTableBody');
+
+        const totalMrr = rows.reduce(function (s, c) { return s + c.mrr; }, 0);
+        const avgHealth = rows.length ? Math.round(rows.reduce(function (s, c) { return s + c.health; }, 0) / rows.length) : 0;
+
+        document.getElementById('crmStatMrr').textContent = formatCurrency(totalMrr);
+        document.getElementById('crmStatArr').textContent = formatCurrency(totalMrr * 12);
+        document.getElementById('crmStatHealth').textContent = avgHealth + '%';
+        document.getElementById('crmStatCount').textContent = rows.length + ' / ' + CUSTOMERS.length;
+
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No accounts match your current search or tier filter.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = rows.map(function (c) {
+          const healthColor = c.health >= 90 ? '#34D399' : c.health >= 80 ? '#60A5FA' : '#FB7185';
+          return (
+            '<tr data-cus-id="' + c.id + '">' +
+              '<td>' +
+                '<div class="client-cell">' +
+                  '<div class="client-monogram" style="color:' + c.color + ';background:rgba(255,255,255,0.03);">' + getInitials(c.name) + '</div>' +
+                  '<div><div class="client-name">' + c.name + '</div><div class="client-domain">' + c.sector + ' &middot; ' + c.domain + '</div></div>' +
+                '</div>' +
+              '</td>' +
+              '<td><span class="tier-badge tier-' + c.tier + '">' + c.tier + '</span></td>' +
+              '<td class="mono" style="font-weight:600;color:var(--text-primary);">' + formatCurrency(c.mrr) + '</td>' +
+              '<td>' +
+                '<div class="health-cell">' +
+                  '<div class="health-bar"><div class="health-fill" style="width:' + c.health + '%;background:' + healthColor + ';"></div></div>' +
+                  '<span class="mono" style="font-size:12px;color:' + healthColor + ';">' + c.health + '%</span>' +
+                '</div>' +
+              '</td>' +
+              '<td class="mono" style="color:var(--text-secondary);">' + c.agents + ' active</td>' +
+              '<td><div style="color:var(--text-primary);font-weight:500;">' + c.contact + '</div><div class="client-domain">' + c.email + '</div></td>' +
+              '<td class="mono" style="font-size:12px;color:var(--text-secondary);">' + c.renewal + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        tbody.querySelectorAll('tr[data-cus-id]').forEach(function (tr) {
+          tr.addEventListener('click', function () {
+            openDossier(tr.dataset.cusId);
+          });
+        });
+      }
+
+      function openDossier(customerId) {
+        const c = CUSTOMERS.find(function (x) { return x.id === customerId; });
+        if (!c) return;
+        state.selectedCustomerId = c.id;
+
+        const monoEl = document.getElementById('dossierMonogram');
+        monoEl.textContent = getInitials(c.name);
+        monoEl.style.color = c.color;
+        document.getElementById('dossierName').textContent = c.name;
+        document.getElementById('dossierMeta').textContent = c.domain + ' · ' + c.sector;
+
+        const healthColor = c.health >= 90 ? '#34D399' : c.health >= 80 ? '#60A5FA' : '#FB7185';
+        const workflowsHtml = c.workflows.map(function (wf) {
+          return (
+            '<div style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:8px;background:rgba(255,255,255,0.025);border:1px solid var(--border-subtle);margin-bottom:7px;">' +
+              '<span style="font-size:12.5px;color:var(--text-primary);font-weight:500;">' + wf + '</span>' +
+              '<span class="mono" style="font-size:10.5px;color:var(--emerald);">ACTIVE</span>' +
+            '</div>'
+          );
+        }).join('');
+
+        document.getElementById('dossierBody').innerHTML =
+          '<div style="display:flex;align-items:center;justify-content:space-between;">' +
+            '<span class="tier-badge tier-' + c.tier + '">' + c.tier + ' Tier</span>' +
+            '<span class="mono" style="font-size:12px;color:var(--text-muted);">Renewal: ' + c.renewal + '</span>' +
+          '</div>' +
+          '<div class="dossier-metrics">' +
+            '<div class="dossier-metric-box"><div class="mini-stat-label">Monthly Revenue</div><div class="mini-stat-val">' + formatCurrency(c.mrr) + '</div></div>' +
+            '<div class="dossier-metric-box"><div class="mini-stat-label">Annual Contract</div><div class="mini-stat-val" style="color:var(--gold);">' + formatCurrency(c.mrr * 12) + '</div></div>' +
+            '<div class="dossier-metric-box"><div class="mini-stat-label">AI Health Score</div><div class="mini-stat-val" style="color:' + healthColor + ';">' + c.health + '%</div></div>' +
+            '<div class="dossier-metric-box"><div class="mini-stat-label">Deployed Agents</div><div class="mini-stat-val" style="color:var(--sapphire);">' + c.agents + '</div></div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="dossier-section-title">Vortex AI Account Strategist</div>' +
+            '<div class="dossier-insight">' + c.insight + '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="dossier-section-title">Executive Stakeholder</div>' +
+            '<div style="padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.025);border:1px solid var(--border-subtle);">' +
+              '<div style="font-weight:600;color:var(--text-primary);">' + c.contact + '</div>' +
+              '<div class="mono" style="font-size:12px;color:var(--sapphire);margin-top:3px;">' + c.email + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="dossier-section-title">Deployed AI Workflows</div>' +
+            workflowsHtml +
+          '</div>';
+
+        document.getElementById('drawerBackdrop').classList.add('open');
+        document.getElementById('dossierDrawer').classList.add('open');
+      }
+
+      function closeDossier() {
+        document.getElementById('drawerBackdrop').classList.remove('open');
+        document.getElementById('dossierDrawer').classList.remove('open');
+      }
+
+      function exportCustomersCsv() {
+        const rows = getFilteredCustomers();
+        const headers = ['Company', 'Domain', 'Sector', 'Tier', 'MRR_USD', 'ARR_USD', 'Health_Score', 'Active_Agents', 'Primary_Contact', 'Email', 'Renewal_Date'];
+        const csvLines = [headers.join(',')];
+
+        rows.forEach(function (c) {
+          const vals = [
+            c.name, c.domain, c.sector, c.tier, c.mrr, c.mrr * 12,
+            c.health + '%', c.agents, c.contact, c.email, c.renewal
+          ].map(function (v) {
+            const s = String(v).replace(/"/g, '""');
+            return '"' + s + '"';
+          });
+          csvLines.push(vals.join(','));
+        });
+
+        const blob = new Blob([csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'vortex-customers-' + state.crmTier.toLowerCase() + '.csv';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast('Exported ' + rows.length + ' customer records to CSV', '#60A5FA');
+      }
+
+      document.getElementById('crmSearchInput').addEventListener('input', function (e) {
+        state.crmSearch = e.target.value;
+        renderCrmTable();
+      });
+
+      document.querySelectorAll('.filter-pill[data-tier]').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          state.crmTier = pill.dataset.tier;
+          document.querySelectorAll('.filter-pill[data-tier]').forEach(function (p) {
+            p.classList.toggle('active', p.dataset.tier === state.crmTier);
+          });
+          renderCrmTable();
+        });
+      });
+
+      document.getElementById('exportCsvBtn').addEventListener('click', exportCustomersCsv);
+      document.getElementById('drawerCloseBtn').addEventListener('click', closeDossier);
+      document.getElementById('drawerBackdrop').addEventListener('click', closeDossier);
+
+      document.getElementById('dossierRunAuditBtn').addEventListener('click', function () {
+        const c = CUSTOMERS.find(function (x) { return x.id === state.selectedCustomerId; });
+        closeDossier();
+        switchView('pipelines');
+        setTimeout(function () { runActivePipeline(c ? c.name : undefined); }, 140);
+      });
+
+      document.getElementById('dossierCopyEmailBtn').addEventListener('click', function () {
+        const c = CUSTOMERS.find(function (x) { return x.id === state.selectedCustomerId; });
+        if (!c) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(c.email).catch(function () {});
+        }
+        showToast('Copied ' + c.email + ' to clipboard', '#FDE68A');
+      });
+
+      /* ==============================================================
+         COMMAND PALETTE (CTRL+K / CMD+K)
+         ============================================================== */
+      const COMMANDS = [
+        { group: 'Navigation', label: 'Go to Executive Overview', hint: 'View 1', icon: 'grid', run: function () { switchView('overview'); } },
+        { group: 'Navigation', label: 'Go to AI Automation Pipelines', hint: 'View 2', icon: 'cpu', run: function () { switchView('pipelines'); } },
+        { group: 'Navigation', label: 'Go to Revenue & Customers CRM', hint: 'View 3', icon: 'users', run: function () { switchView('customers'); } },
+        { group: 'Actions', label: 'Run Active AI Pipeline Now', hint: 'Execute', icon: 'play', run: function () { switchView('pipelines'); setTimeout(function () { runActivePipeline(); }, 100); } },
+        { group: 'Actions', label: 'Export Customers CSV', hint: 'Download', icon: 'download', run: function () { exportCustomersCsv(); } },
+        { group: 'Actions', label: 'Inspect Top Account (Helios Quantum)', hint: 'Dossier', icon: 'star', run: function () { switchView('customers'); openDossier('cus-01'); } },
+        { group: 'Timeframes', label: 'Switch Overview Timeframe to 7D', hint: '7D', icon: 'clock', run: function () { switchView('overview'); setTimeframe('7D'); } },
+        { group: 'Timeframes', label: 'Switch Overview Timeframe to 30D', hint: '30D', icon: 'clock', run: function () { switchView('overview'); setTimeframe('30D'); } },
+        { group: 'Timeframes', label: 'Switch Overview Timeframe to 90D', hint: '90D', icon: 'clock', run: function () { switchView('overview'); setTimeframe('90D'); } },
+        { group: 'Timeframes', label: 'Switch Overview Timeframe to 1Y', hint: '1Y', icon: 'clock', run: function () { switchView('overview'); setTimeframe('1Y'); } }
+      ];
+
+      function cmdIconSvg(name) {
+        const icons = {
+          grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+          cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>',
+          users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>',
+          play: '<polygon points="6 4 20 12 6 20 6 4"/>',
+          download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+          star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+          clock: '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/>'
+        };
+        return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (icons[name] || icons.grid) + '</svg>';
+      }
+
+      const cmdOverlay = document.getElementById('cmdOverlay');
+      const cmdInput = document.getElementById('cmdInput');
+      const cmdList = document.getElementById('cmdList');
+      let filteredCommands = COMMANDS.slice();
+
+      function renderCommandList() {
+        const q = cmdInput.value.trim().toLowerCase();
+        filteredCommands = COMMANDS.filter(function (c) {
+          return !q || c.label.toLowerCase().includes(q) || c.group.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q);
+        });
+
+        if (state.cmdSelectedIdx >= filteredCommands.length) {
+          state.cmdSelectedIdx = Math.max(0, filteredCommands.length - 1);
+        }
+
+        if (!filteredCommands.length) {
+          cmdList.innerHTML = '<div class="empty-state" style="padding:26px;">No matching commands found.</div>';
+          return;
+        }
+
+        let html = '';
+        let lastGroup = '';
+        filteredCommands.forEach(function (cmd, idx) {
+          if (cmd.group !== lastGroup) {
+            html += '<div class="cmd-group-label">' + cmd.group + '</div>';
+            lastGroup = cmd.group;
+          }
+          const sel = idx === state.cmdSelectedIdx ? ' selected' : '';
+          html +=
+            '<button class="cmd-item' + sel + '" data-cmd-idx="' + idx + '">' +
+              '<span class="cmd-item-left">' + cmdIconSvg(cmd.icon) + '<span>' + cmd.label + '</span></span>' +
+              '<span class="mono" style="font-size:11px;color:var(--text-muted);">' + cmd.hint + '</span>' +
+            '</button>';
+        });
+
+        cmdList.innerHTML = html;
+        cmdList.querySelectorAll('.cmd-item').forEach(function (el) {
+          el.addEventListener('click', function () {
+            const idx = Number(el.dataset.cmdIdx);
+            executeCommand(idx);
+          });
+        });
+      }
+
+      function executeCommand(idx) {
+        const cmd = filteredCommands[idx];
+        if (!cmd) return;
+        closeCommandPalette();
+        cmd.run();
+      }
+
+      function openCommandPalette() {
+        state.cmdOpen = true;
+        state.cmdSelectedIdx = 0;
+        cmdInput.value = '';
+        renderCommandList();
+        cmdOverlay.classList.add('open');
+        setTimeout(function () { cmdInput.focus(); }, 20);
+      }
+
+      function closeCommandPalette() {
+        state.cmdOpen = false;
+        cmdOverlay.classList.remove('open');
+      }
+
+      document.getElementById('topSearchTrigger').addEventListener('click', openCommandPalette);
+      document.getElementById('sidebarCmdBtn').addEventListener('click', openCommandPalette);
+
+      cmdOverlay.addEventListener('click', function (e) {
+        if (e.target === cmdOverlay) closeCommandPalette();
+      });
+
+      cmdInput.addEventListener('input', function () {
+        state.cmdSelectedIdx = 0;
+        renderCommandList();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (state.cmdOpen) closeCommandPalette();
+          else openCommandPalette();
+          return;
+        }
+
+        if (e.key === 'Escape') {
+          if (state.cmdOpen) closeCommandPalette();
+          else closeDossier();
+          return;
+        }
+
+        if (state.cmdOpen) {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (filteredCommands.length) {
+              state.cmdSelectedIdx = (state.cmdSelectedIdx + 1) % filteredCommands.length;
+              renderCommandList();
+            }
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (filteredCommands.length) {
+              state.cmdSelectedIdx = (state.cmdSelectedIdx - 1 + filteredCommands.length) % filteredCommands.length;
+              renderCommandList();
+            }
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            executeCommand(state.cmdSelectedIdx);
+          }
+        }
+      });
+
+      /* ==============================================================
+         INITIALIZE WORKSPACE
+         ============================================================== */
+      renderOverviewMetrics(state.range, false);
+      renderSignalFeed();
+      renderPipelineTabs();
+      renderPipelineStage();
+      appendLog('SYS', 'log-tag-info', 'VORTEX OS Neural Orchestrator initialized (5 agents online).');
+      appendLog('SYS', 'log-tag-gold', 'Press "Run Pipeline Now" or Ctrl+K to dispatch a live mesh run.');
+      renderCustomerCounts();
+      renderCrmTable();
+
+      requestAnimationFrame(function () {
+        resizeCanvas();
+        animateChartTransition();
+      });
+    })();
+  </script>
+</body>
+</html>
