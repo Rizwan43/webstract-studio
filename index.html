@@ -688,6 +688,616 @@
       line-height: 1.62;
     }
 
+    /* Interactive Business Workflow Simulator */
+    .workflow-sim-shell {
+      margin-bottom: 48px;
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(165deg, rgba(12, 19, 36, 0.88), rgba(6, 10, 22, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 28px 70px -34px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wf-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .wf-heading-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ice);
+    }
+
+    .wf-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+
+    .wf-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .wf-tab {
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-hairline);
+      cursor: pointer;
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.22s var(--ease-out), box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .wf-tab:hover {
+      background: rgba(56, 189, 248, 0.07);
+      border-color: rgba(56, 189, 248, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .wf-tab.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.14));
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 12px 28px -14px rgba(56, 189, 248, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .wf-tab-title {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .wf-tab-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .wf-tab.active .wf-tab-sub {
+      color: #cbd5e1;
+    }
+
+    .wf-stage {
+      position: relative;
+      padding: 16px 4px 20px;
+      margin-bottom: 22px;
+    }
+
+    .wf-svg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 1;
+    }
+
+    .wf-path-base {
+      fill: none;
+      stroke: rgba(148, 163, 184, 0.2);
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .wf-path-flow {
+      fill: none;
+      stroke: url(#wfEnergyGrad);
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-dasharray: 10 14;
+      animation: wfDashFlow 1.35s linear infinite;
+      opacity: 0.9;
+    }
+
+    @keyframes wfDashFlow {
+      to { stroke-dashoffset: -48; }
+    }
+
+    .wf-nodes {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .wf-node {
+      position: relative;
+      text-align: left;
+      padding: 16px 14px;
+      border-radius: 14px;
+      background: rgba(10, 17, 34, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 26px -18px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.24s var(--ease-out), border-color 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .wf-node:hover {
+      border-color: rgba(56, 189, 248, 0.42);
+      background: rgba(16, 26, 50, 0.94);
+      transform: translateY(-3px);
+    }
+
+    .wf-node.active {
+      border-color: var(--ice);
+      background: linear-gradient(160deg, rgba(18, 34, 64, 0.96), rgba(10, 18, 36, 0.96));
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 18px 36px -18px rgba(56, 189, 248, 0.55);
+      transform: translateY(-3px);
+    }
+
+    .wf-node-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .wf-node-step {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ice);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .wf-node.active .wf-node-step {
+      background: rgba(56, 189, 248, 0.22);
+      color: #e0f2fe;
+    }
+
+    .wf-node-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: rgba(129, 140, 248, 0.12);
+      color: var(--indigo);
+      flex-shrink: 0;
+    }
+
+    .wf-node.active .wf-node-icon {
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--ice);
+    }
+
+    .wf-node-title {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.28;
+    }
+
+    .wf-node-pod {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+      margin-top: auto;
+    }
+
+    .wf-node-time {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    /* Stage Inspector Panel */
+    .wf-inspector {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      padding: 24px;
+      border-radius: var(--radius-md);
+      background: rgba(4, 8, 19, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      align-items: center;
+      transition: opacity 0.2s ease;
+    }
+
+    .wf-insp-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .wf-pod-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #a5f3fc;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .wf-stage-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .wf-inspector h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .wf-deliverables-title {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .wf-deliverables {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+    }
+
+    .wf-deliverables li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    .wf-deliverables svg {
+      color: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .wf-insp-right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(12, 19, 36, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .wf-impact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .wf-stat-box {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .wf-stat-box span {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .wf-stat-box strong {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+      display: block;
+    }
+
+    .wf-stat-box.impact strong {
+      color: #6ee7b7;
+    }
+
+    .wf-insp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Interactive ROI Comparator */
+    .roi-comparator {
+      margin-bottom: 36px;
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(155deg, rgba(12, 19, 36, 0.86), rgba(8, 13, 26, 0.92));
+      border: 1px solid rgba(129, 140, 248, 0.24);
+      box-shadow: 0 24px 64px -32px rgba(129, 140, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .roi-comp-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .roi-mode-switch {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(4, 7, 17, 0.8);
+      border: 1px solid var(--border-hairline);
+      gap: 4px;
+    }
+
+    .roi-mode-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .roi-mode-btn.active[data-roi-mode="webstract"] {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(56, 189, 248, 0.24));
+      color: #ecfdf5;
+      box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.45);
+    }
+
+    .roi-mode-btn.active[data-roi-mode="traditional"] {
+      background: rgba(244, 63, 94, 0.18);
+      color: #ffe4e6;
+      box-shadow: inset 0 0 0 1px rgba(244, 63, 94, 0.4);
+    }
+
+    .roi-scope-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .roi-scope-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .roi-scope-btn.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: var(--text-primary);
+    }
+
+    .roi-comp-body {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .roi-bars-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .roi-bar-item {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(4, 7, 17, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .roi-bar-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 9px;
+    }
+
+    .roi-bar-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .roi-bar-value {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #6ee7b7;
+    }
+
+    .roi-comparator.is-traditional .roi-bar-value {
+      color: #fda4af;
+    }
+
+    .roi-bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .roi-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--ice), var(--emerald));
+      transition: width 0.55s var(--ease-out), background 0.35s ease;
+    }
+
+    .roi-comparator.is-traditional .roi-bar-fill {
+      background: linear-gradient(90deg, #f43f5e, #fb923c);
+    }
+
+    .roi-savings-panel {
+      padding: 22px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.09), rgba(56, 189, 248, 0.07));
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .roi-comparator.is-traditional .roi-savings-panel {
+      background: linear-gradient(160deg, rgba(244, 63, 94, 0.08), rgba(251, 146, 60, 0.06));
+      border-color: rgba(244, 63, 94, 0.28);
+    }
+
+    .roi-savings-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #6ee7b7;
+    }
+
+    .roi-comparator.is-traditional .roi-savings-kicker {
+      color: #fda4af;
+    }
+
+    .roi-savings-big {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .roi-savings-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .roi-mini-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .roi-mini-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(4, 7, 17, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .roi-mini-box span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+
+    .roi-mini-box strong {
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* 3D Perspective Tilt Sheen */
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+      position: relative;
+    }
+
+    .tilt-card.is-tilting {
+      transition: border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease !important;
+    }
+
+    .tilt-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(360px circle at var(--tilt-mx, 50%) var(--tilt-my, 50%), rgba(56, 189, 248, 0.11), transparent 65%);
+      transition: opacity 0.28s ease;
+    }
+
+    .tilt-card.is-tilting::after {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wf-path-flow,
+      .wf-live-dot {
+        animation: none !important;
+      }
+      .wf-svg-layer circle {
+        display: none;
+      }
+      .tilt-card {
+        transform: none !important;
+      }
+    }
+
     /* 30-Service Interactive Directory */
     .directory-controls {
       display: flex;
@@ -1858,7 +2468,13 @@
       .problems-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .steps-grid, .roi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .estimator-panel { grid-template-columns: 1fr; }
+      .estimator-panel, .roi-comp-body { grid-template-columns: 1fr; }
+      .wf-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 920px) {
+      .wf-nodes { grid-template-columns: 1fr; gap: 18px; }
+      .wf-inspector { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 860px) {
@@ -1871,8 +2487,8 @@
     @media (max-width: 640px) {
       .section { padding: 72px 0; }
       .hero { padding: 64px 0 56px; min-height: auto; }
-      .problems-grid, .steps-grid, .roi-grid, .services-grid, .form-grid, .milestone-split, .pkg-option-grid { grid-template-columns: 1fr; }
-      .contact-form-card, .contact-info-card, .estimator-panel, .gateway-panel, .modal-dialog { padding: 22px; }
+      .problems-grid, .steps-grid, .roi-grid, .services-grid, .form-grid, .milestone-split, .pkg-option-grid, .wf-tabs, .wf-impact-grid, .roi-mini-metrics { grid-template-columns: 1fr; }
+      .contact-form-card, .contact-info-card, .estimator-panel, .gateway-panel, .modal-dialog, .workflow-sim-shell, .roi-comparator { padding: 20px; }
       .ai-fab { right: 16px; bottom: 16px; }
       .ai-widget { right: 16px; bottom: 76px; }
     }
@@ -1957,20 +2573,20 @@
 
         <div class="hero-metrics">
           <div class="metric-item">
-            <strong>30 Specialists</strong>
+            <strong data-countup data-target="30" data-suffix="+ Specialists">30+ Specialists</strong>
             <span>8 Integrated Divisions</span>
           </div>
           <div class="metric-item">
-            <strong>3–5× Faster</strong>
+            <strong data-countup data-prefix="< " data-target="3" data-suffix="s AI Response">&lt; 3s AI Response</strong>
+            <span>24/7 Lead Qualification</span>
+          </div>
+          <div class="metric-item">
+            <strong data-countup data-prefix="3–" data-target="5" data-suffix="× Faster Launch">3–5× Faster Launch</strong>
             <span>Parallel Sprint Delivery</span>
           </div>
           <div class="metric-item">
-            <strong>&lt; 2 Hours</strong>
-            <span>Executive Response Time</span>
-          </div>
-          <div class="metric-item">
-            <strong>Global Remote</strong>
-            <span>Americas, EMEA &amp; APAC</span>
+            <strong data-countup data-target="50" data-suffix="/50 Protection">50/50 Protection</strong>
+            <span>Milestone-Backed Escrow</span>
           </div>
         </div>
       </div>
@@ -2057,8 +2673,77 @@
         <div class="eyebrow">How We Solve Business Problems</div>
         <h2 class="section-title">Built to Eliminate the 5 Bottlenecks Slowing Growth</h2>
         <p class="section-subtitle">
-          Every engagement follows a disciplined four-stage operating rhythm engineered to turn technical complexity and creative fragmentation into measurable revenue and operational leverage.
+          Every engagement follows a disciplined operating rhythm engineered to turn technical complexity and creative fragmentation into measurable revenue and operational leverage. Explore an interactive end-to-end business workflow below.
         </p>
+      </div>
+
+      <!-- Interactive End-to-End Business Workflow Simulator -->
+      <div class="workflow-sim-shell" id="workflowSimulator" aria-label="Interactive Business Workflow Simulator">
+        <div class="wf-top-bar">
+          <div class="wf-heading-meta">
+            <span class="wf-live-dot" aria-hidden="true"></span>
+            <span>Interactive End-to-End Business Workflow Simulator</span>
+          </div>
+          <span style="font-size:0.8rem; color:var(--text-muted);">Select a scenario &amp; click any node to inspect deliverables</span>
+        </div>
+
+        <div class="wf-tabs" id="wfScenarioTabs" role="tablist" aria-label="Business workflow scenarios">
+          <button type="button" class="wf-tab active" role="tab" aria-selected="true" data-scenario="complete">
+            <span class="wf-tab-title">🚀 Complete Business Solution</span>
+            <span class="wf-tab-sub">Strategy → Brand &amp; UI → Web/App → AI → Growth</span>
+          </button>
+          <button type="button" class="wf-tab" role="tab" aria-selected="false" data-scenario="ai_sales">
+            <span class="wf-tab-title">⚡ 24/7 AI Lead &amp; Sales Engine</span>
+            <span class="wf-tab-sub">Audit → AI Bot → CRM → Follow-Ups → Revenue</span>
+          </button>
+          <button type="button" class="wf-tab" role="tab" aria-selected="false" data-scenario="app_saas">
+            <span class="wf-tab-title">📱 Rapid App / SaaS Launch</span>
+            <span class="wf-tab-sub">Spec → Figma UI → Flutter/Web → QA → Launch</span>
+          </button>
+          <button type="button" class="wf-tab" role="tab" aria-selected="false" data-scenario="brand_video">
+            <span class="wf-tab-title">🎬 Brand &amp; Viral Video Growth</span>
+            <span class="wf-tab-sub">Hooks → Motion &amp; Reels → Ads → CRO → Leads</span>
+          </button>
+        </div>
+
+        <div class="wf-stage" id="wfStage">
+          <svg class="wf-svg-layer" id="wfSvgLayer" aria-hidden="true"></svg>
+          <div class="wf-nodes" id="wfNodesGrid"></div>
+        </div>
+
+        <div class="wf-inspector" id="wfInspector" aria-live="polite">
+          <div>
+            <div class="wf-insp-kicker">
+              <span class="wf-pod-pill" id="wfInspPod">Architecture &amp; Strategy</span>
+              <span class="wf-stage-badge" id="wfInspStepBadge">Stage 01 of 05</span>
+            </div>
+            <h3 id="wfInspTitle">Strategy &amp; Blueprint</h3>
+            <div class="wf-deliverables-title">Exact Deliverables You Receive</div>
+            <ul class="wf-deliverables" id="wfInspDeliverables"></ul>
+          </div>
+
+          <div class="wf-insp-right">
+            <div class="wf-impact-grid">
+              <div class="wf-stat-box">
+                <span>Turnaround Time</span>
+                <strong id="wfInspTurnaround">Day 1–2</strong>
+              </div>
+              <div class="wf-stat-box impact">
+                <span>Measurable Impact</span>
+                <strong id="wfInspImpact">100% aligned roadmap</strong>
+              </div>
+            </div>
+            <div class="wf-insp-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="wfStartBtn">
+                <span>Start This Solution ($149+)</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="wfBriefBtn">
+                <span>Pre-fill Contact Brief</span>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="problems-grid">
@@ -2150,6 +2835,83 @@
         <p class="section-subtitle">
           Speed means nothing without reliability. Every Webstract engagement pairs rapid execution with enterprise engineering rigor.
         </p>
+      </div>
+
+      <!-- Interactive ROI Comparator & Live Savings Calculator -->
+      <div class="roi-comparator" id="roiComparator" aria-label="Traditional Agency vs Webstract Studio ROI Comparator">
+        <div class="roi-comp-header">
+          <div>
+            <div class="eyebrow" style="margin-bottom:6px;">ROI Comparator &amp; Savings Calculator</div>
+            <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; letter-spacing:-0.02em;">Traditional Vendors vs. Webstract Studio</h3>
+          </div>
+          <div class="roi-mode-switch" role="group" aria-label="Comparison view mode">
+            <button type="button" class="roi-mode-btn active" data-roi-mode="webstract">With Webstract Studio</button>
+            <button type="button" class="roi-mode-btn" data-roi-mode="traditional">Traditional Agencies</button>
+          </div>
+        </div>
+
+        <div class="roi-scope-pills" id="roiScopeGroup" role="group" aria-label="Select project scope to compare savings">
+          <button type="button" class="roi-scope-btn" data-scope="starter">Starter Sprint ($149 vs ~$1,800)</button>
+          <button type="button" class="roi-scope-btn active" data-scope="growth">Growth Engine ($399 vs ~$6,500)</button>
+          <button type="button" class="roi-scope-btn" data-scope="scale">Full App / SaaS ($899 vs ~$18,500)</button>
+        </div>
+
+        <div class="roi-comp-body">
+          <div class="roi-bars-list" id="roiBarsList">
+            <div class="roi-bar-item">
+              <div class="roi-bar-top">
+                <span class="roi-bar-label">Time to Production Launch</span>
+                <span class="roi-bar-value" id="roiValSpeed">7–10 Days (3–5× Faster)</span>
+              </div>
+              <div class="roi-bar-track"><div class="roi-bar-fill" id="roiFillSpeed" style="width:92%;"></div></div>
+            </div>
+            <div class="roi-bar-item">
+              <div class="roi-bar-top">
+                <span class="roi-bar-label">Team &amp; Billing Consolidation</span>
+                <span class="roi-bar-value" id="roiValTeam">1 Unified 30-Specialist Pod</span>
+              </div>
+              <div class="roi-bar-track"><div class="roi-bar-fill" id="roiFillTeam" style="width:96%;"></div></div>
+            </div>
+            <div class="roi-bar-item">
+              <div class="roi-bar-top">
+                <span class="roi-bar-label">24/7 AI Lead Capture &amp; Conversion</span>
+                <span class="roi-bar-value" id="roiValAi">&lt; 3s Automated Qualification</span>
+              </div>
+              <div class="roi-bar-track"><div class="roi-bar-fill" id="roiFillAi" style="width:95%;"></div></div>
+            </div>
+            <div class="roi-bar-item">
+              <div class="roi-bar-top">
+                <span class="roi-bar-label">QA, AppSec &amp; Payment Protection</span>
+                <span class="roi-bar-value" id="roiValQa">50/50 Milestone + Automated QA</span>
+              </div>
+              <div class="roi-bar-track"><div class="roi-bar-fill" id="roiFillQa" style="width:100%;"></div></div>
+            </div>
+          </div>
+
+          <aside class="roi-savings-panel" aria-live="polite">
+            <div>
+              <div class="roi-savings-kicker" id="roiSavingsKicker">Estimated Capital Saved</div>
+              <div class="roi-savings-big" id="roiSavingsAmount">$6,101 Saved</div>
+              <p class="roi-savings-sub" id="roiSavingsSub">Fixed $399 Growth Package vs. $6,500 across 5 separate freelancers/agencies.</p>
+            </div>
+
+            <div class="roi-mini-metrics">
+              <div class="roi-mini-box">
+                <span>Time Saved</span>
+                <strong id="roiTimeSaved">10–14 Weeks</strong>
+              </div>
+              <div class="roi-mini-box">
+                <span>Efficiency Gain</span>
+                <strong id="roiPctSaved">94% Lower Cost</strong>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="roiLockBtn" style="width:100%;">
+              <span>Start With 50/50 Milestone Protection</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </aside>
+        </div>
       </div>
 
       <div class="roi-grid">
@@ -3772,6 +4534,699 @@
       aiChips.forEach((chip) => {
         chip.addEventListener("click", () => handleUserQuery(chip.dataset.q));
       });
+
+      // =========================================================
+      // 6. INTERACTIVE BUSINESS WORKFLOW SIMULATOR
+      // =========================================================
+      const WORKFLOW_SCENARIOS = {
+        complete: {
+          label: "Complete Business Solution",
+          division: "Multi-Division / Full Studio Pod",
+          nodes: [
+            {
+              title: "Strategy & Blueprint",
+              pod: "Architecture & Strategy",
+              turnaround: "Day 1–2",
+              impact: "100% aligned roadmap & zero scope drift",
+              pkg: "starter",
+              budget: "$149 Starter Sprint",
+              icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+              deliverables: [
+                "Technical & conversion funnel architecture blueprint",
+                "Competitive positioning & buyer-journey offer map",
+                "Locked fixed-scope 50/50 milestone schedule"
+              ]
+            },
+            {
+              title: "Brand & UI/UX System",
+              pod: "UI/UX & Brand",
+              turnaround: "Day 3–5",
+              impact: "2.4× higher visitor trust & clarity",
+              pkg: "growth",
+              budget: "$399 Growth Package",
+              icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>',
+              deliverables: [
+                "High-converting Figma design system & responsive layouts",
+                "Executive brand identity, typography & color tokens",
+                "Clickable interactive prototype for stakeholder sign-off"
+              ]
+            },
+            {
+              title: "Web / App Engineering",
+              pod: "Engineering & AI",
+              turnaround: "Day 6–12",
+              impact: "99.9% uptime & sub-second loads",
+              pkg: "scale",
+              budget: "$899 Scale / MVP Build",
+              icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+              deliverables: [
+                "Production-grade web platform or Flutter mobile app",
+                "Scalable APIs, auth, database & payment integrations",
+                "Automated QA suite + OWASP AppSec security pass"
+              ]
+            },
+            {
+              title: "AI Automation Engine",
+              pod: "Engineering & AI",
+              turnaround: "Day 10–14",
+              impact: "< 3s 24/7 automated lead capture",
+              pkg: "growth",
+              budget: "$399 Growth Package",
+              icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg>',
+              deliverables: [
+                "24/7 AI Concierge trained on your offers & docs",
+                "WhatsApp, Telegram & Web chat lead routing",
+                "CRM pipeline sync & instant executive notifications"
+              ]
+            },
+            {
+              title: "Video & Growth Scale",
+              pod: "Growth & Conversion",
+              turnaround: "Day 12–16",
+              impact: "3–5× faster qualified pipeline velocity",
+              pkg: "growth",
+              budget: "$399 Growth Package",
+              icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+              deliverables: [
+                "Launch Reels, 2D/3D motion ads & retention edits",
+                "Technical SEO, GA4/Meta Pixel & conversion tracking",
+                "Paid & organic growth playbook ready for scale"
+              ]
+            }
+          ]
+        },
+        ai_sales: {
+          label: "24/7 AI Lead & Sales Engine",
+          division: "AI & Data",
+          nodes: [
+            {
+              title: "Funnel & Leak Audit",
+              pod: "Architecture & Strategy",
+              turnaround: "Day 1",
+              impact: "Pinpoints top 3 revenue drop-offs",
+              pkg: "starter",
+              budget: "$149 Starter Sprint",
+              icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+              deliverables: [
+                "Full inquiry-to-close response latency audit",
+                "Lead qualification script & objection handling tree",
+                "Channel routing architecture (Web, WhatsApp, IG)"
+              ]
+            },
+            {
+              title: "AI WhatsApp / Web Bot",
+              pod: "Engineering & AI",
+              turnaround: "Day 2–4",
+              impact: "< 3s instant reply 24/7 globally",
+              pkg: "starter",
+              budget: "$149 Starter Sprint",
+              icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+              deliverables: [
+                "Custom LLM sales concierge on WhatsApp & Web",
+                "Instant pricing, FAQ & service-tier matching",
+                "Seamless warm handoff to human closer on high intent"
+              ]
+            },
+            {
+              title: "CRM Pipeline Sync",
+              pod: "Product & Ops",
+              turnaround: "Day 4–6",
+              impact: "Zero lost leads or manual CSVs",
+              pkg: "growth",
+              budget: "$399 Growth Package",
+              icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>',
+              deliverables: [
+                "Automated sync to HubSpot, Pipedrive, Notion or Sheets",
+                "Smart lead scoring, tagging & deal-stage updates",
+                "Real-time Slack / Telegram hot-lead alerts"
+              ]
+            },
+            {
+              title: "Automated Follow-Ups",
+              pod: "Engineering & AI",
+              turnaround: "Day 6–8",
+              impact: "+42% inquiry-to-call recovery",
+              pkg: "growth",
+              budget: "$399 Growth Package",
+              icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+              deliverables: [
+                "Multi-touch personalized email & WhatsApp drips",
+                "Abandoned inquiry reactivation sequences",
+                "Self-serve calendar booking & deposit checkout links"
+              ]
+            },
+            {
+              title: "Booked Revenue & BI",
+              pod: "Growth & Conversion",
+              turnaround: "Day 8–10",
+              impact: "Live CAC, ROAS & close-rate clarity",
+              pkg: "growth",
+              budget: "$399 Growth Package",
+              icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+              deliverables: [
+                "Executive revenue & funnel conversion dashboard",
+                "Automated 50% deposit invoice & Stripe/local link",
+                "Weekly prompt & conversion optimization tuning"
+              ]
+            }
+          ]
+        },
+        app_saas: {
+          label: "Rapid App / SaaS Launch",
+          division: "Engineering",
+          nodes: [
+            {
+              title: "Product Spec & Schema",
+              pod: "Architecture & Strategy",
+              turnaround: "Day 1–3",
+              impact: "Prevents costly mid-build pivots",
+              pkg: "growth",
+              budget: "$399 Growth Package",
+              icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>',
+              deliverables: [
+                "Scoped MVP feature spec & user permission matrix",
+                "PostgreSQL / cloud architecture & API contract",
+                "Sprint-by-sprint staging release schedule"
+              ]
+            },
+            {
+              title: "Figma UI/UX Prototype",
+              pod: "UI/UX & Brand",
+              turnaround: "Day 3–6",
+              impact: "Validated flows before coding begins",
+              pkg: "growth",
+              budget: "$399 Growth Package",
+              icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
+              deliverables: [
+                "Complete high-fidelity iOS, Android & Web screens",
+                "Reusable component library & dark/light tokens",
+                "Clickable stakeholder prototype for sign-off"
+              ]
+            },
+            {
+              title: "Flutter / Web Sprint",
+              pod: "Engineering & AI",
+              turnaround: "Day 6–15",
+              impact: "Unified iOS, Android & Web MVP",
+              pkg: "scale",
+              budget: "$899 Scale / MVP Build",
+              icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+              deliverables: [
+                "Custom Flutter mobile app or Next.js SaaS build",
+                "Auth, Stripe subscriptions, notifications & admin panel",
+                "Embedded AI copilot or workflow automation hook"
+              ]
+            },
+            {
+              title: "Security & QA Hardening",
+              pod: "Security & QA",
+              turnaround: "Day 15–18",
+              impact: "OWASP-verified & zero-crash launch",
+              pkg: "scale",
+              budget: "$899 Scale / MVP Build",
+              icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>',
+              deliverables: [
+                "OWASP API & auth penetration verification",
+                "Automated end-to-end regression test suite",
+                "Error monitoring, backups & rate-limiting setup"
+              ]
+            },
+            {
+              title: "Store & Web Launch",
+              pod: "Architecture & Cloud",
+              turnaround: "Day 18–21",
+              impact: "Zero-downtime global release",
+              pkg: "scale",
+              budget: "$899 Scale / MVP Build",
+              icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>',
+              deliverables: [
+                "App Store & Google Play release package",
+                "CI/CD production cloud deploy & custom domain SSL",
+                "100% source code ownership + 30-day warranty"
+              ]
+            }
+          ]
+        },
+        brand_video: {
+          label: "Brand & Viral Video Growth",
+          division: "Video & Audio",
+          nodes: [
+            {
+              title: "Messaging & Hooks",
+              pod: "Growth & Conversion",
+              turnaround: "Day 1–2",
+              impact: "3-second scroll-stop hook clarity",
+              pkg: "starter",
+              budget: "$149 Starter Sprint",
+              icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
+              deliverables: [
+                "ICP pain-point angles & high-retention video scripts",
+                "Thumb-stopping visual & verbal hook variations",
+                "Conversion CTA mapping for Reels, Shorts & TikTok"
+              ]
+            },
+            {
+              title: "2D/3D Motion & Reels",
+              pod: "UI/UX & Brand",
+              turnaround: "Day 2–5",
+              impact: "2.8× higher average watch time",
+              pkg: "starter",
+              budget: "$149 Starter Sprint",
+              icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>',
+              deliverables: [
+                "Custom 2D/3D kinetic typography & UI motion shots",
+                "Studio-grade sound design, SFX & voiceover pacing",
+                "3–8 export-ready 1080×1920 vertical Reels"
+              ]
+            },
+            {
+              title: "Paid & Organic Ads",
+              pod: "Growth & Conversion",
+              turnaround: "Day 5–7",
+              impact: "Lower CPA across Meta, TikTok & YT",
+              pkg: "growth",
+              budget: "$399 Growth Package",
+              icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>',
+              deliverables: [
+                "Meta, TikTok & YouTube creative test matrix",
+                "Pixel, Conversions API & UTM event attribution",
+                "Retargeting funnel sequences for warm viewers"
+              ]
+            },
+            {
+              title: "CRO Landing Page",
+              pod: "Engineering & AI",
+              turnaround: "Day 6–9",
+              impact: "Converts cold ad clicks into leads",
+              pkg: "growth",
+              budget: "$399 Growth Package",
+              icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+              deliverables: [
+                "Sub-second custom landing page matched to ad hooks",
+                "Interactive offer calculator & trust architecture",
+                "Mobile-first checkout or brief capture flow"
+              ]
+            },
+            {
+              title: "Inbound Lead Engine",
+              pod: "Product & Ops",
+              turnaround: "Day 9–10",
+              impact: "Compounding qualified inbound flow",
+              pkg: "growth",
+              budget: "$399 Growth Package",
+              icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+              deliverables: [
+                "Automated DM & form lead qualification pipeline",
+                "Weekly ROAS, CPA & creative winner breakdown",
+                "Continuous iteration loop to scale winning ads"
+              ]
+            }
+          ]
+        }
+      };
+
+      const wfScenarioTabs = document.querySelectorAll("#wfScenarioTabs .wf-tab");
+      const wfNodesGrid = document.getElementById("wfNodesGrid");
+      const wfStage = document.getElementById("wfStage");
+      const wfSvgLayer = document.getElementById("wfSvgLayer");
+      const wfInspPod = document.getElementById("wfInspPod");
+      const wfInspStepBadge = document.getElementById("wfInspStepBadge");
+      const wfInspTitle = document.getElementById("wfInspTitle");
+      const wfInspDeliverables = document.getElementById("wfInspDeliverables");
+      const wfInspTurnaround = document.getElementById("wfInspTurnaround");
+      const wfInspImpact = document.getElementById("wfInspImpact");
+      const wfStartBtn = document.getElementById("wfStartBtn");
+      const wfBriefBtn = document.getElementById("wfBriefBtn");
+
+      const wfState = { scenarioKey: "complete", nodeIndex: 0 };
+
+      function drawWorkflowPaths() {
+        if (!wfStage || !wfSvgLayer || !wfNodesGrid) return;
+        const nodes = Array.from(wfNodesGrid.querySelectorAll(".wf-node"));
+        if (nodes.length < 2) {
+          wfSvgLayer.innerHTML = "";
+          return;
+        }
+
+        const stageRect = wfStage.getBoundingClientRect();
+        const isVertical = window.innerWidth <= 920;
+        let pathsMarkup = `
+          <defs>
+            <linearGradient id="wfEnergyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="50%" stop-color="#818cf8" />
+              <stop offset="100%" stop-color="#10b981" />
+            </linearGradient>
+            <filter id="wfPulseGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="2.8" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+        `;
+
+        for (let i = 0; i < nodes.length - 1; i++) {
+          const a = nodes[i].getBoundingClientRect();
+          const b = nodes[i + 1].getBoundingClientRect();
+          let x1, y1, x2, y2, d;
+
+          if (isVertical) {
+            x1 = a.left - stageRect.left + a.width / 2;
+            y1 = a.bottom - stageRect.top;
+            x2 = b.left - stageRect.left + b.width / 2;
+            y2 = b.top - stageRect.top;
+            const cy = (y1 + y2) / 2;
+            d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${cy.toFixed(1)}, ${x2.toFixed(1)} ${cy.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+          } else {
+            x1 = a.right - stageRect.left;
+            y1 = a.top - stageRect.top + a.height / 2;
+            x2 = b.left - stageRect.left;
+            y2 = b.top - stageRect.top + b.height / 2;
+            const cx = (x1 + x2) / 2;
+            d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${cx.toFixed(1)} ${y1.toFixed(1)}, ${cx.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+          }
+
+          const delay = (i * 0.35).toFixed(2);
+          pathsMarkup += `
+            <path class="wf-path-base" d="${d}" />
+            <path class="wf-path-flow" d="${d}" />
+            <circle r="3.8" fill="#38bdf8" filter="url(#wfPulseGlow)">
+              <animateMotion dur="1.9s" begin="${delay}s" repeatCount="indefinite" path="${d}" />
+            </circle>
+          `;
+        }
+
+        wfSvgLayer.innerHTML = pathsMarkup;
+      }
+
+      function renderWorkflowInspector() {
+        const scenario = WORKFLOW_SCENARIOS[wfState.scenarioKey];
+        if (!scenario) return;
+        const node = scenario.nodes[wfState.nodeIndex] || scenario.nodes[0];
+
+        wfNodesGrid.querySelectorAll(".wf-node").forEach((el, idx) => {
+          el.classList.toggle("active", idx === wfState.nodeIndex);
+          el.setAttribute("aria-pressed", String(idx === wfState.nodeIndex));
+        });
+
+        wfInspPod.textContent = node.pod;
+        wfInspStepBadge.textContent = `Stage 0${wfState.nodeIndex + 1} of 0${scenario.nodes.length} • ${scenario.label}`;
+        wfInspTitle.textContent = node.title;
+        wfInspTurnaround.textContent = node.turnaround;
+        wfInspImpact.textContent = node.impact;
+        wfInspDeliverables.innerHTML = node.deliverables.map((item) => `
+          <li>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>${escapeHtml(item)}</span>
+          </li>
+        `).join("");
+      }
+
+      function renderWorkflowNodes() {
+        const scenario = WORKFLOW_SCENARIOS[wfState.scenarioKey];
+        if (!scenario || !wfNodesGrid) return;
+
+        wfNodesGrid.innerHTML = scenario.nodes.map((node, idx) => `
+          <button type="button" class="wf-node ${idx === wfState.nodeIndex ? "active" : ""}" data-node-idx="${idx}" aria-pressed="${idx === wfState.nodeIndex}">
+            <div class="wf-node-head">
+              <span class="wf-node-step">0${idx + 1}</span>
+              <span class="wf-node-icon" aria-hidden="true">${node.icon}</span>
+            </div>
+            <div class="wf-node-title">${escapeHtml(node.title)}</div>
+            <div class="wf-node-pod">${escapeHtml(node.pod)}</div>
+            <div class="wf-node-time">${escapeHtml(node.turnaround)}</div>
+          </button>
+        `).join("");
+
+        wfNodesGrid.querySelectorAll(".wf-node").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            wfState.nodeIndex = Number(btn.dataset.nodeIdx);
+            renderWorkflowInspector();
+          });
+        });
+
+        renderWorkflowInspector();
+        requestAnimationFrame(drawWorkflowPaths);
+      }
+
+      if (wfScenarioTabs.length && wfNodesGrid) {
+        wfScenarioTabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            wfScenarioTabs.forEach((t) => {
+              t.classList.remove("active");
+              t.setAttribute("aria-selected", "false");
+            });
+            tab.classList.add("active");
+            tab.setAttribute("aria-selected", "true");
+            wfState.scenarioKey = tab.dataset.scenario;
+            wfState.nodeIndex = 0;
+            renderWorkflowNodes();
+          });
+        });
+
+        wfStartBtn.addEventListener("click", () => {
+          const scenario = WORKFLOW_SCENARIOS[wfState.scenarioKey];
+          const node = scenario.nodes[wfState.nodeIndex] || scenario.nodes[0];
+          window.openCheckoutModal(node.pkg || "starter");
+        });
+
+        wfBriefBtn.addEventListener("click", () => {
+          const scenario = WORKFLOW_SCENARIOS[wfState.scenarioKey];
+          const node = scenario.nodes[wfState.nodeIndex] || scenario.nodes[0];
+          const divisionSelect = document.getElementById("contactDivision");
+          const budgetSelect = document.getElementById("contactBudget");
+          const detailsField = document.getElementById("contactDetails");
+          if (divisionSelect) divisionSelect.value = scenario.division;
+          if (budgetSelect) budgetSelect.value = node.budget;
+          if (detailsField) {
+            detailsField.value = `Workflow Scenario: ${scenario.label}\nFocus Stage: Stage 0${wfState.nodeIndex + 1} — ${node.title} (${node.pod})\nDeliverables Needed:\n- ${node.deliverables.join("\n- ")}\n\nProject Timeline & Goals:\n`;
+          }
+          document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+          showToast(`Pre-filled brief for ${node.title}`);
+        });
+
+        renderWorkflowNodes();
+        window.addEventListener("resize", () => requestAnimationFrame(drawWorkflowPaths), { passive: true });
+        if ("ResizeObserver" in window && wfStage) {
+          new ResizeObserver(() => requestAnimationFrame(drawWorkflowPaths)).observe(wfStage);
+        }
+      }
+
+      // =========================================================
+      // 7. INTERACTIVE ROI COMPARATOR & SAVINGS CALCULATOR
+      // =========================================================
+      const ROI_SCOPES = {
+        starter: {
+          pkg: "starter",
+          webstractPrice: 149,
+          tradPrice: 1800,
+          webstractLabel: "$149 Starter Sprint",
+          speedW: "94%",
+          speedWeb: "3–5 Days (4× Faster)",
+          speedTrad: "4–6 Weeks Sequential",
+          timeSaved: "4–5 Weeks"
+        },
+        growth: {
+          pkg: "growth",
+          webstractPrice: 399,
+          tradPrice: 6500,
+          webstractLabel: "$399 Growth Package",
+          speedW: "92%",
+          speedWeb: "7–10 Days (3–5× Faster)",
+          speedTrad: "12–16 Weeks Multi-Vendor",
+          timeSaved: "10–14 Weeks"
+        },
+        scale: {
+          pkg: "scale",
+          webstractPrice: 899,
+          tradPrice: 18500,
+          webstractLabel: "$899 Scale / MVP Build",
+          speedW: "90%",
+          speedWeb: "14–21 Days (5× Faster)",
+          speedTrad: "16–24 Weeks Agency Retainer",
+          timeSaved: "13–20 Weeks"
+        }
+      };
+
+      const roiComparatorEl = document.getElementById("roiComparator");
+      const roiModeBtns = document.querySelectorAll(".roi-mode-btn");
+      const roiScopeBtns = document.querySelectorAll("#roiScopeGroup .roi-scope-btn");
+      const roiValSpeed = document.getElementById("roiValSpeed");
+      const roiFillSpeed = document.getElementById("roiFillSpeed");
+      const roiValTeam = document.getElementById("roiValTeam");
+      const roiFillTeam = document.getElementById("roiFillTeam");
+      const roiValAi = document.getElementById("roiValAi");
+      const roiFillAi = document.getElementById("roiFillAi");
+      const roiValQa = document.getElementById("roiValQa");
+      const roiFillQa = document.getElementById("roiFillQa");
+      const roiSavingsKicker = document.getElementById("roiSavingsKicker");
+      const roiSavingsAmount = document.getElementById("roiSavingsAmount");
+      const roiSavingsSub = document.getElementById("roiSavingsSub");
+      const roiTimeSaved = document.getElementById("roiTimeSaved");
+      const roiPctSaved = document.getElementById("roiPctSaved");
+      const roiLockBtn = document.getElementById("roiLockBtn");
+
+      const roiState = { mode: "webstract", scope: "growth" };
+
+      function renderRoiComparator() {
+        if (!roiComparatorEl) return;
+        const cfg = ROI_SCOPES[roiState.scope] || ROI_SCOPES.growth;
+        const isTrad = roiState.mode === "traditional";
+        const savedUsd = cfg.tradPrice - cfg.webstractPrice;
+        const pctSaved = Math.round((savedUsd / cfg.tradPrice) * 100);
+
+        roiComparatorEl.classList.toggle("is-traditional", isTrad);
+        roiModeBtns.forEach((b) => b.classList.toggle("active", b.dataset.roiMode === roiState.mode));
+        roiScopeBtns.forEach((b) => b.classList.toggle("active", b.dataset.scope === roiState.scope));
+
+        if (isTrad) {
+          roiValSpeed.textContent = cfg.speedTrad;
+          roiFillSpeed.style.width = "22%";
+          roiValTeam.textContent = "5 Separate Vendors & Bills";
+          roiFillTeam.style.width = "24%";
+          roiValAi.textContent = "Slow Manual Replies (8–24h)";
+          roiFillAi.style.width = "28%";
+          roiValQa.textContent = "Zero QA / Hourly Scope Creep";
+          roiFillQa.style.width = "18%";
+
+          roiSavingsKicker.textContent = "Fragmented Vendor Cost";
+          roiSavingsAmount.textContent = `$${cfg.tradPrice.toLocaleString()} Avg.`;
+          roiSavingsSub.textContent = `Coordinating separate dev, UI, AI & video contractors creates delays, handoff friction & ~$${savedUsd.toLocaleString()} extra overhead.`;
+          roiTimeSaved.textContent = "12–16+ Weeks";
+          roiPctSaved.textContent = "5 Separate Invoices";
+        } else {
+          roiValSpeed.textContent = cfg.speedWeb;
+          roiFillSpeed.style.width = cfg.speedW;
+          roiValTeam.textContent = "1 Unified 30-Specialist Team";
+          roiFillTeam.style.width = "96%";
+          roiValAi.textContent = "< 3s 24/7 AI Conversion";
+          roiFillAi.style.width = "95%";
+          roiValQa.textContent = "50/50 Milestone + Automated QA";
+          roiFillQa.style.width = "100%";
+
+          roiSavingsKicker.textContent = "Estimated Capital Saved";
+          roiSavingsAmount.textContent = `$${savedUsd.toLocaleString()} Saved`;
+          roiSavingsSub.textContent = `Fixed ${cfg.webstractLabel} vs. ~$${cfg.tradPrice.toLocaleString()} across 5 separate freelancers/agencies.`;
+          roiTimeSaved.textContent = cfg.timeSaved;
+          roiPctSaved.textContent = `${pctSaved}% Lower Cost`;
+        }
+      }
+
+      if (roiComparatorEl) {
+        roiModeBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            roiState.mode = btn.dataset.roiMode;
+            renderRoiComparator();
+          });
+        });
+        roiScopeBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            roiState.scope = btn.dataset.scope;
+            renderRoiComparator();
+          });
+        });
+        roiLockBtn.addEventListener("click", () => {
+          const cfg = ROI_SCOPES[roiState.scope] || ROI_SCOPES.growth;
+          window.openCheckoutModal(cfg.pkg);
+        });
+        renderRoiComparator();
+      }
+
+      // =========================================================
+      // 8. ANIMATED COUNT-UP METRICS & 3D PERSPECTIVE TILT
+      // =========================================================
+      function initCountUpMetrics() {
+        const els = document.querySelectorAll("[data-countup]");
+        if (!els.length) return;
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function animateEl(el) {
+          if (el.dataset.counted === "1") return;
+          el.dataset.counted = "1";
+          const target = Number(el.dataset.target || 0);
+          const prefix = el.dataset.prefix || "";
+          const suffix = el.dataset.suffix || "";
+
+          if (reduced || !target) {
+            el.textContent = `${prefix}${target}${suffix}`;
+            return;
+          }
+
+          const duration = 900;
+          const start = performance.now();
+          function tick(now) {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            const val = Math.max(1, Math.round(eased * target));
+            el.textContent = `${prefix}${val}${suffix}`;
+            if (p < 1) requestAnimationFrame(tick);
+            else el.textContent = `${prefix}${target}${suffix}`;
+          }
+          requestAnimationFrame(tick);
+        }
+
+        if ("IntersectionObserver" in window) {
+          const obs = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                animateEl(entry.target);
+                obs.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.25 });
+          els.forEach((el) => obs.observe(el));
+        } else {
+          els.forEach(animateEl);
+        }
+      }
+
+      function initPerspectiveTilt() {
+        const supportsFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!supportsFinePointer || reducedMotion) return;
+
+        const TILT_SELECTOR = ".service-card, .pricing-card, .roi-card, .step-card, .problem-card, .compare-card";
+        let activeCard = null;
+
+        document.querySelectorAll(TILT_SELECTOR).forEach((el) => el.classList.add("tilt-card"));
+
+        document.addEventListener("pointermove", (e) => {
+          const card = e.target.closest(TILT_SELECTOR);
+          if (activeCard && activeCard !== card) {
+            activeCard.classList.remove("is-tilting");
+            activeCard.style.transform = "";
+            activeCard = null;
+          }
+          if (!card) return;
+
+          if (!card.classList.contains("tilt-card")) card.classList.add("tilt-card");
+          activeCard = card;
+          card.classList.add("is-tilting");
+
+          const rect = card.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / Math.max(rect.width, 1);
+          const py = (e.clientY - rect.top) / Math.max(rect.height, 1);
+          const rotY = (px - 0.5) * 7.5;
+          const rotX = (0.5 - py) * 7.5;
+
+          card.style.setProperty("--tilt-mx", `${(px * 100).toFixed(1)}%`);
+          card.style.setProperty("--tilt-my", `${(py * 100).toFixed(1)}%`);
+          card.style.transform = `perspective(920px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-3px)`;
+        }, { passive: true });
+
+        document.addEventListener("pointerleave", () => {
+          if (activeCard) {
+            activeCard.classList.remove("is-tilting");
+            activeCard.style.transform = "";
+            activeCard = null;
+          }
+        });
+      }
+
+      initCountUpMetrics();
+      initPerspectiveTilt();
 
       function escapeHtml(str) {
         return String(str).replace(/[&<>"']/g, (m) => ({
