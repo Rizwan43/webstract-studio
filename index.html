@@ -2077,10 +2077,10 @@
       <div class="container">
         <div class="pricing-header-row reveal">
           <div class="section-header">
-            <div class="mono-label">8 High-Demand Complete Solutions</div>
+            <div class="mono-label">10 High-Demand Complete Solutions · 30 Plans</div>
             <h2 class="section-title">Pick what you need. We deliver the <span class="serif-accent">complete solution.</span></h2>
             <p class="section-subtitle">
-              Real packages built around what businesses, stores, creators, founders, and artists actually demand—fixed scope, fast turnaround, 50/50 milestone protection.
+              Real packages built around what businesses, stores, marketers, creators, founders, and artists actually demand—fixed scope, fast turnaround, 50/50 milestone protection.
             </p>
           </div>
 
@@ -2092,12 +2092,14 @@
 
         <div class="division-tabs reveal" id="audience-tabs" role="tablist" aria-label="Demand-based solution plans" style="margin-bottom: 28px;">
           <button type="button" class="div-tab active" data-audience="business">Business Websites</button>
+          <button type="button" class="div-tab" data-audience="marketing">Digital Marketing &amp; SEO</button>
           <button type="button" class="div-tab" data-audience="ecommerce">E-Commerce &amp; Stores</button>
           <button type="button" class="div-tab" data-audience="creators">YouTube &amp; Reels</button>
           <button type="button" class="div-tab" data-audience="audio">Mixing &amp; Mastering</button>
           <button type="button" class="div-tab" data-audience="saas">Mobile Apps &amp; SaaS</button>
           <button type="button" class="div-tab" data-audience="ai">AI Bots &amp; Automation</button>
-          <button type="button" class="div-tab" data-audience="motion">Branding, 3D &amp; Ads</button>
+          <button type="button" class="div-tab" data-audience="motion">2D/3D Animation &amp; Film</button>
+          <button type="button" class="div-tab" data-audience="branding">Branding, Copy &amp; Decks</button>
           <button type="button" class="div-tab" data-audience="security">Security &amp; Speed Fix</button>
         </div>
 
@@ -2776,6 +2778,23 @@
             features: ['Full-stack web platform or mobile app', 'Custom AI agents & workflow automation', 'Security audit & cloud auto-scaling', 'Brand kit + commercial explainer video', 'Full IP transfer & source ownership']
           }
         ],
+        marketing: [
+          {
+            key: 'mkt-ads', name: 'Ad Campaign Launch', usd: 149, bdt: 17900, turnaround: '3–5 DAYS SETUP', featured: false,
+            summary: 'Launch profitable Meta (Facebook/Instagram) or Google Ads with pixel tracking & winning creatives.',
+            features: ['Meta or Google Ads full campaign setup', 'Meta Pixel / GA4 conversion tracking', '4 high-converting ad banners + ad copy', 'Audience targeting & retargeting structure', '7-day launch optimization & ROI report']
+          },
+          {
+            key: 'mkt-growth', name: 'Monthly Growth & SEO', usd: 349, bdt: 41900, turnaround: 'MONTHLY GROWTH POD', featured: true,
+            summary: 'Consistent leads & organic rankings—paid ads management, social content, SEO & email follow-up.',
+            features: ['Meta + Google Ads management & scaling', 'Technical + on-page SEO & keyword growth', '12 branded social posts + 4 promo reels/mo', 'Lead capture funnel + automated email drips', 'Weekly live KPI & ROAS reporting']
+          },
+          {
+            key: 'mkt-full', name: 'Full-Funnel Revenue Pod', usd: 699, bdt: 83900, turnaround: 'MONTHLY FULL-STACK MARKETING', featured: false,
+            summary: 'Your complete outsourced marketing department: paid media, SEO, CRO landing pages & CRM automation.',
+            features: ['Multi-channel ads (Meta, Google, LinkedIn, TikTok)', 'Dedicated CRO landing pages + A/B testing', 'Full SEO content engine & backlink strategy', 'CRM lead scoring, WhatsApp & email retention', 'Dedicated growth strategist + bi-weekly calls']
+          }
+        ],
         ecommerce: [
           {
             key: 'eco-launch', name: 'Storefront Launch', usd: 199, bdt: 23900, turnaround: '4–6 DAYS DELIVERY', featured: false,
@@ -2863,19 +2882,36 @@
         ],
         motion: [
           {
-            key: 'mot-pack', name: 'Brand & Social Visual Kit', usd: 129, bdt: 15500, turnaround: '3–5 DAYS DELIVERY', featured: false,
-            summary: 'Logo refresh, high-impact ad posters, banners, and clean motion social templates.',
-            features: ['Logo suite & color/typography brand sheet', '5 high-converting social banners & posters', '2 animated promo loops for Reels/Ads', 'Editable source files (Figma/PSD/MP4)', 'Fast 2-round revision workflow']
+            key: 'mot-pack', name: 'Animated Promo / Reel', usd: 149, bdt: 17900, turnaround: '3–5 DAYS DELIVERY', featured: false,
+            summary: 'Eye-catching 2D motion graphics, UI animation, or short animated character promo.',
+            features: ['15–30s custom 2D/UI animated promo', 'Script polish, voiceover & sound FX mix', '16:9 widescreen + 9:16 vertical exports', 'Brand-matched typography & smooth pacing', '2 precision revision rounds included']
           },
           {
-            key: 'mot-film', name: 'Explainer & 3D Product Film', usd: 349, bdt: 41900, turnaround: '6–10 DAYS DELIVERY', featured: true,
-            summary: 'Studio-grade 30–60s animated explainer, 3D product render reel, or SaaS launch video.',
-            features: ['Script, storyboard & art direction', 'Smooth 2D/3D animation or UI motion design', 'Pro voiceover + custom sound design & mix', '16:9 widescreen + 9:16 vertical cuts', 'Commercial rights & 4K master delivery']
+            key: 'mot-film', name: 'Explainer & 3D Product Film', usd: 399, bdt: 47900, turnaround: '6–10 DAYS DELIVERY', featured: true,
+            summary: 'Studio-grade 60s animated story/explainer, cartoon episode, or 3D product launch film.',
+            features: ['Script, storyboard & custom character/3D art', 'Smooth 2D/3D animation & lip-sync / motion', 'Pro voiceover + studio sound design & master', 'Full 4K master + social cutdown clips', 'Full commercial usage rights']
           },
           {
-            key: 'mot-webgl', name: 'Flagship 3D / WebGL World', usd: 749, bdt: 89900, turnaround: '10–16 DAYS DELIVERY', featured: false,
-            summary: 'Interactive Three.js 3D product experience paired with a full commercial launch campaign.',
+            key: 'mot-webgl', name: 'Flagship 3D / WebGL World', usd: 799, bdt: 95900, turnaround: '10–16 DAYS DELIVERY', featured: false,
+            summary: 'Interactive Three.js 3D product experience paired with a full commercial launch film.',
             features: ['Custom Three.js / WebGL interactive showcase', 'Photorealistic 3D product models & lighting', 'Flagship launch film + 5 social ad cuts', '60fps desktop & mobile optimization', 'Full source code & 3D asset delivery']
+          }
+        ],
+        branding: [
+          {
+            key: 'brd-kit', name: 'Brand Identity & Ad Kit', usd: 129, bdt: 15500, turnaround: '3–5 DAYS DELIVERY', featured: false,
+            summary: 'Look unmistakable online with a sharp logo suite, visual guidelines, and promo creatives.',
+            features: ['Primary logo, icon mark & dark/light variants', 'Typography, color palette & mini brand guide', '5 social banners, posters & ad creatives', 'Social profile & cover templates', 'Vector SVG, PNG & editable Figma/PSD files']
+          },
+          {
+            key: 'brd-deck', name: 'Pitch Deck & Sales Copy', usd: 299, bdt: 35900, turnaround: '4–7 DAYS DELIVERY', featured: true,
+            summary: 'Win investors and close enterprise clients with a persuasive pitch deck, website copy & email sequence.',
+            features: ['12–15 slide custom investor/sales pitch deck', 'Full conversion copywriting for landing page', '5-email cold outreach or nurture sequence', 'Clean custom charts, mockups & typography', 'Editable Figma, PowerPoint & PDF delivery']
+          },
+          {
+            key: 'brd-full', name: 'Complete Brand & Launch Kit', usd: 599, bdt: 71900, turnaround: '7–12 DAYS DELIVERY', featured: false,
+            summary: 'Full rebrand from zero to market authority: identity book, copywriting, pitch deck & launch site.',
+            features: ['Full executive brand book & design system', 'Website + ad + email conversion copywriting', 'Investor pitch deck + client proposal templates', '10 commercial campaign visuals & motion loops', 'Ready-to-deploy brand landing page']
           }
         ],
         security: [
