@@ -124,11 +124,7 @@
     }
 
     .ambient-glow::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      opacity: 0.032;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      display: none;
     }
 
     /* Main Content Layer */
@@ -152,11 +148,9 @@
       right: 0;
       height: var(--nav-h);
       z-index: 100;
-      background: rgba(9, 11, 16, 0.58);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      transition: top 0.42s var(--ease), max-width 0.42s var(--ease), border-radius 0.42s var(--ease), background 0.42s ease, box-shadow 0.42s ease, border-color 0.42s ease;
+      background: rgba(9, 11, 16, 0.88);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      transition: top 0.35s var(--ease), max-width 0.35s var(--ease), border-radius 0.35s var(--ease), background 0.35s ease, box-shadow 0.35s ease;
     }
 
     .navbar.scrolled {
@@ -165,8 +159,8 @@
       margin: 0 auto;
       height: 58px;
       border-radius: 999px;
-      background: rgba(12, 15, 24, 0.84);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(12, 15, 24, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       box-shadow: 0 20px 50px -16px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
@@ -605,15 +599,13 @@
     .card {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(180deg, rgba(18, 22, 34, 0.84) 0%, rgba(11, 14, 22, 0.88) 100%);
+      background: linear-gradient(180deg, rgba(18, 22, 34, 0.93) 0%, rgba(11, 14, 22, 0.96) 100%);
       border: 1px solid rgba(255, 255, 255, 0.085);
       border-radius: var(--radius-lg);
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.10),
-        0 20px 54px -22px rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      transition: border-color 0.28s ease, transform 0.28s var(--ease), box-shadow 0.28s ease;
+        0 18px 46px -22px rgba(0, 0, 0, 0.72);
+      transition: border-color 0.25s ease, transform 0.25s var(--ease), box-shadow 0.25s ease;
     }
 
     .card::before {
@@ -1976,22 +1968,18 @@
       cursor: pointer;
     }
 
-    /* Keynote Blurred-Unveil Scroll Choreography */
+    /* GPU-Composited 60fps Scroll Reveal (Zero Blur Raster Stalls) */
     .reveal {
       opacity: 0;
-      transform: translateY(28px) scale(0.985);
-      filter: blur(6px);
+      transform: translate3d(0, 22px, 0) scale(0.988);
       transition:
-        opacity 0.78s var(--ease),
-        transform 0.82s var(--ease),
-        filter 0.78s var(--ease);
-      will-change: opacity, transform, filter;
+        opacity 0.62s var(--ease),
+        transform 0.66s var(--ease);
     }
 
     .reveal.visible {
       opacity: 1;
-      transform: translateY(0) scale(1);
-      filter: blur(0);
+      transform: translate3d(0, 0, 0) scale(1);
     }
 
     .value-grid.reveal.visible .card:nth-child(1),
@@ -2725,7 +2713,7 @@
             alpha: true,
             powerPreference: 'high-performance'
           });
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
           renderer.setSize(window.innerWidth, window.innerHeight);
 
           const scene = new THREE.Scene();
@@ -2796,7 +2784,7 @@
             }
           `;
 
-          const coreGeo = new THREE.SphereGeometry(2.02, 96, 96);
+          const coreGeo = new THREE.SphereGeometry(2.02, 48, 48);
           const coreMat = new THREE.ShaderMaterial({
             uniforms: { uTime: { value: 0 } },
             vertexShader: vertexShader,
@@ -2818,7 +2806,7 @@
           group.add(cageMesh);
 
           /* Two Luminous Champagne-Gold & Sapphire Orbital Halos */
-          const ring1Geo = new THREE.TorusGeometry(2.62, 0.0085, 16, 160);
+          const ring1Geo = new THREE.TorusGeometry(2.62, 0.0085, 10, 96);
           const ring1Mat = new THREE.MeshBasicMaterial({
             color: 0xfde68a,
             transparent: true,
@@ -2828,7 +2816,7 @@
           ring1.rotation.set(Math.PI * 0.38, Math.PI * 0.14, 0);
           group.add(ring1);
 
-          const ring2Geo = new THREE.TorusGeometry(2.94, 0.0065, 16, 160);
+          const ring2Geo = new THREE.TorusGeometry(2.94, 0.0065, 10, 96);
           const ring2Mat = new THREE.MeshBasicMaterial({
             color: 0x60a5fa,
             transparent: true,
@@ -2877,77 +2865,95 @@
           }, { passive: true });
 
           const navbarEl = document.querySelector('.navbar');
+          const progressBarEl = document.getElementById('scroll-progress');
+          const heroParEl = document.getElementById('hero-parallax');
+          const heroWmEl = document.getElementById('hero-watermark');
           const navSectionIds = ['solution', 'workflow', 'services', 'pricing', 'contact'];
           const navAnchorMap = {};
+          let sectionOffsets = [];
+          let cachedDocH = 1;
+          let scrollDirty = true;
+          let lastActiveNav = '';
+
           navSectionIds.forEach((id) => {
             const a = document.querySelector('.nav-links a[href="#' + id + '"]');
             if (a) navAnchorMap[id] = a;
           });
 
-          function updateScrollChoreography() {
+          function measureLayout() {
+            cachedDocH = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+            sectionOffsets = navSectionIds.map((id) => {
+              const sec = document.getElementById(id);
+              return { id: id, top: sec ? sec.offsetTop : 999999 };
+            });
+          }
+
+          function applyScrollChoreography() {
             const sy = window.scrollY || 0;
-            const docH = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-            scrollNorm = Math.min(Math.max(sy / docH, 0), 1);
+            scrollNorm = Math.min(Math.max(sy / cachedDocH, 0), 1);
             scrollVel = Math.max(-40, Math.min(40, sy - lastScrollY));
             lastScrollY = sy;
 
             const heroSpan = Math.max(window.innerHeight * 0.9, 500);
             const heroProg = Math.min(Math.max(sy / heroSpan, 0), 1);
-            const opacity = 0.96 - heroProg * 0.62; // 0.96 -> 0.34 serene presence
-            canvas.style.opacity = opacity.toFixed(3);
+            canvas.style.opacity = (0.96 - heroProg * 0.62).toFixed(3);
 
-            /* Dramatic Hero Scroll-Depth Parallax */
-            const heroPar = document.getElementById('hero-parallax');
-            if (heroPar) {
-              heroPar.style.transform = 'translate3d(0,' + (-heroProg * 48).toFixed(1) + 'px,0) scale(' + (1 - heroProg * 0.06).toFixed(4) + ')';
-              heroPar.style.opacity = (1 - heroProg * 0.72).toFixed(3);
+            if (heroParEl && heroProg <= 1.02) {
+              heroParEl.style.transform = 'translate3d(0,' + (-heroProg * 44).toFixed(1) + 'px,0) scale(' + (1 - heroProg * 0.05).toFixed(4) + ')';
+              heroParEl.style.opacity = (1 - heroProg * 0.72).toFixed(3);
             }
-            const heroWm = document.getElementById('hero-watermark');
-            if (heroWm) {
-              heroWm.style.transform = 'translate(-50%, calc(-56% + ' + (heroProg * 70).toFixed(1) + 'px)) scale(' + (1 + heroProg * 0.08).toFixed(4) + ')';
+            if (heroWmEl && heroProg <= 1.02) {
+              heroWmEl.style.transform = 'translate3d(-50%, calc(-56% + ' + (heroProg * 64).toFixed(1) + 'px), 0)';
             }
 
-            const bar = document.getElementById('scroll-progress');
-            if (bar) bar.style.width = (scrollNorm * 100).toFixed(2) + '%';
-
+            if (progressBarEl) progressBarEl.style.width = (scrollNorm * 100).toFixed(2) + '%';
             if (navbarEl) navbarEl.classList.toggle('scrolled', sy > 48);
 
-            /* Active Nav Section Spy */
             let currentId = '';
             const probeY = sy + window.innerHeight * 0.35;
-            navSectionIds.forEach((id) => {
-              const sec = document.getElementById(id);
-              if (sec && sec.offsetTop <= probeY) currentId = id;
-            });
-            navSectionIds.forEach((id) => {
-              if (navAnchorMap[id]) navAnchorMap[id].classList.toggle('active', id === currentId);
-            });
+            for (let i = 0; i < sectionOffsets.length; i++) {
+              if (sectionOffsets[i].top <= probeY) currentId = sectionOffsets[i].id;
+            }
+            if (currentId !== lastActiveNav) {
+              lastActiveNav = currentId;
+              navSectionIds.forEach((id) => {
+                if (navAnchorMap[id]) navAnchorMap[id].classList.toggle('active', id === currentId);
+              });
+            }
           }
 
-          /* Linear-Style Cursor Spotlight on Glass Cards */
+          /* Linear-Style Cursor Spotlight on Glass Cards (Throttled to Pointer Move) */
           document.addEventListener('pointermove', (e) => {
             const card = e.target && e.target.closest ? e.target.closest('.card') : null;
             if (!card) return;
             const rect = card.getBoundingClientRect();
-            card.style.setProperty('--mx', (e.clientX - rect.left).toFixed(1) + 'px');
-            card.style.setProperty('--my', (e.clientY - rect.top).toFixed(1) + 'px');
+            card.style.setProperty('--mx', (e.clientX - rect.left).toFixed(0) + 'px');
+            card.style.setProperty('--my', (e.clientY - rect.top).toFixed(0) + 'px');
           }, { passive: true });
 
-          window.addEventListener('scroll', updateScrollChoreography, { passive: true });
-          updateScrollChoreography();
-
+          window.addEventListener('scroll', () => { scrollDirty = true; }, { passive: true });
           window.addEventListener('resize', () => {
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
+            measureLayout();
+            scrollDirty = true;
           });
+          setTimeout(measureLayout, 300);
+          measureLayout();
+          applyScrollChoreography();
 
           const clock = new THREE.Clock();
-          function animate() {
+          function animate(now) {
             requestAnimationFrame(animate);
+            if (window.__wsLenis) window.__wsLenis.raf(now);
+            if (scrollDirty) {
+              applyScrollChoreography();
+              scrollDirty = false;
+            }
             const t = clock.getElapsedTime();
-            scrollVel *= 0.9;
-            coreMat.uniforms.uTime.value = t + scrollNorm * 2.2;
+            scrollVel *= 0.88;
+            coreMat.uniforms.uTime.value = t + scrollNorm * 2.0;
 
             targetRotY += (mouseX * 0.24 - targetRotY) * 0.04;
             targetRotX += (mouseY * 0.16 - targetRotX) * 0.04;
@@ -3957,23 +3963,22 @@
         setTimeout(() => appendChat('bot', getConciergeReply(q)), 240);
       });
 
-      /* ================= 11. BUTTER-SMOOTH LENIS SCROLL & REVEALS ================= */
+      /* ================= 11. BUTTER-SMOOTH LENIS SCROLL (UNIFIED rAF) ================= */
       if (typeof window.Lenis !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         try {
           const lenis = new window.Lenis({
-            duration: 1.15,
+            duration: 0.95,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
             smoothWheel: true,
-            wheelMultiplier: 0.95,
-            touchMultiplier: 1.4
+            wheelMultiplier: 1.0,
+            touchMultiplier: 1.3
           });
-          function rafLenis(time) {
-            lenis.raf(time);
-            requestAnimationFrame(rafLenis);
+          window.__wsLenis = lenis;
+          /* Fallback rAF only if WebGL is unavailable */
+          if (typeof window.THREE === 'undefined') {
+            (function rafOnly(t) { lenis.raf(t); requestAnimationFrame(rafOnly); })(0);
           }
-          requestAnimationFrame(rafLenis);
 
-          /* Smooth anchor clicks via Lenis */
           document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
             anchor.addEventListener('click', (e) => {
               const targetId = anchor.getAttribute('href');
@@ -3981,7 +3986,7 @@
               const targetEl = document.querySelector(targetId);
               if (targetEl) {
                 e.preventDefault();
-                lenis.scrollTo(targetEl, { offset: -72, duration: 1.15 });
+                lenis.scrollTo(targetEl, { offset: -72, duration: 0.95 });
               }
             });
           });
