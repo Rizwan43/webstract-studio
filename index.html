@@ -29,8 +29,8 @@
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       --radius-sm: 10px;
-      --radius-md: 16px;
-      --radius-lg: 22px;
+      --radius-md: 24px;
+      --radius-lg: 28px;
       --max-w: 1220px;
     }
 
@@ -437,18 +437,36 @@
 
     /* Glass Cards */
     .glass-card {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
       background: var(--bg-card);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-md);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-      transition: transform 0.28s var(--ease-out), border-color 0.28s var(--ease-out), background 0.28s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.28s var(--ease-out), border-color 0.28s var(--ease-out), background 0.28s ease, box-shadow 0.28s ease;
+      animation: glassBorderBreath 7.5s ease-in-out infinite alternate;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(118deg, transparent 26%, rgba(56, 189, 248, 0.055) 47%, rgba(129, 140, 248, 0.045) 54%, transparent 74%);
+      background-size: 220% 220%;
+      animation: liquidSheenDrift 12s ease-in-out infinite alternate;
+      opacity: 0.85;
     }
 
     .glass-card:hover {
-      border-color: var(--border-strong);
+      border-color: rgba(56, 189, 248, 0.28);
       background: var(--bg-card-hover);
+      box-shadow: 0 18px 42px -24px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.1);
       transform: translateY(-2px);
     }
 
@@ -730,6 +748,7 @@
     }
 
     .wf-tabs {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
@@ -737,9 +756,12 @@
     }
 
     .wf-tab {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
       text-align: left;
       padding: 13px 15px;
-      border-radius: 12px;
+      border-radius: 14px;
       background: rgba(255, 255, 255, 0.025);
       border: 1px solid var(--border-hairline);
       cursor: pointer;
@@ -759,6 +781,12 @@
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.14));
       border-color: rgba(56, 189, 248, 0.55);
       box-shadow: 0 12px 28px -14px rgba(56, 189, 248, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .wf-tabs.has-gliding-pill .wf-tab.active {
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
     }
 
     .wf-tab-title {
@@ -1346,12 +1374,16 @@
     }
 
     .filter-tabs {
+      position: relative;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
     .filter-tab {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
       padding: 8px 14px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.03);
@@ -1360,7 +1392,7 @@
       font-weight: 600;
       color: var(--text-secondary);
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: color 0.22s ease, border-color 0.22s ease, background 0.22s ease;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -1376,6 +1408,11 @@
       background: rgba(56, 189, 248, 0.14);
       border-color: rgba(56, 189, 248, 0.45);
       color: var(--text-primary);
+    }
+
+    .filter-tabs.has-gliding-pill .filter-tab.active {
+      background: transparent;
+      border-color: transparent;
     }
 
     .filter-count {
@@ -2492,9 +2529,293 @@
       .ai-fab { right: 16px; bottom: 16px; }
       .ai-widget { right: 16px; bottom: 76px; }
     }
+
+    /* =========================================================
+       FLUID DESIGN & TACTILE MOTION UPGRADES
+       ========================================================= */
+
+    /* 1. Top Liquid Scroll-Progress Ribbon */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2.5px;
+      z-index: 250;
+      pointer-events: none;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, #38bdf8 0%, #818cf8 52%, #10b981 100%);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.72), 0 0 24px rgba(129, 140, 248, 0.35);
+      will-change: transform;
+    }
+
+    /* 2. Liquid Morphing Ambient Aurora Layer */
+    .fluid-aurora {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.16;
+    }
+
+    .aurora-blob {
+      position: absolute;
+      border-radius: 44% 56% 62% 38% / 48% 38% 62% 52%;
+      filter: blur(76px);
+      will-change: transform, border-radius;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .aurora-cyan {
+      width: min(44vw, 560px);
+      height: min(44vw, 560px);
+      top: -10%;
+      left: -8%;
+      background: radial-gradient(circle at 38% 38%, rgba(56, 189, 248, 0.9), rgba(56, 189, 248, 0.18) 62%, transparent 78%);
+      animation: auroraDriftCyan 22s ease-in-out infinite alternate;
+    }
+
+    .aurora-indigo {
+      width: min(46vw, 600px);
+      height: min(46vw, 600px);
+      top: 24%;
+      right: -12%;
+      background: radial-gradient(circle at 45% 45%, rgba(129, 140, 248, 0.88), rgba(99, 102, 241, 0.16) 62%, transparent 78%);
+      animation: auroraDriftIndigo 26s ease-in-out infinite alternate;
+    }
+
+    .aurora-emerald {
+      width: min(40vw, 500px);
+      height: min(40vw, 500px);
+      bottom: -14%;
+      left: 26%;
+      background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.82), rgba(16, 185, 129, 0.14) 60%, transparent 76%);
+      animation: auroraDriftEmerald 24s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraDriftCyan {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+        border-radius: 44% 56% 62% 38% / 48% 38% 62% 52%;
+      }
+      50% {
+        transform: translate3d(8vw, 6vh, 0) scale(1.08) rotate(14deg);
+        border-radius: 58% 42% 46% 54% / 38% 58% 42% 62%;
+      }
+      100% {
+        transform: translate3d(14vw, 12vh, 0) scale(0.96) rotate(-10deg);
+        border-radius: 38% 62% 54% 46% / 60% 42% 58% 40%;
+      }
+    }
+
+    @keyframes auroraDriftIndigo {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+        border-radius: 54% 46% 38% 62% / 44% 56% 44% 56%;
+      }
+      50% {
+        transform: translate3d(-9vw, 8vh, 0) scale(1.1) rotate(-16deg);
+        border-radius: 40% 60% 58% 42% / 56% 40% 60% 44%;
+      }
+      100% {
+        transform: translate3d(-14vw, -6vh, 0) scale(0.94) rotate(12deg);
+        border-radius: 62% 38% 44% 56% / 42% 58% 42% 58%;
+      }
+    }
+
+    @keyframes auroraDriftEmerald {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+        border-radius: 48% 52% 42% 58% / 56% 44% 56% 44%;
+      }
+      50% {
+        transform: translate3d(-7vw, -7vh, 0) scale(1.09) rotate(18deg);
+        border-radius: 60% 40% 56% 44% / 40% 60% 40% 60%;
+      }
+      100% {
+        transform: translate3d(9vw, -11vh, 0) scale(0.97) rotate(-12deg);
+        border-radius: 42% 58% 48% 52% / 58% 42% 52% 48%;
+      }
+    }
+
+    /* 3. Spring-Lerped Cursor Ambient Aura */
+    .cursor-aura {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 360px;
+      height: 360px;
+      margin-left: -180px;
+      margin-top: -180px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, rgba(129, 140, 248, 0.085) 38%, rgba(16, 185, 129, 0.03) 62%, transparent 74%);
+      mix-blend-mode: screen;
+      will-change: transform, opacity;
+      transition: opacity 0.35s ease;
+    }
+
+    /* 4. Magnetic Pull Physics */
+    .is-magnet-ready {
+      will-change: transform;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s var(--ease-out), border-color 0.25s ease, background 0.25s ease, filter 0.25s ease;
+    }
+
+    .is-magnet-active {
+      transition: transform 0.06s linear, box-shadow 0.25s var(--ease-out), border-color 0.22s ease, background 0.22s ease, filter 0.22s ease;
+    }
+
+    /* 5. Tactile Radial Click Ripples */
+    .btn,
+    .roi-mode-btn,
+    .roi-scope-btn,
+    .pkg-option,
+    .pay-method-btn,
+    .ai-chip {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ai-fab,
+    .wf-node {
+      overflow: hidden;
+    }
+
+    .tactile-ripple {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: scale(0);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.42) 0%, rgba(56, 189, 248, 0.24) 45%, rgba(129, 140, 248, 0.08) 72%, transparent 100%);
+      animation: tactileRipple 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      z-index: 0;
+    }
+
+    @keyframes tactileRipple {
+      0% {
+        transform: scale(0);
+        opacity: 0.6;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 0;
+      }
+    }
+
+    /* 6. Fluid Gliding Glass Indicator Pill */
+    .gliding-pill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1), height 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      will-change: transform, width, height;
+    }
+
+    .gliding-pill-filter {
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.2));
+      border: 1px solid rgba(56, 189, 248, 0.52);
+      box-shadow: 0 8px 22px -10px rgba(56, 189, 248, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .gliding-pill-wf {
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.56);
+      box-shadow: 0 14px 30px -14px rgba(56, 189, 248, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* 7. Staggered Fluid Spring Scroll-Reveals & Breathing Glass Borders */
+    .fluid-reveal {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0) scale(0.985);
+      transition:
+        opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+        border-color 0.28s var(--ease-out),
+        background 0.28s ease,
+        box-shadow 0.28s ease;
+    }
+
+    .fluid-reveal.is-revealed {
+      opacity: 1;
+      transform: none;
+    }
+
+    .workflow-sim-shell,
+    .roi-comparator,
+    .compare-card.unified {
+      animation: glassBorderBreath 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes glassBorderBreath {
+      0% {
+        border-color: rgba(255, 255, 255, 0.085);
+      }
+      100% {
+        border-color: rgba(56, 189, 248, 0.26);
+      }
+    }
+
+    @keyframes liquidSheenDrift {
+      0% {
+        background-position: 0% 25%;
+      }
+      100% {
+        background-position: 100% 75%;
+      }
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .cursor-aura {
+        display: none !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-blob,
+      .glass-card,
+      .glass-card::before,
+      .workflow-sim-shell,
+      .roi-comparator,
+      .compare-card.unified {
+        animation: none !important;
+      }
+      .cursor-aura,
+      .tactile-ripple {
+        display: none !important;
+      }
+      .fluid-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .gliding-pill {
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body id="top">
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+  <div id="fluidAurora" class="fluid-aurora" aria-hidden="true">
+    <span class="aurora-blob aurora-cyan"></span>
+    <span class="aurora-blob aurora-indigo"></span>
+    <span class="aurora-blob aurora-emerald"></span>
+  </div>
+  <div id="cursorAura" class="cursor-aura" aria-hidden="true"></div>
   <div class="ambient-grid" aria-hidden="true"></div>
 
   <!-- Sticky Navigation -->
@@ -2688,6 +3009,7 @@
         </div>
 
         <div class="wf-tabs" id="wfScenarioTabs" role="tablist" aria-label="Business workflow scenarios">
+          <span class="gliding-pill gliding-pill-wf" id="wfGlidingPill" aria-hidden="true"></span>
           <button type="button" class="wf-tab active" role="tab" aria-selected="true" data-scenario="complete">
             <span class="wf-tab-title">🚀 Complete Business Solution</span>
             <span class="wf-tab-sub">Strategy → Brand &amp; UI → Web/App → AI → Growth</span>
@@ -2968,6 +3290,7 @@
 
       <div class="directory-controls" style="margin-top:28px;">
         <div class="filter-tabs" id="divisionTabs" role="tablist" aria-label="Filter services by division">
+          <span class="gliding-pill gliding-pill-filter" id="divisionGlidingPill" aria-hidden="true"></span>
           <button type="button" class="filter-tab active" data-division="All">All <span class="filter-count">(30)</span></button>
           <button type="button" class="filter-tab" data-division="Engineering">Engineering <span class="filter-count">(5)</span></button>
           <button type="button" class="filter-tab" data-division="Architecture & Cloud">Architecture &amp; Cloud <span class="filter-count">(4)</span></button>
@@ -3931,8 +4254,9 @@
           return;
         }
 
-        servicesGrid.innerHTML = filtered.map((s) => `
-          <article class="glass-card service-card">
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        servicesGrid.innerHTML = filtered.map((s, idx) => `
+          <article class="glass-card service-card fluid-reveal${reduced ? " is-revealed" : ""}" style="--reveal-delay:${(idx % 6) * 45}ms;">
             <div class="service-card-top">
               <span class="service-div-tag ${s.tone}">${escapeHtml(s.division)}</span>
               <span class="service-num">#${s.id}</span>
@@ -3945,6 +4269,14 @@
             </a>
           </article>
         `).join("");
+
+        if (!reduced) {
+          requestAnimationFrame(() => {
+            servicesGrid.querySelectorAll(".service-card.fluid-reveal").forEach((card) => {
+              card.classList.add("is-revealed");
+            });
+          });
+        }
       }
 
       divisionTabs.forEach((tab) => {
@@ -3953,6 +4285,7 @@
           tab.classList.add("active");
           activeDivision = tab.dataset.division;
           renderServices();
+          if (typeof window.__syncGlidingPills === "function") window.__syncGlidingPills();
         });
       });
 
@@ -3966,6 +4299,7 @@
         activeDivision = division;
         serviceSearch.value = "";
         renderServices();
+        if (typeof window.__syncGlidingPills === "function") window.__syncGlidingPills();
       };
 
       // =========================================================
@@ -4983,6 +5317,7 @@
             wfState.scenarioKey = tab.dataset.scenario;
             wfState.nodeIndex = 0;
             renderWorkflowNodes();
+            if (typeof window.__syncGlidingPills === "function") window.__syncGlidingPills();
           });
         });
 
@@ -5227,6 +5562,265 @@
 
       initCountUpMetrics();
       initPerspectiveTilt();
+
+      // =========================================================
+      // 9. FLUID DESIGN & TACTILE MOTION ENGINE
+      // =========================================================
+      function initScrollProgress() {
+        const bar = document.getElementById("scrollProgress");
+        if (!bar) return;
+        let ticking = false;
+
+        function update() {
+          ticking = false;
+          const doc = document.documentElement;
+          const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 1);
+          const ratio = Math.min(Math.max((window.scrollY || doc.scrollTop || 0) / maxScroll, 0), 1);
+          bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
+
+        function onScroll() {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+          }
+        }
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll, { passive: true });
+        update();
+      }
+
+      function initCursorAura() {
+        const aura = document.getElementById("cursorAura");
+        if (!aura) return;
+        const finePointer = window.matchMedia("(pointer: fine)").matches;
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!finePointer || reduced) return;
+
+        let targetX = window.innerWidth * 0.5;
+        let targetY = window.innerHeight * 0.35;
+        let curX = targetX;
+        let curY = targetY;
+        let hasMoved = false;
+        let rafId = null;
+
+        function tick() {
+          const dx = targetX - curX;
+          const dy = targetY - curY;
+          curX += dx * 0.12;
+          curY += dy * 0.12;
+          aura.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0)`;
+          if (Math.abs(dx) > 0.15 || Math.abs(dy) > 0.15) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            rafId = null;
+          }
+        }
+
+        document.addEventListener("pointermove", (e) => {
+          targetX = e.clientX;
+          targetY = e.clientY;
+          if (!hasMoved) {
+            hasMoved = true;
+            curX = targetX;
+            curY = targetY;
+            aura.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0)`;
+          }
+          aura.style.opacity = "1";
+          if (!rafId) rafId = requestAnimationFrame(tick);
+        }, { passive: true });
+
+        document.addEventListener("pointerleave", () => {
+          aura.style.opacity = "0";
+        });
+        window.addEventListener("blur", () => {
+          aura.style.opacity = "0";
+        });
+      }
+
+      function initMagneticButtons() {
+        const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!finePointer || reduced) return;
+
+        const MAGNET_SELECTOR = ".btn-primary, .btn-secondary, .btn-ghost, .btn-emerald, .ai-fab, .chat-fab, .wf-cta-btn, #wfStartBtn, #wfBriefBtn";
+        const buttons = document.querySelectorAll(MAGNET_SELECTOR);
+        const maxOffset = 7;
+
+        buttons.forEach((btn) => {
+          btn.classList.add("is-magnet-ready");
+
+          btn.addEventListener("mousemove", (e) => {
+            const rect = btn.getBoundingClientRect();
+            const relX = (e.clientX - (rect.left + rect.width / 2)) / Math.max(rect.width / 2, 1);
+            const relY = (e.clientY - (rect.top + rect.height / 2)) / Math.max(rect.height / 2, 1);
+            const tx = Math.max(-maxOffset, Math.min(maxOffset, relX * maxOffset));
+            const ty = Math.max(-maxOffset, Math.min(maxOffset, relY * maxOffset));
+            btn.classList.add("is-magnet-active");
+            btn.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
+          });
+
+          btn.addEventListener("mouseleave", () => {
+            btn.classList.remove("is-magnet-active");
+            btn.style.transform = "";
+          });
+        });
+      }
+
+      function initTactileRipples() {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduced) return;
+
+        const RIPPLE_HOST_SELECTOR = "button, .btn, .filter-tab, .wf-tab, .wf-node, .roi-mode-btn, .roi-scope-btn, .pkg-option, .pay-method-btn, .ai-chip, .ai-fab";
+
+        function spawnRipple(host, clientX, clientY) {
+          if (!host || host.disabled) return;
+          const rect = host.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+
+          const size = Math.max(rect.width, rect.height) * 2.15;
+          const x = (typeof clientX === "number" && clientX > 0 ? clientX - rect.left : rect.width / 2) - size / 2;
+          const y = (typeof clientY === "number" && clientY > 0 ? clientY - rect.top : rect.height / 2) - size / 2;
+
+          const ripple = document.createElement("span");
+          ripple.className = "tactile-ripple";
+          ripple.style.width = `${size.toFixed(1)}px`;
+          ripple.style.height = `${size.toFixed(1)}px`;
+          ripple.style.left = `${x.toFixed(1)}px`;
+          ripple.style.top = `${y.toFixed(1)}px`;
+
+          host.appendChild(ripple);
+          ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+          setTimeout(() => {
+            if (ripple.parentNode) ripple.remove();
+          }, 680);
+        }
+
+        document.addEventListener("pointerdown", (e) => {
+          if (e.button !== 0 && e.pointerType === "mouse") return;
+          const host = e.target.closest(RIPPLE_HOST_SELECTOR);
+          if (host) spawnRipple(host, e.clientX, e.clientY);
+        }, { passive: true });
+
+        document.addEventListener("click", (e) => {
+          if (e.detail !== 0) return;
+          const host = e.target.closest(RIPPLE_HOST_SELECTOR);
+          if (host) spawnRipple(host);
+        });
+      }
+
+      function initGlidingPills() {
+        const pairs = [
+          {
+            container: document.getElementById("divisionTabs"),
+            pill: document.getElementById("divisionGlidingPill"),
+            activeSelector: ".filter-tab.active"
+          },
+          {
+            container: document.getElementById("wfScenarioTabs"),
+            pill: document.getElementById("wfGlidingPill"),
+            activeSelector: ".wf-tab.active"
+          }
+        ].filter((p) => p.container && p.pill);
+
+        function positionPair(pair, instant) {
+          const active = pair.container.querySelector(pair.activeSelector);
+          if (!active) {
+            pair.pill.style.opacity = "0";
+            return;
+          }
+
+          pair.container.classList.add("has-gliding-pill");
+          if (instant) pair.pill.style.transition = "none";
+
+          const left = active.offsetLeft;
+          const top = active.offsetTop;
+          const width = active.offsetWidth;
+          const height = active.offsetHeight;
+
+          pair.pill.style.width = `${width}px`;
+          pair.pill.style.height = `${height}px`;
+          pair.pill.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+          pair.pill.style.opacity = "1";
+
+          if (instant) {
+            pair.pill.getBoundingClientRect();
+            pair.pill.style.transition = "";
+          }
+        }
+
+        function syncAll(instant) {
+          pairs.forEach((pair) => positionPair(pair, instant));
+        }
+
+        window.__syncGlidingPills = () => syncAll(false);
+
+        syncAll(true);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => syncAll(true));
+        }
+        window.addEventListener("resize", () => syncAll(false), { passive: true });
+
+        if ("ResizeObserver" in window) {
+          const ro = new ResizeObserver(() => syncAll(true));
+          pairs.forEach((p) => ro.observe(p.container));
+        }
+      }
+
+      function initFluidReveals() {
+        const REVEAL_SELECTOR = [
+          ".section-header",
+          ".compare-card",
+          ".workflow-sim-shell",
+          ".roi-comparator",
+          ".problem-card",
+          ".step-card",
+          ".roi-card",
+          ".pricing-card",
+          ".enterprise-bar",
+          ".estimator-panel",
+          ".gateway-panel",
+          ".contact-info-card",
+          ".contact-form-card"
+        ].join(", ");
+
+        const targets = Array.from(document.querySelectorAll(REVEAL_SELECTOR));
+        if (!targets.length) return;
+
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduced || !("IntersectionObserver" in window)) {
+          targets.forEach((el) => el.classList.add("fluid-reveal", "is-revealed"));
+          return;
+        }
+
+        const parentMap = new Map();
+        targets.forEach((el) => {
+          const parent = el.parentElement || document.body;
+          const count = parentMap.get(parent) || 0;
+          parentMap.set(parent, count + 1);
+          el.classList.add("fluid-reveal");
+          el.style.setProperty("--reveal-delay", `${(count % 6) * 45}ms`);
+        });
+
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: "0px 0px -36px 0px" });
+
+        targets.forEach((el) => obs.observe(el));
+      }
+
+      initScrollProgress();
+      initCursorAura();
+      initMagneticButtons();
+      initTactileRipples();
+      initGlidingPills();
+      initFluidReveals();
 
       function escapeHtml(str) {
         return String(str).replace(/[&<>"']/g, (m) => ({
