@@ -3,127 +3,2858 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AURA AI Booking Concierge — Live Demo | Webstract Studio</title>
+  <title>AURA Medical &amp; Aesthetics — Zurich &amp; Beverly Hills | 24/7 AI Concierge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', sans-serif; background: #070910; color: #F4F6FB; min-height: 100vh; padding: 20px; }
-    .wrap { max-width: 1020px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .card { background: #0D111C; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; }
-    .kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: #60A5FA; letter-spacing: 0.1em; }
-    h1 { font-size: 1.45rem; margin-top: 6px; }
-    .sub { color: #94A3B8; font-size: 0.84rem; margin-top: 6px; line-height: 1.5; }
-    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
-    .slot {
-      padding: 10px 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);
-      background: rgba(255,255,255,0.03); color: #E2E8F0; font-size: 0.78rem; cursor: pointer; text-align: center;
+    :root {
+      --bg: #07070A;
+      --surface: #101015;
+      --surface-elevated: #15151C;
+      --surface-glass: rgba(16, 16, 21, 0.78);
+      --gold: #E8CFA0;
+      --gold-bright: #FDE68A;
+      --gold-dim: rgba(232, 207, 160, 0.14);
+      --gold-border: rgba(232, 207, 160, 0.24);
+      --alabaster: #F5F3EE;
+      --muted: #A39F95;
+      --subtle: #6E6A62;
+      --border: rgba(245, 243, 238, 0.08);
+      --border-strong: rgba(245, 243, 238, 0.14);
+      --emerald: #4ADE80;
+      --emerald-dim: rgba(74, 222, 128, 0.12);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
     }
-    .slot.active { border-color: #FDE68A; background: rgba(253,230,138,0.14); color: #FDE68A; font-weight: 600; }
-    input, select {
-      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12);
-      background: #070910; color: #F4F6FB; font-size: 0.84rem; margin-top: 8px;
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    .btn {
-      margin-top: 14px; padding: 11px 16px; border-radius: 10px; border: none;
-      background: #FDE68A; color: #070910; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--alabaster);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
-    .chat-box { flex: 1; min-height: 250px; max-height: 310px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin: 12px 0; padding-right: 4px; }
-    .msg { padding: 10px 13px; border-radius: 12px; font-size: 0.82rem; line-height: 1.45; max-width: 88%; }
-    .msg.bot { background: rgba(96,165,250,0.12); border: 1px solid rgba(96,165,250,0.22); align-self: flex-start; }
-    .msg.usr { background: rgba(253,230,138,0.14); border: 1px solid rgba(253,230,138,0.26); align-self: flex-end; color: #FDE68A; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .chip { padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #CBD5E1; font-size: 0.72rem; cursor: pointer; }
-    .chip:hover { border-color: #60A5FA; color: #60A5FA; }
-    .chat-form { display: flex; gap: 8px; }
-    .confirm { display: none; margin-top: 12px; padding: 12px; border-radius: 10px; background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.3); color: #34D399; font-size: 0.8rem; }
-    @media (max-width: 760px) { .wrap { grid-template-columns: 1fr; } }
+
+    body {
+      background: var(--bg);
+      color: var(--alabaster);
+      overflow-x: hidden;
+      line-height: 1.55;
+    }
+
+    ::selection {
+      background: rgba(232, 207, 160, 0.28);
+      color: var(--alabaster);
+    }
+
+    /* Subtle ambient grain overlay */
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.025;
+      background-image: radial-gradient(rgba(232, 207, 160, 0.6) 0.5px, transparent 0.5px);
+      background-size: 3px 3px;
+    }
+
+    /* Navigation */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: 18px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(180deg, rgba(7, 7, 10, 0.88) 0%, rgba(7, 7, 10, 0.45) 65%, transparent 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(232, 207, 160, 0.07);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .nav.scrolled {
+      background: rgba(7, 7, 10, 0.92);
+      border-bottom-color: rgba(232, 207, 160, 0.14);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--alabaster);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-border);
+      background: radial-gradient(circle at 30% 30%, rgba(232, 207, 160, 0.18), rgba(16, 16, 21, 0.9));
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      font-weight: 500;
+      color: var(--alabaster);
+    }
+
+    .brand-loc {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      opacity: 0.85;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--alabaster);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(16, 16, 21, 0.72);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      color: var(--alabaster);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55); }
+      70% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    }
+
+    .btn-nav {
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #09090D;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--gold-bright);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(232, 207, 160, 0.22);
+    }
+
+    /* Full-bleed Editorial Architectural Hero */
+    .hero {
+      position: relative;
+      min-height: 96vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 130px 36px 72px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      transform: scale(1.04);
+      animation: heroBreath 24s ease-in-out infinite alternate;
+      filter: contrast(1.04) brightness(0.84);
+    }
+
+    @keyframes heroBreath {
+      from { transform: scale(1.03); }
+      to { transform: scale(1.09); }
+    }
+
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 76% 32%, rgba(7, 7, 10, 0.08) 0%, rgba(7, 7, 10, 0.62) 65%, rgba(7, 7, 10, 0.92) 100%),
+        linear-gradient(180deg, rgba(7, 7, 10, 0.65) 0%, rgba(7, 7, 10, 0.18) 38%, rgba(7, 7, 10, 0.82) 78%, #07070A 100%),
+        linear-gradient(90deg, rgba(7, 7, 10, 0.86) 0%, rgba(7, 7, 10, 0.48) 46%, rgba(7, 7, 10, 0.12) 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: end;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 22px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(7, 7, 10, 0.56);
+      border: 1px solid var(--gold-border);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(3.4rem, 6.6vw, 5.9rem);
+      line-height: 0.96;
+      letter-spacing: -0.015em;
+      color: var(--alabaster);
+      text-shadow: 0 12px 48px rgba(0, 0, 0, 0.55);
+      margin-bottom: 24px;
+    }
+
+    .hero-title span {
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-desc {
+      max-width: 540px;
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(245, 243, 238, 0.82);
+      line-height: 1.68;
+      margin-bottom: 34px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 38px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+      color: #09090D;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.015em;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 14px 36px rgba(232, 207, 160, 0.22);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 44px rgba(253, 230, 138, 0.3);
+      filter: brightness(1.04);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 24px;
+      border-radius: 999px;
+      background: rgba(16, 16, 21, 0.62);
+      color: var(--alabaster);
+      font-size: 0.86rem;
+      font-weight: 500;
+      border: 1px solid rgba(245, 243, 238, 0.18);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(232, 207, 160, 0.08);
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      padding: 14px 22px;
+      border-radius: 14px;
+      background: rgba(16, 16, 21, 0.72);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(16px);
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--alabaster);
+      letter-spacing: 0.01em;
+    }
+
+    .trust-item strong {
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .trust-sep {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--subtle);
+    }
+
+    /* Hero Architectural Telemetry Card */
+    .hero-card {
+      justify-self: end;
+      width: 100%;
+      max-width: 360px;
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      background: rgba(16, 16, 21, 0.76);
+      border: 1px solid var(--gold-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .mono-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-card-metric {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .metric-box {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(7, 7, 10, 0.52);
+      border: 1px solid var(--border);
+    }
+
+    .metric-val {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      line-height: 1.05;
+      color: var(--alabaster);
+    }
+
+    .metric-cap {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .next-slot-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(232, 207, 160, 0.08);
+      border: 1px solid rgba(232, 207, 160, 0.2);
+      font-size: 0.76rem;
+    }
+
+    .next-slot-bar span {
+      color: var(--muted);
+    }
+
+    .next-slot-bar strong {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--gold-bright);
+    }
+
+    /* Section Container */
+    .section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 96px 36px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 44px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(2.2rem, 3.8vw, 3.25rem);
+      line-height: 1.05;
+      color: var(--alabaster);
+      margin-top: 10px;
+    }
+
+    .section-sub {
+      max-width: 420px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* Treatment Menu & Suite Showcase */
+    .treatment-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .treatment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .treatment-card {
+      position: relative;
+      text-align: left;
+      width: 100%;
+      padding: 22px 24px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      color: var(--alabaster);
+    }
+
+    .treatment-card:hover {
+      background: var(--surface-elevated);
+      border-color: rgba(232, 207, 160, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .treatment-card.active {
+      background: linear-gradient(135deg, rgba(232, 207, 160, 0.11) 0%, rgba(16, 16, 21, 0.96) 65%);
+      border-color: var(--gold);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(253, 230, 138, 0.16);
+    }
+
+    .treatment-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .treatment-cat {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .treatment-dur {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .treatment-name {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 400;
+      letter-spacing: 0.005em;
+      color: var(--alabaster);
+      margin-bottom: 6px;
+    }
+
+    .treatment-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 440px;
+    }
+
+    .treatment-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .treatment-price {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--gold-bright);
+    }
+
+    .select-indicator {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      color: transparent;
+      transition: all 0.2s ease;
+    }
+
+    .treatment-card.active .select-indicator {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #09090D;
+    }
+
+    /* Architectural Suite Card + Specialist Selector */
+    .suite-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .suite-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+    }
+
+    .suite-img-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    .suite-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .suite-card:hover .suite-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .suite-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 7, 10, 0.1) 0%, rgba(7, 7, 10, 0.35) 55%, rgba(16, 16, 21, 0.96) 100%);
+    }
+
+    .suite-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(7, 7, 10, 0.72);
+      border: 1px solid var(--gold-border);
+      backdrop-filter: blur(10px);
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .suite-body {
+      padding: 20px 24px 24px;
+      margin-top: -18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .suite-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.55rem;
+      color: var(--alabaster);
+      margin-bottom: 6px;
+    }
+
+    .suite-caption {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .suite-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .spec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--alabaster);
+    }
+
+    /* Specialist Doctor Selector */
+    .specialist-panel {
+      padding: 22px 24px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .specialist-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .specialist-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .doctor-card {
+      text-align: left;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 7, 10, 0.55);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      color: var(--alabaster);
+    }
+
+    .doctor-card:hover {
+      border-color: rgba(232, 207, 160, 0.3);
+      background: rgba(232, 207, 160, 0.05);
+    }
+
+    .doctor-card.active {
+      border-color: var(--gold);
+      background: rgba(232, 207, 160, 0.1);
+      box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.18);
+    }
+
+    .doctor-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .doctor-monogram {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(232, 207, 160, 0.22), rgba(16, 16, 21, 0.9));
+      border: 1px solid var(--gold-border);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--gold-bright);
+    }
+
+    .doctor-status {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--emerald);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .doctor-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--alabaster);
+      margin-bottom: 3px;
+    }
+
+    .doctor-role {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Live Reservation Engine + 24/7 AI Concierge Studio */
+    .studio-section {
+      padding-top: 24px;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(232, 207, 160, 0.45), transparent);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .panel-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 2rem;
+      line-height: 1.08;
+      color: var(--alabaster);
+      margin-top: 6px;
+    }
+
+    /* Location Switcher */
+    .loc-switch {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: #09090D;
+      border: 1px solid var(--border);
+    }
+
+    .loc-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .loc-btn.active {
+      background: var(--gold-dim);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-border);
+    }
+
+    /* Active Selection Summary Strip */
+    .selection-bar {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 7, 10, 0.65);
+      border: 1px solid var(--gold-border);
+      margin-bottom: 24px;
+    }
+
+    .sel-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .sel-value {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--alabaster);
+    }
+
+    .sel-price {
+      font-family: var(--font-mono);
+      font-size: 1.08rem;
+      color: var(--gold-bright);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    /* Date Pills */
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .date-pills {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .date-pill {
+      padding: 12px 8px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 7, 10, 0.52);
+      border: 1px solid var(--border);
+      color: var(--alabaster);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.2s ease;
+    }
+
+    .date-pill:hover {
+      border-color: rgba(232, 207, 160, 0.3);
+      background: rgba(232, 207, 160, 0.05);
+    }
+
+    .date-pill.active {
+      background: linear-gradient(180deg, rgba(232, 207, 160, 0.18), rgba(232, 207, 160, 0.07));
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .date-dow {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .date-pill.active .date-dow {
+      color: var(--gold);
+    }
+
+    .date-num {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      line-height: 1.05;
+    }
+
+    .date-mon {
+      font-size: 0.66rem;
+      color: var(--subtle);
+    }
+
+    .date-pill.active .date-mon {
+      color: var(--alabaster);
+    }
+
+    /* Time Slot Grid */
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .slot-btn {
+      padding: 12px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(7, 7, 10, 0.55);
+      border: 1px solid var(--border);
+      color: var(--alabaster);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .slot-btn:hover:not(:disabled) {
+      border-color: rgba(232, 207, 160, 0.35);
+      color: var(--gold);
+    }
+
+    .slot-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #09090D;
+      font-weight: 600;
+      box-shadow: 0 8px 22px rgba(232, 207, 160, 0.2);
+    }
+
+    .slot-btn:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .slot-sub {
+      font-size: 0.58rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    /* Form Inputs */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .input-group label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--subtle);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 13px 14px 13px 40px;
+      border-radius: var(--radius-sm);
+      background: #09090D;
+      border: 1px solid var(--border-strong);
+      color: var(--alabaster);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-field::placeholder {
+      color: var(--subtle);
+    }
+
+    .input-field:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(232, 207, 160, 0.12);
+    }
+
+    .form-error {
+      display: none;
+      font-size: 0.78rem;
+      color: #FCA5A5;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+    }
+
+    .btn-reserve {
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+      color: #09090D;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 12px 32px rgba(232, 207, 160, 0.18);
+    }
+
+    .btn-reserve:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 40px rgba(253, 230, 138, 0.28);
+    }
+
+    .reserve-footnote {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 14px;
+      font-size: 0.72rem;
+      color: var(--subtle);
+    }
+
+    .reserve-footnote span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Animated Confirmed Reservation Pass */
+    .pass-view {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+      animation: passReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .pass-view.visible {
+      display: flex;
+    }
+
+    @keyframes passReveal {
+      from { opacity: 0; transform: translateY(16px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .pass-card {
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, rgba(232, 207, 160, 0.12) 0%, rgba(12, 12, 17, 0.98) 55%);
+      border: 1px solid var(--gold);
+      padding: 26px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .pass-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px dashed rgba(232, 207, 160, 0.28);
+      margin-bottom: 20px;
+    }
+
+    .pass-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--emerald-dim);
+      border: 1px solid rgba(74, 222, 128, 0.32);
+      color: var(--emerald);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .pass-code-wrap {
+      text-align: right;
+    }
+
+    .pass-code-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .pass-code {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+    }
+
+    .pass-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .pass-field-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .pass-field-val {
+      font-size: 0.92rem;
+      color: var(--alabaster);
+      font-weight: 500;
+    }
+
+    .dispatch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 7, 10, 0.65);
+      border: 1px solid var(--border);
+    }
+
+    .dispatch-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      opacity: 0.45;
+      transition: opacity 0.4s ease, color 0.4s ease;
+    }
+
+    .dispatch-item.done {
+      opacity: 1;
+      color: var(--alabaster);
+    }
+
+    .dispatch-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dispatch-status {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--subtle);
+    }
+
+    .dispatch-item.done .dispatch-status {
+      color: var(--emerald);
+    }
+
+    .pass-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-secondary {
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
+      color: var(--alabaster);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(232, 207, 160, 0.07);
+    }
+
+    /* 24/7 AI Medical Concierge Panel */
+    .concierge-panel {
+      background: linear-gradient(180deg, #121218 0%, #0D0D12 100%);
+      border: 1px solid var(--gold-border);
+      display: flex;
+      flex-direction: column;
+      min-height: 620px;
+    }
+
+    .concierge-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .concierge-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .concierge-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(253, 230, 138, 0.24), rgba(16, 16, 21, 0.95));
+      border: 1px solid var(--gold-border);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+    }
+
+    .concierge-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--alabaster);
+    }
+
+    .concierge-sub {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      color: var(--emerald);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-right: 6px;
+      margin-bottom: 16px;
+      max-height: 390px;
+    }
+
+    .chat-messages::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .chat-messages::-webkit-scrollbar-thumb {
+      background: rgba(232, 207, 160, 0.2);
+      border-radius: 999px;
+    }
+
+    .msg {
+      max-width: 90%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      animation: msgIn 0.28s ease forwards;
+    }
+
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg.ai {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
+      border-bottom-left-radius: 4px;
+      color: var(--alabaster);
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: rgba(232, 207, 160, 0.14);
+      border: 1px solid rgba(232, 207, 160, 0.3);
+      border-bottom-right-radius: 4px;
+      color: var(--gold-bright);
+    }
+
+    .msg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 11px;
+    }
+
+    .msg-action-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(232, 207, 160, 0.12);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-bright);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .msg-action-btn:hover {
+      background: var(--gold);
+      color: #09090D;
+    }
+
+    .typing-dots {
+      display: inline-flex;
+      gap: 5px;
+      padding: 4px 2px;
+    }
+
+    .typing-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0.4;
+      animation: dotPulse 1.2s infinite;
+    }
+
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.3; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2px); }
+    }
+
+    .prompt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(7, 7, 10, 0.65);
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      background: rgba(232, 207, 160, 0.08);
+    }
+
+    .chat-input-bar {
+      display: flex;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: #09090D;
+      border: 1px solid var(--border-strong);
+      color: var(--alabaster);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .chat-input:focus {
+      border-color: var(--gold);
+    }
+
+    .chat-send {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--gold);
+      color: #09090D;
+      border: none;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .chat-send:hover {
+      background: var(--gold-bright);
+      transform: translateY(-1px);
+    }
+
+    /* Floating Concierge Launcher */
+    .floating-concierge-btn {
+      position: fixed;
+      right: 26px;
+      bottom: 26px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(16, 16, 21, 0.92);
+      border: 1px solid var(--gold-border);
+      color: var(--alabaster);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .floating-concierge-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 20px 48px rgba(232, 207, 160, 0.16);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 80;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: rgba(16, 16, 21, 0.96);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.65);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .highlight-pulse {
+      animation: borderFlash 1.2s ease;
+    }
+
+    @keyframes borderFlash {
+      0% { box-shadow: 0 0 0 0 rgba(253, 230, 138, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(253, 230, 138, 0.18); }
+      100% { box-shadow: 0 0 0 0 rgba(253, 230, 138, 0); }
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 36px 56px;
+      max-width: 1280px;
+      margin: 24px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 0.78rem;
+      color: var(--subtle);
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-inner,
+      .treatment-grid,
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        justify-self: start;
+        max-width: 440px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav {
+        padding: 14px 20px;
+      }
+
+      .status-pill {
+        display: none;
+      }
+
+      .hero {
+        padding: 112px 20px 56px;
+        min-height: 92vh;
+      }
+
+      .section {
+        padding: 64px 20px;
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .specialist-grid,
+      .form-row,
+      .pass-grid,
+      .pass-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .date-pills {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+      }
+
+      .slot-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .selection-bar {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .sel-price {
+        text-align: left;
+      }
+
+      .panel {
+        padding: 22px 18px;
+      }
+
+      .floating-concierge-btn {
+        right: 16px;
+        bottom: 16px;
+        padding: 10px 14px;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <section class="card">
-      <div class="kicker">LIVE BOOKING ENGINE DEMO</div>
-      <h1>Aura Dental &amp; Aesthetics</h1>
-      <p class="sub">Test how Webstract Studio turns cold visitors into confirmed calendar bookings automatically in under 20 seconds.</p>
+  <div class="grain" aria-hidden="true"></div>
 
-      <select id="service">
-        <option>Consultation &amp; Smile Scan ($49)</option>
-        <option>Laser Whitening Session ($149)</option>
-        <option>Full Cosmetic Plan ($299)</option>
-      </select>
+  <!-- Swiss Precision Navigation -->
+  <header class="nav" id="mainNav">
+    <a href="#" class="brand" aria-label="AURA Medical and Aesthetics">
+      <div class="brand-mark">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">AURA</span>
+        <span class="brand-loc">Z&Uuml;RICH &middot; BEVERLY HILLS</span>
+      </div>
+    </a>
 
-      <div style="font-size:0.78rem;color:#94A3B8;margin-top:14px;">Pick Tomorrow's Slot:</div>
-      <div class="slots" id="slots">
-        <button class="slot active" onclick="pickSlot(this)">10:00 AM</button>
-        <button class="slot" onclick="pickSlot(this)">11:30 AM</button>
-        <button class="slot" onclick="pickSlot(this)">02:00 PM</button>
-        <button class="slot" onclick="pickSlot(this)">04:15 PM</button>
-        <button class="slot" onclick="pickSlot(this)">06:00 PM</button>
-        <button class="slot" onclick="pickSlot(this)">07:30 PM</button>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#treatments">Treatments</a>
+      <a href="#suites">Private Suites</a>
+      <a href="#reserve">Live Booking</a>
+      <a href="#concierge">24/7 AI Concierge</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>AI CONCIERGE LIVE</span>
+      </div>
+      <a href="#reserve" class="btn-nav">Reserve Consultation</a>
+    </div>
+  </header>
+
+  <!-- Editorial Full-Bleed Architectural Hero -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="img/aura_hero.jpg" alt="AURA Medical and Aesthetics travertine and smoked-oak architectural reception lounge" />
+    </div>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          <span>AURA &middot; Z&Uuml;RICH &amp; BEVERLY HILLS</span>
+        </div>
+
+        <h1 class="hero-title">
+          Precision Aesthetics,
+          <span>Effortless Care.</span>
+        </h1>
+
+        <p class="hero-desc">
+          Swiss clinical architecture meets bespoke cosmetic dentistry and regenerative dermatology. Reserve your private suite in under thirty seconds with our 24/7 AI Medical Concierge.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#reserve" class="btn-primary">
+            <span>Reserve Private Consultation</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" />
+              <path d="m13 5 7 7-7 7" />
+            </svg>
+          </a>
+          <button type="button" class="btn-ghost" id="heroAskBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+            <span>Speak with AI Concierge</span>
+          </button>
+        </div>
+
+        <div class="trust-strip" role="region" aria-label="Clinic credentials">
+          <div class="trust-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#FDE68A" stroke="#FDE68A" stroke-width="1.5">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <strong>4.98</strong>
+            <span>Patient Rating</span>
+          </div>
+          <span class="trust-sep" aria-hidden="true"></span>
+          <div class="trust-item">
+            <strong>12,400+</strong>
+            <span>Procedures</span>
+          </div>
+          <span class="trust-sep" aria-hidden="true"></span>
+          <div class="trust-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8CFA0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <span>24/7 AI Concierge</span>
+          </div>
+        </div>
       </div>
 
-      <input id="cname" placeholder="Your Name (e.g. Sarah Ahmed)" />
-      <button class="btn" onclick="bookNow()">Confirm Instant Booking →</button>
-      <div class="confirm" id="confirm"></div>
-    </section>
+      <aside class="hero-card" aria-label="Live clinic availability">
+        <div class="hero-card-top">
+          <span class="mono-label">LIVE CLINIC TELEMETRY</span>
+          <span class="doctor-status">
+            <span class="pulse-dot"></span>
+            <span>OPEN NOW</span>
+          </span>
+        </div>
+        <div class="hero-card-metric">
+          <div class="metric-box">
+            <div class="metric-val">18s</div>
+            <div class="metric-cap">Avg. AI Booking Time</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">99.4%</div>
+            <div class="metric-cap">WhatsApp Show Rate</div>
+          </div>
+        </div>
+        <div class="next-slot-bar">
+          <span>Next Private Suite</span>
+          <strong id="heroNextSlot">Tomorrow &middot; 11:00 AM</strong>
+        </div>
+      </aside>
+    </div>
+  </section>
 
-    <section class="card">
-      <div class="kicker">24/7 AI RECEPTIONIST DEMO</div>
-      <h2 style="font-size:1.1rem;margin-top:4px;">Ask Aura AI Anything</h2>
-      <div class="chat-box" id="chat">
-        <div class="msg bot">Hi! I'm Aura's 24/7 AI Receptionist built by Webstract Studio. Ask about pricing, availability, or WhatsApp reminders!</div>
+  <!-- Interactive Treatment Menu & Architectural Suite Showcase -->
+  <section class="section" id="treatments">
+    <div class="section-header">
+      <div>
+        <span class="mono-label">CURATED CLINICAL MENU</span>
+        <h2 class="section-title">Select Your Bespoke Protocol</h2>
       </div>
-      <div class="chips">
-        <button class="chip" onclick="ask('What are your prices?')">Prices?</button>
-        <button class="chip" onclick="ask('Do you send WhatsApp reminders?')">WhatsApp reminders?</button>
-        <button class="chip" onclick="ask('How fast can Webstract build this for my business?')">Build this for me?</button>
+      <p class="section-sub">
+        Every consultation includes 3D facial &amp; dental diagnostics, transparent fee structure, and a dedicated private suite with zero waiting room overlap.
+      </p>
+    </div>
+
+    <div class="treatment-grid">
+      <!-- Clickable Luxury Treatment Cards -->
+      <div class="treatment-list" id="treatmentList" role="radiogroup" aria-label="Select treatment">
+        <!-- Populated by JS -->
       </div>
-      <form class="chat-form" onsubmit="event.preventDefault(); askInput();">
-        <input id="cinput" style="margin-top:0;" placeholder="Type a question..." />
-        <button class="btn" style="margin-top:0;white-space:nowrap;">Send</button>
-      </form>
-    </section>
-  </div>
+
+      <!-- Suite Showcase + Specialist Selector -->
+      <div class="suite-column" id="suites">
+        <article class="suite-card">
+          <div class="suite-img-wrap">
+            <img src="img/aura_suite.jpg" alt="AURA Swiss minimalist brushed-brass clinical treatment suite" />
+            <div class="suite-img-overlay" aria-hidden="true"></div>
+            <div class="suite-badge">SUITE 04 &middot; ARCHITECTURAL CLINICAL</div>
+          </div>
+          <div class="suite-body">
+            <h3 class="suite-title">Brushed-Brass Private Treatment Suite</h3>
+            <p class="suite-caption">
+              Acoustic travertine isolation, medical-grade HEPA-14 air exchange, and warm circadian lighting calibrated for calm, unhurried precision.
+            </p>
+            <div class="suite-specs">
+              <span class="spec-pill">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#E8CFA0" stroke-width="1.8">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                Private Valet Entry
+              </span>
+              <span class="spec-pill">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#E8CFA0" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+                3D iTero &amp; VISIA Imaging
+              </span>
+              <span class="spec-pill">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#E8CFA0" stroke-width="1.8">
+                  <path d="M4 12h16" />
+                  <path d="M12 4v16" />
+                </svg>
+                Swiss Sterile Protocol
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <div class="specialist-panel">
+          <div class="specialist-header">
+            <span class="mono-label">ATTENDING SPECIALIST</span>
+            <span style="font-size: 0.72rem; color: var(--muted);">Select clinician</span>
+          </div>
+          <div class="specialist-grid" id="specialistGrid" role="radiogroup" aria-label="Select specialist">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flagship Live Reservation Engine + 24/7 AI Medical Concierge -->
+  <section class="section studio-section" id="reserve">
+    <div class="section-header">
+      <div>
+        <span class="mono-label">REAL-TIME RESERVATION ENGINE</span>
+        <h2 class="section-title">Instant Suite Booking &amp; AI Concierge</h2>
+      </div>
+      <p class="section-sub">
+        Experience live calendar orchestration with automated WhatsApp &amp; Email confirmations alongside our 24/7 conversational AI receptionist.
+      </p>
+    </div>
+
+    <div class="studio-grid">
+      <!-- Left: Flagship Live Reservation Engine -->
+      <div class="panel" id="bookingPanel">
+        <div class="panel-head">
+          <div>
+            <span class="mono-label">PRIVATE RESERVATION</span>
+            <h3 class="panel-title">Reserve Your Suite</h3>
+          </div>
+          <div class="loc-switch" role="group" aria-label="Clinic location">
+            <button type="button" class="loc-btn active" data-loc="Beverly Hills">Beverly Hills</button>
+            <button type="button" class="loc-btn" data-loc="Zurich">Zurich</button>
+          </div>
+        </div>
+
+        <!-- Booking Form State -->
+        <form id="bookingForm" novalidate>
+          <div class="selection-bar">
+            <div>
+              <div class="sel-kicker">SELECTED PROTOCOL</div>
+              <div class="sel-value" id="summaryTreatment">3D Digital Smile Architecture</div>
+            </div>
+            <div>
+              <div class="sel-kicker">SPECIALIST &amp; DURATION</div>
+              <div class="sel-value" id="summaryDoctor">Dr. Elena Vance, DDS &middot; 45 min</div>
+            </div>
+            <div class="sel-price" id="summaryPrice">$190</div>
+          </div>
+
+          <div class="field-label">
+            <span>01 &middot; SELECT DATE</span>
+            <span id="selectedDateLabel" style="color: var(--gold);">Tomorrow</span>
+          </div>
+          <div class="date-pills" id="datePills">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="field-label">
+            <span>02 &middot; AVAILABLE SUITE TIMES</span>
+            <span id="slotTimezone" style="color: var(--subtle);">PDT &middot; Local Suite Time</span>
+          </div>
+          <div class="slot-grid" id="slotGrid">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="field-label">
+            <span>03 &middot; PATIENT DETAILS &amp; WHATSAPP DISPATCH</span>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label for="patientName">Full Name</label>
+              <div class="input-wrap">
+                <span class="input-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </span>
+                <input type="text" id="patientName" class="input-field" placeholder="e.g. Sophia Laurent" autocomplete="name" required />
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="patientWhatsapp">WhatsApp Number</label>
+              <div class="input-wrap">
+                <span class="input-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </span>
+                <input type="tel" id="patientWhatsapp" class="input-field" placeholder="+1 (310) 555-0194" autocomplete="tel" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-error" id="formError" role="alert"></div>
+
+          <button type="submit" class="btn-reserve" id="confirmBtn">
+            <span>Confirm Private Reservation</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" />
+              <path d="m13 5 7 7-7 7" />
+            </svg>
+          </button>
+
+          <div class="reserve-footnote">
+            <span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              HIPAA &amp; Swiss FADP Encrypted
+            </span>
+            <span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+              Complimentary 24h Rescheduling
+            </span>
+          </div>
+        </form>
+
+        <!-- Animated Confirmed Reservation Pass -->
+        <div class="pass-view" id="passView" aria-live="polite">
+          <div class="pass-card">
+            <div class="pass-header">
+              <div class="pass-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>CONFIRMED RESERVATION PASS</span>
+              </div>
+              <div class="pass-code-wrap">
+                <div class="pass-code-label">RESERVATION CODE</div>
+                <div class="pass-code" id="passCode">AURA-8492</div>
+              </div>
+            </div>
+
+            <div class="pass-grid">
+              <div>
+                <div class="pass-field-label">PATIENT</div>
+                <div class="pass-field-val" id="passPatient">Sophia Laurent</div>
+              </div>
+              <div>
+                <div class="pass-field-label">CLINIC SUITE</div>
+                <div class="pass-field-val" id="passLocation">Beverly Hills &middot; Suite 04</div>
+              </div>
+              <div>
+                <div class="pass-field-label">PROTOCOL</div>
+                <div class="pass-field-val" id="passTreatment">3D Digital Smile Architecture ($190)</div>
+              </div>
+              <div>
+                <div class="pass-field-label">ATTENDING SPECIALIST</div>
+                <div class="pass-field-val" id="passDoctor">Dr. Elena Vance, DDS</div>
+              </div>
+              <div>
+                <div class="pass-field-label">DATE &amp; TIME</div>
+                <div class="pass-field-val" id="passDateTime">Tomorrow &middot; 11:00 AM</div>
+              </div>
+              <div>
+                <div class="pass-field-label">WHATSAPP CONCIERGE</div>
+                <div class="pass-field-val" id="passWhatsapp">+1 (310) 555-0194</div>
+              </div>
+            </div>
+
+            <div class="dispatch-list">
+              <div class="dispatch-item" id="dispatchWa">
+                <div class="dispatch-left">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                  </svg>
+                  <span>WhatsApp Pass &amp; Valet Pin</span>
+                </div>
+                <span class="dispatch-status" id="dispatchWaStatus">SENDING...</span>
+              </div>
+              <div class="dispatch-item" id="dispatchEmail">
+                <div class="dispatch-left">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                  <span>Calendar Invite &amp; Pre-Visit Brief</span>
+                </div>
+                <span class="dispatch-status" id="dispatchEmailStatus">QUEUED</span>
+              </div>
+              <div class="dispatch-item" id="dispatchReminder">
+                <div class="dispatch-left">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                  </svg>
+                  <span>24h &amp; 2h Automated Smart Reminders</span>
+                </div>
+                <span class="dispatch-status" id="dispatchReminderStatus">SCHEDULING</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pass-actions">
+            <button type="button" class="btn-secondary" id="downloadIcsBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <span>Download Calendar (.ics)</span>
+            </button>
+            <button type="button" class="btn-secondary" id="newBookingBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polyline points="1 4 1 10 7 10" />
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+              </svg>
+              <span>Modify / New Reservation</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: 24/7 AI Medical Concierge -->
+      <aside class="panel concierge-panel" id="concierge" aria-label="24/7 AI Medical Concierge">
+        <div class="concierge-header">
+          <div class="concierge-id">
+            <div class="concierge-avatar">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+              </svg>
+            </div>
+            <div>
+              <div class="concierge-name">AURA AI Concierge</div>
+              <div class="concierge-sub">
+                <span class="pulse-dot"></span>
+                <span>24/7 MEDICAL RECEPTIONIST</span>
+              </div>
+            </div>
+          </div>
+          <span class="mono-label" style="color: var(--subtle);">LIVE SYNC</span>
+        </div>
+
+        <div class="chat-messages" id="chatMessages" aria-live="polite">
+          <!-- Initial welcome message populated by JS -->
+        </div>
+
+        <div class="prompt-chips" id="promptChips">
+          <button type="button" class="chip" data-prompt="Treatment Pricing">Treatment Pricing</button>
+          <button type="button" class="chip" data-prompt="Recovery Time">Recovery Time</button>
+          <button type="button" class="chip" data-prompt="WhatsApp Reminders">WhatsApp Reminders</button>
+          <button type="button" class="chip" data-prompt="Book Consultation">Book Consultation</button>
+        </div>
+
+        <form class="chat-input-bar" id="chatForm">
+          <input type="text" id="chatInput" class="chat-input" placeholder="Ask about veneers, downtime, doctors, or booking..." autocomplete="off" />
+          <button type="submit" class="chat-send" aria-label="Send message">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+          </button>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Minimal Architectural Footer -->
+  <footer class="footer">
+    <div>
+      <strong style="color: var(--alabaster); font-weight: 500; letter-spacing: 0.14em; font-family: var(--font-mono); font-size: 0.72rem;">AURA MEDICAL &amp; AESTHETICS</strong>
+      <span style="margin-left: 12px;">Bahnhofstrasse 42, Zurich &middot; 444 N Rodeo Dr, Beverly Hills</span>
+    </div>
+    <div class="footer-right">
+      <span>FLAGSHIP AI BOOKING DEMO</span>
+      <span style="color: var(--gold);">ENGINEERED BY WEBSTRACT STUDIO</span>
+    </div>
+  </footer>
+
+  <!-- Floating Quick-Launch Concierge Pill -->
+  <button type="button" class="floating-concierge-btn" id="floatingConciergeBtn" aria-label="Jump to 24/7 AI Concierge">
+    <span class="pulse-dot"></span>
+    <span>24/7 AI Concierge</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8CFA0" stroke-width="1.8">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+  </button>
+
+  <!-- Live Action Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    let chosenSlot = '10:00 AM';
-    function pickSlot(btn) {
-      document.querySelectorAll('.slot').forEach(s => s.classList.remove('active'));
-      btn.classList.add('active');
-      chosenSlot = btn.textContent;
-    }
-    function bookNow() {
-      const name = (document.getElementById('cname').value || 'Guest').trim();
-      const srv = document.getElementById('service').value;
-      const box = document.getElementById('confirm');
-      box.style.display = 'block';
-      box.textContent = '✓ Confirmed for ' + name + ' — ' + srv + ' at ' + chosenSlot + '. Calendar invite + WhatsApp reminder triggered automatically!';
-      addMsg('bot', 'Booking locked for ' + name + ' at ' + chosenSlot + '! A confirmation SMS/WhatsApp has been queued.');
-    }
-    function addMsg(role, txt) {
-      const chat = document.getElementById('chat');
-      const d = document.createElement('div');
-      d.className = 'msg ' + role;
-      d.textContent = txt;
-      chat.appendChild(d);
-      chat.scrollTop = chat.scrollHeight;
-    }
-    function ask(q) {
-      addMsg('usr', q);
-      const l = q.toLowerCase();
-      let ans = 'We can customize this exact AI booking + CRM flow for your clinic, salon, or agency in 3–5 days with zero monthly SaaS bloat.';
-      if (l.includes('price')) ans = 'Consultations start at $49, Laser Whitening is $149, and Full Plans are $299—all bookable right on the left!';
-      else if (l.includes('whatsapp')) ans = 'Yes! Every booking triggers instant WhatsApp & Email confirmations plus a 2-hour no-show prevention reminder.';
-      else if (l.includes('build')) ans = 'Webstract Studio ships this full website + 24/7 AI Receptionist + Calendar CRM in 5 days starting at $299 (50/50 milestone).';
-      setTimeout(() => addMsg('bot', ans), 350);
-    }
-    function askInput() {
-      const inp = document.getElementById('cinput');
-      if (!inp.value.trim()) return;
-      ask(inp.value.trim());
-      inp.value = '';
-    }
+    (function () {
+      'use strict';
+
+      var TREATMENTS = [
+        {
+          id: 'smile-arch',
+          category: 'DIGITAL PROSTHODONTICS',
+          name: '3D Digital Smile Architecture',
+          duration: '45 min',
+          price: 190,
+          priceLabel: '$190',
+          recommendedDoc: 'vance',
+          desc: 'Sub-millimeter intraoral 3D scan, facial proportion mapping, and live photorealistic smile simulation before any procedure.'
+        },
+        {
+          id: 'laser-veneers',
+          category: 'COSMETIC DENTISTRY',
+          name: 'Laser Porcelain Veneers',
+          duration: '90 min',
+          price: 890,
+          priceLabel: '$890',
+          recommendedDoc: 'vance',
+          desc: 'Ultra-thin Swiss hand-layered ceramic veneers engineered for natural translucency with minimally invasive laser preparation.'
+        },
+        {
+          id: 'biostimulator',
+          category: 'REGENERATIVE DERMATOLOGY',
+          name: 'Biostimulator Skin Renewal',
+          duration: '60 min',
+          price: 420,
+          priceLabel: '$420',
+          recommendedDoc: 'sterling',
+          desc: 'Collagen-inducing micro-infusion paired with VISIA dermal imaging for lifted, luminous skin texture with minimal downtime.'
+        },
+        {
+          id: 'executive-plan',
+          category: 'COMPREHENSIVE AESTHETICS',
+          name: 'Executive Full Aesthetic Plan',
+          duration: '120 min',
+          price: 1450,
+          priceLabel: '$1,450',
+          recommendedDoc: 'sterling',
+          desc: 'Dual-specialist consultation combining dental aesthetics, facial harmonization, and a 12-month bespoke cellular longevity roadmap.'
+        }
+      ];
+
+      var DOCTORS = [
+        {
+          id: 'vance',
+          monogram: 'EV',
+          name: 'Dr. Elena Vance, DDS',
+          role: 'Lead Prosthodontist · Zurich & BH',
+          bookedSlotsByDay: {
+            0: ['09:30 AM', '02:00 PM'],
+            1: ['11:00 AM'],
+            2: ['12:30 PM', '05:00 PM'],
+            3: ['09:30 AM'],
+            4: ['03:30 PM']
+          }
+        },
+        {
+          id: 'sterling',
+          monogram: 'MS',
+          name: 'Dr. Marcus Sterling, MD',
+          role: 'Facial Aesthetics & Regenerative MD',
+          bookedSlotsByDay: {
+            0: ['11:00 AM', '03:30 PM'],
+            1: ['02:00 PM'],
+            2: ['09:30 AM', '06:15 PM'],
+            3: ['12:30 PM'],
+            4: ['11:00 AM']
+          }
+        }
+      ];
+
+      var ALL_SLOTS = [
+        { time: '09:30 AM', tag: 'Morning' },
+        { time: '11:00 AM', tag: 'Prime' },
+        { time: '12:30 PM', tag: 'Midday' },
+        { time: '02:00 PM', tag: 'Afternoon' },
+        { time: '03:30 PM', tag: 'Afternoon' },
+        { time: '05:00 PM', tag: 'Private' },
+        { time: '06:15 PM', tag: 'Evening' },
+        { time: '07:30 PM', tag: 'Late VIP' }
+      ];
+
+      var state = {
+        treatmentId: 'smile-arch',
+        doctorId: 'vance',
+        location: 'Beverly Hills',
+        dayIndex: 0,
+        slot: '11:00 AM',
+        bookingSequence: 8492,
+        lastBooking: null
+      };
+
+      var days = buildNextFiveDays();
+
+      // DOM References
+      var navEl = document.getElementById('mainNav');
+      var treatmentListEl = document.getElementById('treatmentList');
+      var specialistGridEl = document.getElementById('specialistGrid');
+      var datePillsEl = document.getElementById('datePills');
+      var slotGridEl = document.getElementById('slotGrid');
+      var summaryTreatmentEl = document.getElementById('summaryTreatment');
+      var summaryDoctorEl = document.getElementById('summaryDoctor');
+      var summaryPriceEl = document.getElementById('summaryPrice');
+      var selectedDateLabelEl = document.getElementById('selectedDateLabel');
+      var slotTimezoneEl = document.getElementById('slotTimezone');
+      var heroNextSlotEl = document.getElementById('heroNextSlot');
+      var bookingFormEl = document.getElementById('bookingForm');
+      var bookingPanelEl = document.getElementById('bookingPanel');
+      var formErrorEl = document.getElementById('formError');
+      var passViewEl = document.getElementById('passView');
+      var chatMessagesEl = document.getElementById('chatMessages');
+      var chatFormEl = document.getElementById('chatForm');
+      var chatInputEl = document.getElementById('chatInput');
+      var conciergePanelEl = document.getElementById('concierge');
+      var toastEl = document.getElementById('toast');
+
+      function buildNextFiveDays() {
+        var list = [];
+        var dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        var monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        var now = new Date();
+        for (var i = 1; i <= 5; i++) {
+          var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+          list.push({
+            dateObj: d,
+            dow: i === 1 ? 'Tmrw' : dayNames[d.getDay()],
+            num: d.getDate(),
+            mon: monthNames[d.getMonth()],
+            fullLabel: (i === 1 ? 'Tomorrow, ' : dayNames[d.getDay()] + ', ') + monthNames[d.getMonth()] + ' ' + d.getDate()
+          });
+        }
+        return list;
+      }
+
+      function getTreatment() {
+        for (var i = 0; i < TREATMENTS.length; i++) {
+          if (TREATMENTS[i].id === state.treatmentId) return TREATMENTS[i];
+        }
+        return TREATMENTS[0];
+      }
+
+      function getDoctor() {
+        for (var i = 0; i < DOCTORS.length; i++) {
+          if (DOCTORS[i].id === state.doctorId) return DOCTORS[i];
+        }
+        return DOCTORS[0];
+      }
+
+      var toastTimer = null;
+      function showToast(text) {
+        toastEl.innerHTML =
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>' +
+          '<span>' + escapeHtml(text) + '</span>';
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2800);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderTreatments() {
+        var html = '';
+        for (var i = 0; i < TREATMENTS.length; i++) {
+          var t = TREATMENTS[i];
+          var active = t.id === state.treatmentId ? ' active' : '';
+          html +=
+            '<button type="button" class="treatment-card' + active + '" data-treatment-id="' + t.id + '" role="radio" aria-checked="' + (t.id === state.treatmentId) + '">' +
+              '<div>' +
+                '<div class="treatment-meta">' +
+                  '<span class="treatment-cat">' + t.category + '</span>' +
+                  '<span class="treatment-dur">' +
+                    '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' +
+                    t.duration +
+                  '</span>' +
+                '</div>' +
+                '<div class="treatment-name">' + t.name + '</div>' +
+                '<p class="treatment-desc">' + t.desc + '</p>' +
+              '</div>' +
+              '<div class="treatment-right">' +
+                '<div class="treatment-price">' + t.priceLabel + '</div>' +
+                '<div class="select-indicator">' +
+                  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' +
+                '</div>' +
+              '</div>' +
+            '</button>';
+        }
+        treatmentListEl.innerHTML = html;
+      }
+
+      function renderDoctors() {
+        var html = '';
+        for (var i = 0; i < DOCTORS.length; i++) {
+          var doc = DOCTORS[i];
+          var active = doc.id === state.doctorId ? ' active' : '';
+          html +=
+            '<button type="button" class="doctor-card' + active + '" data-doctor-id="' + doc.id + '" role="radio" aria-checked="' + (doc.id === state.doctorId) + '">' +
+              '<div class="doctor-top">' +
+                '<div class="doctor-monogram">' + doc.monogram + '</div>' +
+                '<span class="doctor-status"><span class="pulse-dot"></span><span>AVAILABLE</span></span>' +
+              '</div>' +
+              '<div class="doctor-name">' + doc.name + '</div>' +
+              '<div class="doctor-role">' + doc.role + '</div>' +
+            '</button>';
+        }
+        specialistGridEl.innerHTML = html;
+      }
+
+      function renderDates() {
+        var html = '';
+        for (var i = 0; i < days.length; i++) {
+          var d = days[i];
+          var active = i === state.dayIndex ? ' active' : '';
+          html +=
+            '<button type="button" class="date-pill' + active + '" data-day-index="' + i + '">' +
+              '<span class="date-dow">' + d.dow + '</span>' +
+              '<span class="date-num">' + d.num + '</span>' +
+              '<span class="date-mon">' + d.mon + '</span>' +
+            '</button>';
+        }
+        datePillsEl.innerHTML = html;
+        selectedDateLabelEl.textContent = days[state.dayIndex].fullLabel;
+      }
+
+      function renderSlots() {
+        var doc = getDoctor();
+        var booked = doc.bookedSlotsByDay[state.dayIndex] || [];
+
+        // Ensure selected slot is available
+        if (booked.indexOf(state.slot) !== -1) {
+          for (var k = 0; k < ALL_SLOTS.length; k++) {
+            if (booked.indexOf(ALL_SLOTS[k].time) === -1) {
+              state.slot = ALL_SLOTS[k].time;
+              break;
+            }
+          }
+        }
+
+        var html = '';
+        for (var i = 0; i < ALL_SLOTS.length; i++) {
+          var s = ALL_SLOTS[i];
+          var isBooked = booked.indexOf(s.time) !== -1;
+          var isActive = !isBooked && s.time === state.slot;
+          html +=
+            '<button type="button" class="slot-btn' + (isActive ? ' active' : '') + '" data-slot="' + s.time + '"' + (isBooked ? ' disabled' : '') + '>' +
+              '<span>' + s.time + '</span>' +
+              '<span class="slot-sub">' + (isBooked ? 'Reserved' : s.tag) + '</span>' +
+            '</button>';
+        }
+        slotGridEl.innerHTML = html;
+        heroNextSlotEl.textContent = days[state.dayIndex].dow + ' \u00b7 ' + state.slot;
+      }
+
+      function renderSummary() {
+        var t = getTreatment();
+        var doc = getDoctor();
+        summaryTreatmentEl.textContent = t.name;
+        summaryDoctorEl.textContent = doc.name + ' \u00b7 ' + t.duration;
+        summaryPriceEl.textContent = t.priceLabel;
+        slotTimezoneEl.textContent = state.location === 'Zurich' ? 'CET \u00b7 Zurich Suite Time' : 'PDT \u00b7 Beverly Hills Time';
+      }
+
+      function selectTreatment(id, announce) {
+        state.treatmentId = id;
+        var t = getTreatment();
+        state.doctorId = t.recommendedDoc;
+        renderTreatments();
+        renderDoctors();
+        renderSlots();
+        renderSummary();
+        if (announce) {
+          showToast('Protocol updated: ' + t.name + ' (' + t.priceLabel + ')');
+        }
+      }
+
+      function selectDoctor(id) {
+        state.doctorId = id;
+        renderDoctors();
+        renderSlots();
+        renderSummary();
+      }
+
+      function showFormView() {
+        passViewEl.classList.remove('visible');
+        bookingFormEl.style.display = 'block';
+      }
+
+      function scrollToBooking(focusInput) {
+        showFormView();
+        bookingPanelEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        bookingPanelEl.classList.remove('highlight-pulse');
+        void bookingPanelEl.offsetWidth;
+        bookingPanelEl.classList.add('highlight-pulse');
+        if (focusInput) {
+          setTimeout(function () {
+            document.getElementById('patientName').focus();
+          }, 480);
+        }
+      }
+
+      function scrollToConcierge() {
+        conciergePanelEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        conciergePanelEl.classList.remove('highlight-pulse');
+        void conciergePanelEl.offsetWidth;
+        conciergePanelEl.classList.add('highlight-pulse');
+        setTimeout(function () {
+          chatInputEl.focus();
+        }, 420);
+      }
+
+      // Event Delegation: Treatments
+      treatmentListEl.addEventListener('click', function (e) {
+        var card = e.target.closest('.treatment-card');
+        if (!card) return;
+        selectTreatment(card.getAttribute('data-treatment-id'), true);
+      });
+
+      // Event Delegation: Specialists
+      specialistGridEl.addEventListener('click', function (e) {
+        var card = e.target.closest('.doctor-card');
+        if (!card) return;
+        selectDoctor(card.getAttribute('data-doctor-id'));
+        showToast('Specialist selected: ' + getDoctor().name);
+      });
+
+      // Event Delegation: Dates
+      datePillsEl.addEventListener('click', function (e) {
+        var pill = e.target.closest('.date-pill');
+        if (!pill) return;
+        state.dayIndex = parseInt(pill.getAttribute('data-day-index'), 10);
+        renderDates();
+        renderSlots();
+      });
+
+      // Event Delegation: Time Slots
+      slotGridEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('.slot-btn');
+        if (!btn || btn.disabled) return;
+        state.slot = btn.getAttribute('data-slot');
+        renderSlots();
+      });
+
+      // Clinic Location Toggle
+      var locBtns = document.querySelectorAll('.loc-btn');
+      for (var lb = 0; lb < locBtns.length; lb++) {
+        locBtns[lb].addEventListener('click', function () {
+          for (var j = 0; j < locBtns.length; j++) {
+            locBtns[j].classList.remove('active');
+          }
+          this.classList.add('active');
+          state.location = this.getAttribute('data-loc');
+          renderSummary();
+          showToast('Suite location set to ' + state.location);
+        });
+      }
+
+      // Reservation Submission & Confirmed Pass Animation
+      bookingFormEl.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var nameInput = document.getElementById('patientName');
+        var waInput = document.getElementById('patientWhatsapp');
+        var nameVal = nameInput.value.trim();
+        var waVal = waInput.value.trim();
+
+        if (!nameVal) {
+          formErrorEl.textContent = 'Please enter your full name to issue your private reservation pass.';
+          formErrorEl.style.display = 'block';
+          nameInput.focus();
+          return;
+        }
+        if (waVal.length < 7) {
+          formErrorEl.textContent = 'Please enter a valid WhatsApp number for instant pass & valet pin delivery.';
+          formErrorEl.style.display = 'block';
+          waInput.focus();
+          return;
+        }
+
+        formErrorEl.style.display = 'none';
+
+        var t = getTreatment();
+        var doc = getDoctor();
+        var day = days[state.dayIndex];
+        var code = 'AURA-' + state.bookingSequence;
+        state.bookingSequence += 1;
+
+        state.lastBooking = {
+          code: code,
+          patient: nameVal,
+          whatsapp: waVal,
+          treatment: t,
+          doctor: doc,
+          location: state.location,
+          day: day,
+          slot: state.slot
+        };
+
+        document.getElementById('passCode').textContent = code;
+        document.getElementById('passPatient').textContent = nameVal;
+        document.getElementById('passLocation').textContent = state.location + ' \u00b7 Suite 04';
+        document.getElementById('passTreatment').textContent = t.name + ' (' + t.priceLabel + ')';
+        document.getElementById('passDoctor').textContent = doc.name;
+        document.getElementById('passDateTime').textContent = day.fullLabel + ' \u00b7 ' + state.slot;
+        document.getElementById('passWhatsapp').textContent = waVal;
+
+        bookingFormEl.style.display = 'none';
+        passViewEl.classList.add('visible');
+
+        // Reset and animate live dispatch statuses
+        var waRow = document.getElementById('dispatchWa');
+        var emailRow = document.getElementById('dispatchEmail');
+        var remRow = document.getElementById('dispatchReminder');
+        var waStat = document.getElementById('dispatchWaStatus');
+        var emailStat = document.getElementById('dispatchEmailStatus');
+        var remStat = document.getElementById('dispatchReminderStatus');
+
+        waRow.classList.remove('done');
+        emailRow.classList.remove('done');
+        remRow.classList.remove('done');
+        waStat.textContent = 'DISPATCHING...';
+        emailStat.textContent = 'PREPARING...';
+        remStat.textContent = 'QUEUED';
+
+        setTimeout(function () {
+          waRow.classList.add('done');
+          waStat.textContent = 'DELIVERED';
+        }, 550);
+
+        setTimeout(function () {
+          emailRow.classList.add('done');
+          emailStat.textContent = 'CONFIRMED';
+        }, 1200);
+
+        setTimeout(function () {
+          remRow.classList.add('done');
+          remStat.textContent = 'SCHEDULED';
+        }, 1850);
+
+        showToast('Reservation ' + code + ' confirmed');
+
+        // Proactive concierge confirmation note
+        appendAiMessage(
+          'Your private reservation ' + code + ' is confirmed for ' + day.fullLabel + ' at ' + state.slot + ' with ' + doc.name + '. I have dispatched your WhatsApp pass and valet arrival instructions to ' + waVal + '.',
+          []
+        );
+      });
+
+      document.getElementById('newBookingBtn').addEventListener('click', function () {
+        showFormView();
+      });
+
+      // Real .ics calendar file download
+      document.getElementById('downloadIcsBtn').addEventListener('click', function () {
+        if (!state.lastBooking) return;
+        var b = state.lastBooking;
+        var d = b.day.dateObj;
+        var yyyy = d.getFullYear();
+        var mm = String(d.getMonth() + 1).padStart(2, '0');
+        var dd = String(d.getDate()).padStart(2, '0');
+        var ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//AURA Medical & Aesthetics//Concierge//EN',
+          'BEGIN:VEVENT',
+          'UID:' + b.code + '@aura-aesthetics.clinic',
+          'DTSTART:' + yyyy + mm + dd + 'T110000Z',
+          'DTEND:' + yyyy + mm + dd + 'T120000Z',
+          'SUMMARY:AURA ' + b.treatment.name + ' (' + b.code + ')',
+          'DESCRIPTION:Attending Specialist: ' + b.doctor.name + ' | Fee: ' + b.treatment.priceLabel + ' | Private Suite 04',
+          'LOCATION:AURA Medical & Aesthetics - ' + b.location,
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = b.code + '-AURA-Reservation.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Calendar invite downloaded');
+      });
+
+      // 24/7 AI Medical Concierge Engine
+      function appendUserMessage(text) {
+        var el = document.createElement('div');
+        el.className = 'msg user';
+        el.textContent = text;
+        chatMessagesEl.appendChild(el);
+        chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+      }
+
+      function appendAiMessage(text, actions) {
+        var el = document.createElement('div');
+        el.className = 'msg ai';
+
+        var body = document.createElement('div');
+        body.textContent = text;
+        el.appendChild(body);
+
+        if (actions && actions.length > 0) {
+          var actWrap = document.createElement('div');
+          actWrap.className = 'msg-actions';
+          for (var i = 0; i < actions.length; i++) {
+            (function (action) {
+              var btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'msg-action-btn';
+              btn.innerHTML =
+                '<span>' + escapeHtml(action.label) + '</span>' +
+                '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>';
+              btn.addEventListener('click', function () {
+                if (action.treatmentId) {
+                  selectTreatment(action.treatmentId, true);
+                }
+                if (action.doctorId) {
+                  selectDoctor(action.doctorId);
+                }
+                if (action.focusBooking) {
+                  scrollToBooking(true);
+                }
+              });
+              actWrap.appendChild(btn);
+            })(actions[i]);
+          }
+          el.appendChild(actWrap);
+        }
+
+        chatMessagesEl.appendChild(el);
+        chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+      }
+
+      function showTypingIndicator() {
+        var el = document.createElement('div');
+        el.className = 'msg ai';
+        el.id = 'typingBubble';
+        el.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+        chatMessagesEl.appendChild(el);
+        chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+      }
+
+      function removeTypingIndicator() {
+        var el = document.getElementById('typingBubble');
+        if (el && el.parentNode) el.parentNode.removeChild(el);
+      }
+
+      function generateConciergeReply(query) {
+        var q = query.toLowerCase();
+
+        if (q.indexOf('price') !== -1 || q.indexOf('pricing') !== -1 || q.indexOf('cost') !== -1 || q.indexOf('fee') !== -1) {
+          return {
+            text: 'All AURA protocols feature transparent Swiss pricing: 3D Digital Smile Architecture ($190, 45 min), Biostimulator Skin Renewal ($420, 60 min), Laser Porcelain Veneers ($890, 90 min), and our Executive Full Aesthetic Plan ($1,450, 120 min). Select any protocol below to pre-load your suite:',
+            actions: [
+              { label: 'Select 3D Smile ($190)', treatmentId: 'smile-arch', focusBooking: true },
+              { label: 'Select Veneers ($890)', treatmentId: 'laser-veneers', focusBooking: true },
+              { label: 'Select Skin Renewal ($420)', treatmentId: 'biostimulator', focusBooking: true }
+            ]
+          };
+        }
+
+        if (q.indexOf('recovery') !== -1 || q.indexOf('downtime') !== -1 || q.indexOf('pain') !== -1 || q.indexOf('heal') !== -1) {
+          return {
+            text: 'Our protocols are engineered for zero-interruption executive schedules. 3D Smile Architecture has zero downtime, Biostimulator Skin Renewal has subtle glow with 2-4 hours of mild redness, and Laser Porcelain Veneers require minimal enamel touch with immediate same-day comfort.',
+            actions: [
+              { label: 'Pre-select Skin Renewal', treatmentId: 'biostimulator', focusBooking: true },
+              { label: 'Book Private Consultation', focusBooking: true }
+            ]
+          };
+        }
+
+        if (q.indexOf('whatsapp') !== -1 || q.indexOf('remind') !== -1 || q.indexOf('confirm') !== -1) {
+          return {
+            text: 'The moment you confirm a suite, AURA dispatches an encrypted WhatsApp Reservation Pass with your private valet pin, an .ics calendar invite, and automated 24-hour and 2-hour smart reminders—maintaining a 99.4% attendance rate.',
+            actions: [
+              { label: 'Test Live Booking Now', focusBooking: true }
+            ]
+          };
+        }
+
+        if (q.indexOf('veneer') !== -1 || q.indexOf('smile') !== -1 || q.indexOf('teeth') !== -1 || q.indexOf('vance') !== -1) {
+          return {
+            text: 'Dr. Elena Vance, DDS leads our Digital Prosthodontics division across Zurich and Beverly Hills. Most patients begin with 3D Digital Smile Architecture ($190) to preview their final smile in real time before commissioning Laser Porcelain Veneers ($890).',
+            actions: [
+              { label: 'Select 3D Smile + Dr. Vance', treatmentId: 'smile-arch', doctorId: 'vance', focusBooking: true },
+              { label: 'Select Laser Veneers', treatmentId: 'laser-veneers', doctorId: 'vance', focusBooking: true }
+            ]
+          };
+        }
+
+        if (q.indexOf('skin') !== -1 || q.indexOf('bio') !== -1 || q.indexOf('sterling') !== -1 || q.indexOf('executive') !== -1) {
+          return {
+            text: 'Dr. Marcus Sterling, MD specializes in regenerative biostimulation and non-surgical facial harmonization. Would you like me to configure his next open private suite for Biostimulator Skin Renewal ($420) or the Executive Full Aesthetic Plan ($1,450)?',
+            actions: [
+              { label: 'Select Skin Renewal ($420)', treatmentId: 'biostimulator', doctorId: 'sterling', focusBooking: true },
+              { label: 'Select Executive Plan ($1,450)', treatmentId: 'executive-plan', doctorId: 'sterling', focusBooking: true }
+            ]
+          };
+        }
+
+        if (q.indexOf('book') !== -1 || q.indexOf('consult') !== -1 || q.indexOf('reserve') !== -1 || q.indexOf('slot') !== -1) {
+          var current = getTreatment();
+          return {
+            text: 'I have your reservation engine ready for ' + current.name + ' (' + current.priceLabel + ') in ' + state.location + '. Our earliest open suite is ' + days[state.dayIndex].fullLabel + ' at ' + state.slot + '. Tap below to enter your name and receive your instant pass.',
+            actions: [
+              { label: 'Open Reservation Form', focusBooking: true }
+            ]
+          };
+        }
+
+        return {
+          text: 'I can assist with transparent treatment pricing, recovery timelines, specialist availability in Zurich or Beverly Hills, or pre-configuring your private suite booking. Which protocol would you like to explore?',
+          actions: [
+            { label: '3D Smile Architecture ($190)', treatmentId: 'smile-arch', focusBooking: true },
+            { label: 'Executive Full Plan ($1,450)', treatmentId: 'executive-plan', focusBooking: true }
+          ]
+        };
+      }
+
+      function handleUserPrompt(text) {
+        var clean = text.trim();
+        if (!clean) return;
+        appendUserMessage(clean);
+        showTypingIndicator();
+        setTimeout(function () {
+          removeTypingIndicator();
+          var reply = generateConciergeReply(clean);
+          appendAiMessage(reply.text, reply.actions);
+        }, 460);
+      }
+
+      chatFormEl.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var val = chatInputEl.value;
+        chatInputEl.value = '';
+        handleUserPrompt(val);
+      });
+
+      document.getElementById('promptChips').addEventListener('click', function (e) {
+        var chip = e.target.closest('.chip');
+        if (!chip) return;
+        handleUserPrompt(chip.getAttribute('data-prompt'));
+      });
+
+      document.getElementById('heroAskBtn').addEventListener('click', scrollToConcierge);
+      document.getElementById('floatingConciergeBtn').addEventListener('click', scrollToConcierge);
+
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 36) {
+          navEl.classList.add('scrolled');
+        } else {
+          navEl.classList.remove('scrolled');
+        }
+      }, { passive: true });
+
+      // Initialize UI
+      renderTreatments();
+      renderDoctors();
+      renderDates();
+      renderSlots();
+      renderSummary();
+
+      appendAiMessage(
+        'Welcome to AURA Medical & Aesthetics. I am your 24/7 AI Concierge. Ask about protocols, downtime, or WhatsApp reminders—or tap a chip below and I will configure your private suite instantly.',
+        [
+          { label: 'Configure 3D Smile ($190)', treatmentId: 'smile-arch', focusBooking: true }
+        ]
+      );
+    })();
   </script>
 </body>
 </html>

@@ -2,229 +2,2471 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JARVIS Neural OS — Interactive Live Demo | Webstract Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>JARVIS NEURAL OS v2.2 — 30-Agent Autonomous Command HUD | Webstract Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: #06080E;
-      color: #F3F5FB;
-      min-height: 100vh;
-      overflow-x: hidden;
+    :root {
+      --bg-void: #04060B;
+      --bg-panel: rgba(8, 12, 22, 0.72);
+      --bg-panel-solid: #080C16;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-glow: rgba(56, 189, 248, 0.35);
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+
+      --eng-color: #38BDF8;
+      --eng-glow: rgba(56, 189, 248, 0.45);
+      --ai-color: #FBBF24;
+      --ai-glow: rgba(251, 191, 36, 0.45);
+      --creative-color: #34D399;
+      --creative-glow: rgba(52, 211, 153, 0.45);
+      --alert-color: #FB7185;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Space Grotesk', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* Full-bleed Orbital Canvas */
+    #orbital-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      z-index: 1;
+      cursor: crosshair;
+    }
+
+    /* Subtle tactical scanline + vignette overlay */
+    .hud-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 50%, transparent 45%, rgba(4, 6, 11, 0.72) 100%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.012) 0px,
+          rgba(255, 255, 255, 0.012) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+    }
+
+    /* Floating Hover Tooltip on Canvas */
+    .node-tooltip {
+      position: fixed;
+      z-index: 50;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(16px, -50%) scale(0.96);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      background: rgba(6, 10, 19, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 10px 13px;
+      min-width: 215px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 20px rgba(56, 189, 248, 0.12);
+    }
+
+    .node-tooltip.visible {
+      opacity: 1;
+      transform: translate(16px, -50%) scale(1);
+    }
+
+    .tt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .tt-id {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--eng-color);
+    }
+
+    .tt-div {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+    }
+
+    .tt-name {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .tt-spec {
+      font-size: 0.71rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+      margin-bottom: 7px;
+    }
+
+    .tt-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding-top: 6px;
+    }
+
+    .tt-meta span strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* HUD Shell Layout */
+    .hud-shell {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      display: grid;
+      grid-template-rows: 58px 1fr;
+      grid-template-columns: 300px 1fr 348px;
+      grid-template-areas:
+        "topbar topbar topbar"
+        "left center right";
+      gap: 14px;
+      padding: 12px 16px 16px;
+    }
+
+    /* Glassmorphic Panel Base */
+    .glass {
+      pointer-events: auto;
+      background: var(--bg-panel);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      position: relative;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    /* Stark-tech tactical corner accents */
+    .glass::before,
+    .glass::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      border-color: rgba(56, 189, 248, 0.45);
+      border-style: solid;
+    }
+
+    .glass::before {
+      top: -1px;
+      left: -1px;
+      border-width: 1.5px 0 0 1.5px;
+      border-top-left-radius: 14px;
+    }
+
+    .glass::after {
+      bottom: -1px;
+      right: -1px;
+      border-width: 0 1.5px 1.5px 0;
+      border-bottom-right-radius: 14px;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      grid-area: topbar;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      border-radius: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.28), rgba(56, 189, 248, 0.04));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .version-tag {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--eng-color);
+      letter-spacing: 0.06em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-top: 1px;
+    }
+
+    /* Division Legend Filter Pills */
+    .division-legend {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .div-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .div-pill:hover,
+    .div-pill.active {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .div-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--creative-color);
+      transition: all 0.25s ease;
+    }
+
+    .status-badge.active-mission {
+      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: var(--ai-color);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.2);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 10px currentColor;
+      animation: statusPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.78); }
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--eng-color);
+      color: var(--eng-color);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .sys-clock {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.06em;
+      min-width: 78px;
+      text-align: right;
+    }
+
+    /* LEFT PANEL: Telemetry & Oscilloscope */
+    .left-panel {
+      grid-area: left;
       display: flex;
       flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      padding: 15px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
     }
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 22px; border-bottom: 1px solid rgba(255,255,255,0.08);
-      background: rgba(10,13,22,0.92);
+
+    .section-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.92rem; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #34D399; box-shadow: 0 0 12px #34D399; }
-    .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.08em; color: #94A3B8; }
-    .main {
-      flex: 1; display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 18px;
-      padding: 20px; max-width: 1180px; width: 100%; margin: 0 auto;
+
+    .section-kicker .k-accent {
+      color: var(--eng-color);
     }
-    .panel {
-      background: #0C101B; border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 16px; padding: 18px; display: flex; flex-direction: column;
+
+    /* Oscilloscope Box */
+    .scope-wrap {
+      position: relative;
+      height: 118px;
+      border-radius: 10px;
+      background: rgba(4, 6, 11, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      overflow: hidden;
     }
-    .reactor-stage {
-      position: relative; flex: 1; min-height: 360px; display: flex;
-      align-items: center; justify-content: center; overflow: hidden;
-      border-radius: 12px;
-      background: radial-gradient(circle at 50% 50%, rgba(96,165,250,0.14), rgba(6,8,14,0.95) 68%);
+
+    #scope-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
-    .ring {
-      position: absolute; border-radius: 50%; border: 1px solid rgba(96,165,250,0.22);
+
+    .scope-overlay {
+      position: absolute;
+      top: 7px;
+      left: 9px;
+      right: 9px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.08em;
+      color: rgba(148, 163, 184, 0.75);
       pointer-events: none;
     }
-    .ring.r1 { width: 140px; height: 140px; border-color: rgba(253,230,138,0.45); animation: spin 16s linear infinite; border-style: dashed; }
-    .ring.r2 { width: 245px; height: 245px; animation: spinRev 28s linear infinite; }
-    .ring.r3 { width: 325px; height: 325px; border-color: rgba(255,255,255,0.07); }
-    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes spinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-    .core {
-      width: 96px; height: 96px; border-radius: 50%; z-index: 2;
-      background: radial-gradient(circle at 35% 30%, #FDE68A, #60A5FA 58%, #1E3A8A 100%);
-      box-shadow: 0 0 42px rgba(96,165,250,0.55), inset 0 0 18px rgba(255,255,255,0.5);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      cursor: pointer; transition: transform 0.25s ease;
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
     }
-    .core:hover { transform: scale(1.06); }
-    .core span { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 700; color: #06080E; letter-spacing: 0.1em; }
-    .node {
-      position: absolute; z-index: 3; padding: 8px 12px; border-radius: 999px;
-      background: rgba(12,16,27,0.94); border: 1px solid rgba(255,255,255,0.14);
-      font-size: 0.74rem; font-weight: 500; cursor: pointer; transition: all 0.22s ease;
-      display: flex; align-items: center; gap: 6px; white-space: nowrap;
+
+    .kpi-card {
+      background: rgba(4, 7, 14, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 10px 11px;
+      transition: border-color 0.2s ease;
     }
-    .node:hover, .node.active {
-      border-color: #FDE68A; color: #FDE68A;
-      box-shadow: 0 0 20px rgba(253,230,138,0.22); transform: scale(1.06);
+
+    .kpi-card:hover {
+      border-color: rgba(56, 189, 248, 0.28);
     }
-    .node .ndot { width: 6px; height: 6px; border-radius: 50%; background: #60A5FA; }
-    .node.active .ndot { background: #34D399; box-shadow: 0 0 8px #34D399; }
-    .missions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .btn {
-      padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(255,255,255,0.04); color: #F3F5FB; font-size: 0.78rem;
-      font-weight: 500; cursor: pointer; transition: all 0.2s ease;
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
-    .btn:hover { border-color: #FDE68A; background: rgba(253,230,138,0.1); color: #FDE68A; }
-    .btn.primary { background: #FDE68A; color: #06080E; border-color: #FDE68A; font-weight: 600; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-    .stat { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 12px; }
-    .stat-val { font-size: 1.2rem; font-weight: 700; color: #FDE68A; margin-top: 4px; }
-    .feed {
-      flex: 1; background: #070A12; border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 12px; padding: 12px; overflow-y: auto; max-height: 295px;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; line-height: 1.6;
+
+    .kpi-val {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
     }
-    .log-row { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); color: #CBD5E1; }
-    .log-row .ts { color: #64748B; margin-right: 6px; }
-    .log-row .ag { color: #60A5FA; font-weight: 600; }
-    .log-row .ok { color: #34D399; }
-    @media (max-width: 820px) {
-      .main { grid-template-columns: 1fr; }
-      .reactor-stage { min-height: 310px; }
+
+    .kpi-val.cyan { color: var(--eng-color); }
+    .kpi-val.gold { color: var(--ai-color); }
+    .kpi-val.mint { color: var(--creative-color); }
+
+    .kpi-sub {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Division Load Bars */
+    .div-loads {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(4, 7, 14, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+
+    .load-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      margin-bottom: 5px;
+    }
+
+    .load-row-name {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+    }
+
+    .load-row-pct {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .load-track {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .load-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Core Quick Actions */
+    .core-actions {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .mini-cmd-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--eng-color);
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mini-cmd-btn:hover {
+      background: rgba(56, 189, 248, 0.18);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
+    }
+
+    .mini-cmd-btn.secondary {
+      border-color: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+    }
+
+    .mini-cmd-btn.secondary:hover {
+      border-color: rgba(255, 255, 255, 0.26);
+      color: var(--text-primary);
+    }
+
+    /* CENTER STAGE OVERLAY (Minimal Floating Hint) */
+    .center-stage {
+      grid-area: center;
+      position: relative;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 6px;
+    }
+
+    .mission-banner {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(6, 10, 19, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .mission-banner strong {
+      color: var(--text-primary);
+    }
+
+    /* RIGHT PANEL: Mission Dispatch, Inspector & Comms */
+    .right-panel {
+      grid-area: right;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 15px;
+      overflow: hidden;
+    }
+
+    /* Mission Buttons */
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mission-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(4, 7, 14, 0.68);
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      overflow: hidden;
+    }
+
+    .mission-btn:hover {
+      border-color: rgba(56, 189, 248, 0.48);
+      background: rgba(56, 189, 248, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .mission-btn.active {
+      border-color: var(--ai-color);
+      background: rgba(251, 191, 36, 0.12);
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.18), inset 0 0 12px rgba(251, 191, 36, 0.08);
+    }
+
+    .mission-btn-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--eng-color);
+    }
+
+    .mission-btn.active .mission-btn-top {
+      color: var(--ai-color);
+    }
+
+    .mission-btn-code {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .mission-btn-title {
+      font-family: var(--font-display);
+      font-size: 0.77rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    /* Agent Inspector Card */
+    .inspector-card {
+      background: rgba(4, 7, 14, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 11px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .insp-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .insp-id-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 3px;
+    }
+
+    .insp-id {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--eng-color);
+      letter-spacing: 0.06em;
+    }
+
+    .insp-status {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      color: var(--creative-color);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .insp-name {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .insp-div-badge {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .insp-spec {
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      line-height: 1.42;
+    }
+
+    .insp-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 7px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-family: var(--font-mono);
+    }
+
+    .insp-m-label {
+      font-size: 0.56rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .insp-m-val {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    .insp-actions {
+      display: flex;
+      gap: 7px;
+    }
+
+    .ping-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(56, 189, 248, 0.08));
+      color: #E0F2FE;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ping-btn:hover {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.36), rgba(56, 189, 248, 0.14));
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.32);
+    }
+
+    .ping-btn:active {
+      transform: scale(0.98);
+    }
+
+    .cycle-btn {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .cycle-btn:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+      color: var(--text-primary);
+    }
+
+    /* Live Inter-Agent Comms Stream */
+    .comms-section {
+      flex: 1;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .comms-feed {
+      flex: 1;
+      background: rgba(3, 5, 10, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 9px 10px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      line-height: 1.5;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.22) transparent;
+    }
+
+    .log-entry {
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+      animation: logIn 0.24s ease;
+    }
+
+    .log-entry:last-child {
+      border-bottom: none;
+    }
+
+    @keyframes logIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .log-ts {
+      color: var(--text-muted);
+      margin-right: 6px;
+    }
+
+    .log-route {
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .log-msg {
+      color: #CBD5E1;
+    }
+
+    /* RESPONSIVE: Tablet & Mobile */
+    @media (max-width: 1120px) {
+      html, body {
+        overflow-y: auto;
+        overflow-x: hidden;
+        height: auto;
+      }
+
+      #orbital-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+      }
+
+      .hud-shell {
+        position: relative;
+        inset: auto;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 10px;
+      }
+
+      .topbar {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px 14px;
+      }
+
+      .division-legend {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .center-stage {
+        min-height: 430px;
+        justify-content: flex-end;
+      }
+
+      .right-panel {
+        order: 2;
+        overflow: visible;
+      }
+
+      .left-panel {
+        order: 3;
+        overflow: visible;
+      }
+
+      .comms-feed {
+        max-height: 240px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .brand-sub { display: none; }
+      .sys-clock { display: none; }
+      .mission-grid { grid-template-columns: 1fr; }
+      .center-stage { min-height: 360px; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand"><span class="dot"></span> JARVIS NEURAL HUD · LIVE INTERACTIVE SANDBOX</div>
-    <div class="mono" id="clock">30 AGENTS ONLINE · 12ms LINK</div>
-  </header>
+  <!-- Full-bleed 3D Stark-Tech Orbital Canvas -->
+  <canvas id="orbital-canvas" aria-label="JARVIS 30-Agent Orbital Neural Command Matrix"></canvas>
+  <div class="hud-vignette"></div>
 
-  <main class="main">
-    <section class="panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+  <!-- Floating Interactive Node Hover Tooltip -->
+  <div class="node-tooltip" id="node-tooltip" role="tooltip">
+    <div class="tt-head">
+      <span class="tt-id" id="tt-id">AG-05</span>
+      <span class="tt-div" id="tt-div">ENGINEERING</span>
+    </div>
+    <div class="tt-name" id="tt-name">3D / Canvas Architect</div>
+    <div class="tt-spec" id="tt-spec">Real-time WebGL, HiDPI Canvas & spatial HUD engines</div>
+    <div class="tt-meta">
+      <span>LOAD <strong id="tt-load">42%</strong></span>
+      <span>PING <strong id="tt-ping">11ms</strong></span>
+      <span>CLICK TO INSPECT</span>
+    </div>
+  </div>
+
+  <!-- Glassmorphic HUD Interface -->
+  <div class="hud-shell">
+    <!-- TOP BAR -->
+    <header class="topbar glass">
+      <div class="brand-group">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" stroke-opacity="0.45"></circle>
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
+          </svg>
+        </div>
         <div>
-          <div class="mono">ORCHESTRATION MATRIX</div>
-          <h2 style="font-size:1.05rem;margin-top:2px;">Click any Agent or Dispatch a Live Mission</h2>
-        </div>
-        <span class="mono" style="color:#34D399;" id="hud-state">STANDBY</span>
-      </div>
-
-      <div class="reactor-stage" id="stage">
-        <div class="ring r1"></div>
-        <div class="ring r2"></div>
-        <div class="ring r3"></div>
-        <div class="core" id="core" title="Pulse All Agents">
-          <span>JARVIS</span>
-          <span style="font-size:0.56rem;opacity:0.8;">CORE v2.2</span>
+          <div class="brand-title">
+            JARVIS NEURAL OS
+            <span class="version-tag">CORE v2.2</span>
+          </div>
+          <div class="brand-sub">30-AGENT AUTONOMOUS COMMAND MATRIX · WEBSTRACT STUDIO</div>
         </div>
       </div>
 
-      <div class="missions">
-        <button class="btn primary" onclick="dispatchMission('saas')">⚡ Dispatch: Build SaaS MVP</button>
-        <button class="btn" onclick="dispatchMission('reel')">🎬 Dispatch: Produce Viral Reel</button>
-        <button class="btn" onclick="dispatchMission('growth')">📈 Dispatch: Launch Lead Engine</button>
+      <div class="division-legend" role="group" aria-label="Filter Divisions">
+        <button class="div-pill active" data-filter="all">
+          <span class="div-dot" style="background:#F1F5F9;box-shadow:0 0 8px #F1F5F9;"></span>
+          ALL (30)
+        </button>
+        <button class="div-pill" data-filter="engineering">
+          <span class="div-dot" style="background:#38BDF8;box-shadow:0 0 8px #38BDF8;"></span>
+          ENGINEERING (10)
+        </button>
+        <button class="div-pill" data-filter="ai">
+          <span class="div-dot" style="background:#FBBF24;box-shadow:0 0 8px #FBBF24;"></span>
+          AI / DATA (10)
+        </button>
+        <button class="div-pill" data-filter="creative">
+          <span class="div-dot" style="background:#34D399;box-shadow:0 0 8px #34D399;"></span>
+          CREATIVE / GROWTH (10)
+        </button>
       </div>
-    </section>
 
-    <section class="panel">
-      <div class="stats">
-        <div class="stat"><div class="mono">ACTIVE AGENTS</div><div class="stat-val" id="st-active">6 / 30</div></div>
-        <div class="stat"><div class="mono">MISSIONS RUN</div><div class="stat-val" id="st-runs">1</div></div>
-        <div class="stat"><div class="mono">AVG LATENCY</div><div class="stat-val" id="st-lat">14ms</div></div>
+      <div class="topbar-right">
+        <div class="status-badge" id="system-status-badge">
+          <span class="pulse-dot"></span>
+          <span id="system-status-text">MESH NOMINAL</span>
+        </div>
+        <button class="icon-btn" id="toggle-orbit-btn" title="Pause / Resume Orbital Motion" aria-label="Pause or Resume Orbital Motion">
+          <svg id="orbit-icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="8" y1="5" x2="8" y2="19"></line>
+            <line x1="16" y1="5" x2="16" y2="19"></line>
+          </svg>
+          <svg id="orbit-icon-play" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+        </button>
+        <div class="sys-clock" id="sys-clock">00:00:00 UTC</div>
       </div>
-      <div class="mono" style="margin-bottom:8px;">REAL-TIME AGENT TELEMETRY STREAM</div>
-      <div class="feed" id="feed"></div>
-    </section>
-  </main>
+    </header>
+
+    <!-- LEFT PANEL: Telemetry Waveform & System Metrics -->
+    <aside class="left-panel glass">
+      <div>
+        <div class="section-kicker">
+          <span>NEURAL TELEMETRY WAVEFORM</span>
+          <span class="k-accent" id="scope-freq">60.0 HZ</span>
+        </div>
+        <div class="scope-wrap">
+          <canvas id="scope-canvas"></canvas>
+          <div class="scope-overlay">
+            <span>CH-1 SYNAPTIC BUS</span>
+            <span id="scope-amp">AMP 1.04x</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-kicker">
+          <span>SWARM TELEMETRY</span>
+          <span>REAL-TIME</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2"><circle cx="12" cy="12" r="9"></circle><path d="M9 12l2 2 4-4"></path></svg>
+              ACTIVE AGENTS
+            </div>
+            <div class="kpi-val mint" id="kpi-agents">30/30</div>
+            <div class="kpi-sub">3 RINGS LOCKED</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+              MESH LATENCY
+            </div>
+            <div class="kpi-val cyan" id="kpi-latency">11ms</div>
+            <div class="kpi-sub">P99 ZERO-HOP</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              THROUGHPUT
+            </div>
+            <div class="kpi-val gold" id="kpi-throughput">4.2k tok/s</div>
+            <div class="kpi-sub" id="kpi-throughput-sub">STANDBY STREAM</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path></svg>
+              ACTIVE BEAMS
+            </div>
+            <div class="kpi-val" id="kpi-beams">04</div>
+            <div class="kpi-sub">NEURAL LINKS</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-kicker">
+          <span>DIVISION COMPUTE LOAD</span>
+          <span>AUTO-BALANCE</span>
+        </div>
+        <div class="div-loads">
+          <div>
+            <div class="load-row-head">
+              <span class="load-row-name">
+                <span class="div-dot" style="background:#38BDF8;"></span>
+                RING 01 · ENGINEERING
+              </span>
+              <span class="load-row-pct" id="load-eng-pct">34%</span>
+            </div>
+            <div class="load-track">
+              <div class="load-fill" id="load-eng-bar" style="width:34%;background:linear-gradient(90deg,#0284C7,#38BDF8);"></div>
+            </div>
+          </div>
+          <div>
+            <div class="load-row-head">
+              <span class="load-row-name">
+                <span class="div-dot" style="background:#FBBF24;"></span>
+                RING 02 · AI / DATA
+              </span>
+              <span class="load-row-pct" id="load-ai-pct">41%</span>
+            </div>
+            <div class="load-track">
+              <div class="load-fill" id="load-ai-bar" style="width:41%;background:linear-gradient(90deg,#D97706,#FBBF24);"></div>
+            </div>
+          </div>
+          <div>
+            <div class="load-row-head">
+              <span class="load-row-name">
+                <span class="div-dot" style="background:#34D399;"></span>
+                RING 03 · CREATIVE / GROWTH
+              </span>
+              <span class="load-row-pct" id="load-creative-pct">28%</span>
+            </div>
+            <div class="load-track">
+              <div class="load-fill" id="load-creative-bar" style="width:28%;background:linear-gradient(90deg,#059669,#34D399);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="core-actions">
+        <button class="mini-cmd-btn" id="core-sweep-btn">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+          PULSE CORE
+        </button>
+        <button class="mini-cmd-btn secondary" id="reset-standby-btn">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+          STANDBY
+        </button>
+      </div>
+    </aside>
+
+    <!-- CENTER STAGE: Transparent window over Orbital Canvas -->
+    <main class="center-stage">
+      <div class="mission-banner" id="center-banner">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+        <span id="center-banner-text">HOVER ANY NODE TO SCAN · CLICK TO INSPECT · CLICK CORE TO PULSE SWARM</span>
+      </div>
+    </main>
+
+    <!-- RIGHT PANEL: Mission Dispatch, Agent Inspector & Comms Stream -->
+    <aside class="right-panel glass">
+      <div>
+        <div class="section-kicker">
+          <span>MISSION DISPATCH</span>
+          <span class="k-accent" id="active-mission-code">READY</span>
+        </div>
+        <div class="mission-grid">
+          <button class="mission-btn" data-mission="saas">
+            <div class="mission-btn-top">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+              <span class="mission-btn-code">OP-01</span>
+            </div>
+            <div class="mission-btn-title">Build SaaS Flagship</div>
+          </button>
+
+          <button class="mission-btn" data-mission="ad">
+            <div class="mission-btn-top">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                <rect x="1" y="5" width="15" height="14" rx="2"></rect>
+              </svg>
+              <span class="mission-btn-code">OP-02</span>
+            </div>
+            <div class="mission-btn-title">Produce Commercial Ad</div>
+          </button>
+
+          <button class="mission-btn" data-mission="growth">
+            <div class="mission-btn-top">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                <polyline points="17 6 23 6 23 12"></polyline>
+              </svg>
+              <span class="mission-btn-code">OP-03</span>
+            </div>
+            <div class="mission-btn-title">Launch Growth Engine</div>
+          </button>
+
+          <button class="mission-btn" data-mission="security">
+            <div class="mission-btn-top">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+              <span class="mission-btn-code">OP-04</span>
+            </div>
+            <div class="mission-btn-title">Run Security Audit</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Agent Inspector Card -->
+      <div>
+        <div class="section-kicker">
+          <span>AGENT INSPECTOR</span>
+          <span>NODE LOCK</span>
+        </div>
+        <div class="inspector-card" id="inspector-card">
+          <div class="insp-header">
+            <div>
+              <div class="insp-id-row">
+                <span class="insp-id" id="insp-id">AG-05</span>
+                <span class="insp-status" id="insp-status">
+                  <span class="div-dot" style="width:5px;height:5px;background:currentColor;"></span>
+                  <span id="insp-status-text">ONLINE</span>
+                </span>
+              </div>
+              <div class="insp-name" id="insp-name">3D / Canvas Architect</div>
+            </div>
+            <span class="insp-div-badge" id="insp-div">ENGINEERING</span>
+          </div>
+
+          <div class="insp-spec" id="insp-spec">
+            Real-time WebGL shaders, HiDPI Canvas orbital engines, spatial telemetry rendering, and 60fps interaction physics.
+          </div>
+
+          <div class="insp-metrics">
+            <div>
+              <div class="insp-m-label">RING ORBIT</div>
+              <div class="insp-m-val" id="insp-ring">RING 01</div>
+            </div>
+            <div>
+              <div class="insp-m-label">NEURAL LOAD</div>
+              <div class="insp-m-val" id="insp-load">38%</div>
+            </div>
+            <div>
+              <div class="insp-m-label">LINK RTT</div>
+              <div class="insp-m-val" id="insp-rtt">10ms</div>
+            </div>
+          </div>
+
+          <div class="insp-actions">
+            <button class="ping-btn" id="ping-agent-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 2L11 13"></path>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+              PING AGENT
+            </button>
+            <button class="cycle-btn" id="next-agent-btn" title="Inspect Next Agent">NEXT</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Inter-Agent Comms Stream -->
+      <div class="comms-section">
+        <div class="section-kicker">
+          <span>INTER-AGENT COMMS STREAM</span>
+          <span class="k-accent" id="comms-count">LIVE BUS</span>
+        </div>
+        <div class="comms-feed" id="comms-feed" aria-live="polite"></div>
+      </div>
+    </aside>
+  </div>
 
   <script>
-    const AGENTS = [
-      { id: '01', name: '01 Full-Stack', angle: -90, role: 'Next.js, APIs & Cloud Deploy' },
-      { id: '06', name: '06 AI Architect', angle: -30, role: 'LLM Agents, RAG & Automation' },
-      { id: '17', name: '17 UI/UX Lead', angle: 30, role: 'Design Systems & Conversion UX' },
-      { id: '21', name: '21 Video Studio', angle: 90, role: '1080×1920 Reels & Motion' },
-      { id: '22', name: '22 Audio DSP', angle: 150, role: 'Mixing, Mastering & -14 LUFS' },
-      { id: '25', name: '25 Growth & SEO', angle: 210, role: 'Lead Pipelines & Paid Funnels' }
-    ];
+    (function () {
+      'use strict';
 
-    const stage = document.getElementById('stage');
-    const feed = document.getElementById('feed');
-    let runs = 1;
-
-    function nowTs() {
-      return new Date().toTimeString().slice(0, 8);
-    }
-
-    function addLog(agent, msg, ok) {
-      const row = document.createElement('div');
-      row.className = 'log-row';
-      row.innerHTML = '<span class="ts">[' + nowTs() + ']</span> <span class="ag">' + agent + '</span> ' + (ok ? '<span class="ok">' + msg + '</span>' : msg);
-      feed.prepend(row);
-    }
-
-    AGENTS.forEach((ag) => {
-      const el = document.createElement('button');
-      el.className = 'node';
-      el.id = 'ag-' + ag.id;
-      const rad = (ag.angle * Math.PI) / 180;
-      const rx = 132, ry = 120;
-      el.style.left = 'calc(50% + ' + Math.round(Math.cos(rad) * rx) + 'px)';
-      el.style.top = 'calc(50% + ' + Math.round(Math.sin(rad) * ry) + 'px)';
-      el.style.transform = 'translate(-50%, -50%)';
-      el.innerHTML = '<span class="ndot"></span>' + ag.name;
-      el.onclick = () => {
-        document.querySelectorAll('.node').forEach((n) => n.classList.remove('active'));
-        el.classList.add('active');
-        document.getElementById('hud-state').textContent = 'FOCUSED · AGENT ' + ag.id;
-        addLog('[' + ag.name + ']', 'Diagnostics green — ready for ' + ag.role + '.', true);
-      };
-      stage.appendChild(el);
-    });
-
-    function dispatchMission(type) {
-      runs++;
-      document.getElementById('st-runs').textContent = String(runs);
-      document.getElementById('st-lat').textContent = (11 + Math.floor(Math.random() * 8)) + 'ms';
-      document.getElementById('hud-state').textContent = 'EXECUTING MISSION';
-
-      const scripts = {
-        saas: [
-          ['06', 'Scoped database schema, auth & AI API routes in 0.8s.'],
-          ['17', 'Generated responsive dark-luxury UI kit & checkout flow.'],
-          ['01', 'Compiled production build, verified 0 errors & pushed live.']
-        ],
-        reel: [
-          ['21', 'Locked 1080×1920 60fps storyboard & kinetic subtitles.'],
-          ['22', 'Mastered narration & SFX bus to -14 LUFS broadcast spec.'],
-          ['25', 'Exported Shorts/Reels/TikTok cutdowns with CTR hooks.']
-        ],
-        growth: [
-          ['25', 'Enriched 50 verified high-intent SMB decision-makers.'],
-          ['17', 'Built custom micro-demo landing previews for top prospects.'],
-          ['06', 'Queued personalized outreach sequence awaiting approval.']
-        ]
+      /* =====================================================================
+         1. 30-AGENT AUTONOMOUS SPECIALIST ROSTER (3 CONCENTRIC DIVISIONS)
+      ===================================================================== */
+      const DIVISIONS = {
+        engineering: {
+          key: 'engineering',
+          label: 'ENGINEERING',
+          short: 'RING 01',
+          color: '#38BDF8',
+          rgb: '56, 189, 248',
+          ringIndex: 0,
+          speed: 0.14
+        },
+        ai: {
+          key: 'ai',
+          label: 'AI / DATA',
+          short: 'RING 02',
+          color: '#FBBF24',
+          rgb: '251, 191, 36',
+          ringIndex: 1,
+          speed: -0.095
+        },
+        creative: {
+          key: 'creative',
+          label: 'CREATIVE / GROWTH',
+          short: 'RING 03',
+          color: '#34D399',
+          rgb: '52, 211, 153',
+          ringIndex: 2,
+          speed: 0.068
+        }
       };
 
-      const steps = scripts[type] || scripts.saas;
-      steps.forEach((step, i) => {
-        setTimeout(() => {
-          document.querySelectorAll('.node').forEach((n) => n.classList.remove('active'));
-          const node = document.getElementById('ag-' + step[0]);
-          if (node) node.classList.add('active');
-          addLog('[Agent ' + step[0] + ']', step[1], i === steps.length - 1);
-          if (i === steps.length - 1) {
-            document.getElementById('hud-state').textContent = 'MISSION COMPLETE';
-          }
-        }, i * 650);
+      const AGENTS = [
+        // Ring 1: Engineering (01 - 10)
+        { id: 1, code: 'AG-01', name: 'Full-Stack Web Architect', division: 'engineering', spec: 'Next.js, TypeScript, distributed APIs, and production full-stack application builds.' },
+        { id: 2, code: 'AG-02', name: 'Mobile App Engineer', division: 'engineering', spec: 'Native iOS/Android, Flutter & React Native architectures with 120Hz fluidity.' },
+        { id: 3, code: 'AG-03', name: 'Cloud & DevOps Lead', division: 'engineering', spec: 'Zero-downtime Kubernetes, Terraform IaC, CI/CD pipelines, and edge scaling.' },
+        { id: 4, code: 'AG-04', name: 'Cybersecurity Specialist', division: 'engineering', spec: 'Penetration testing, OWASP hardening, zero-trust IAM, and threat modeling.' },
+        { id: 5, code: 'AG-05', name: '3D / Canvas Architect', division: 'engineering', spec: 'Real-time WebGL shaders, HiDPI Canvas orbital engines, and spatial HUD telemetry.' },
+        { id: 6, code: 'AG-06', name: 'Systems & Core Runtime', division: 'engineering', spec: 'Rust/Go high-throughput microservices, memory profiling, and low-latency buses.' },
+        { id: 7, code: 'AG-07', name: 'Database Architect', division: 'engineering', spec: 'PostgreSQL sharding, Redis caching clusters, query tuning, and schema integrity.' },
+        { id: 8, code: 'AG-08', name: 'API & Integration Mesh', division: 'engineering', spec: 'GraphQL federation, webhook orchestration, Stripe/OAuth billing & partner SDKs.' },
+        { id: 9, code: 'AG-09', name: 'QA & Verification Bot', division: 'engineering', spec: 'Autonomous Playwright E2E suites, regression fuzzing, and load stress-testing.' },
+        { id: 10, code: 'AG-10', name: 'Edge & Performance Eng', division: 'engineering', spec: 'Core Web Vitals optimization, CDN edge workers, and sub-15ms global delivery.' },
+
+        // Ring 2: AI / Data (11 - 20)
+        { id: 11, code: 'AG-11', name: 'AI Systems Architect', division: 'ai', spec: 'Multi-agent orchestration graphs, tool-calling protocols, and autonomous loops.' },
+        { id: 12, code: 'AG-12', name: 'LLM Reasoning Engineer', division: 'ai', spec: 'Structured decoding, chain-of-thought evals, and latency-optimized inference.' },
+        { id: 13, code: 'AG-13', name: 'Data Science Lead', division: 'ai', spec: 'Statistical forecasting, cohort modeling, and real-time anomaly detection.' },
+        { id: 14, code: 'AG-14', name: 'Computer Vision Specialist', division: 'ai', spec: 'Multimodal visual QA, real-time object tracking, and generative frame synthesis.' },
+        { id: 15, code: 'AG-15', name: 'RAG & Vector Architect', division: 'ai', spec: 'Hybrid semantic retrieval, embeddings indexing, and zero-hallucination grounding.' },
+        { id: 16, code: 'AG-16', name: 'Voice & Speech AI', division: 'ai', spec: 'Sub-200ms duplex speech-to-speech pipelines, TTS synthesis, and acoustic VAD.' },
+        { id: 17, code: 'AG-17', name: 'MLOps & Eval Pipeline', division: 'ai', spec: 'Model fine-tuning, automated benchmark harnesses, and GPU inference telemetry.' },
+        { id: 18, code: 'AG-18', name: 'Telemetry & BI Analyst', division: 'ai', spec: 'Executive observability dashboards, funnel attribution, and KPI alerting.' },
+        { id: 19, code: 'AG-19', name: 'Automation & Workflow AI', division: 'ai', spec: 'Cross-app autonomous triggers, CRM enrichment, and headless browser ops.' },
+        { id: 20, code: 'AG-20', name: 'Security & Alignment AI', division: 'ai', spec: 'Prompt-injection defense, red-team auditing, PII redaction, and guardrail checks.' },
+
+        // Ring 3: Creative / Growth (21 - 30)
+        { id: 21, code: 'AG-21', name: 'UI/UX Design Director', division: 'creative', spec: 'Flagship design systems, glassmorphic spatial interfaces, and interaction polish.' },
+        { id: 22, code: 'AG-22', name: 'Motion & 3D Animator', division: 'creative', spec: 'Cinematic 3D product reels, kinetic typography, and broadcast motion graphics.' },
+        { id: 23, code: 'AG-23', name: 'Commercial Video Director', division: 'creative', spec: 'High-converting hero spots, AI-assisted storyboard pacing, and 4K color grading.' },
+        { id: 24, code: 'AG-24', name: 'Sound & Audio Designer', division: 'creative', spec: 'Spatial HUD foley, cinematic score mastering, and broadcast voiceover mixing.' },
+        { id: 25, code: 'AG-25', name: 'Brand Identity Strategist', division: 'creative', spec: 'Category positioning, visual language architecture, and luxury brand guidelines.' },
+        { id: 26, code: 'AG-26', name: 'Conversion Copy Chief', division: 'creative', spec: 'Direct-response landing architecture, VSL scripts, and high-trust microcopy.' },
+        { id: 27, code: 'AG-27', name: 'Growth & Funnel Architect', division: 'creative', spec: 'Viral acquisition loops, automated onboarding sequences, and LTV expansion.' },
+        { id: 28, code: 'AG-28', name: 'SEO & Authority Engine', division: 'creative', spec: 'Technical schema dominance, programmatic content clusters, and search capture.' },
+        { id: 29, code: 'AG-29', name: 'Paid Media Strategist', division: 'creative', spec: 'Meta/Google/YouTube creative testing, ROAS optimization, and retargeting grids.' },
+        { id: 30, code: 'AG-30', name: 'Client Launch Producer', division: 'creative', spec: 'End-to-end delivery orchestration, stakeholder demos, and launch-day war room.' }
+      ];
+
+      // Initialize orbital coordinates and runtime state for each agent
+      const ringCounters = { engineering: 0, ai: 0, creative: 0 };
+      AGENTS.forEach(function (ag) {
+        const idx = ringCounters[ag.division]++;
+        ag.angle = (idx / 10) * Math.PI * 2 + (DIVISIONS[ag.division].ringIndex * 0.31);
+        ag.baseLoad = 22 + ((ag.id * 17) % 34);
+        ag.load = ag.baseLoad;
+        ag.rtt = 8 + ((ag.id * 7) % 8);
+        ag.active = false;
+        ag.energy = 0;       // 0..1 glow intensity
+        ag.pulseRing = 0;    // 0..1 expanding halo
+        ag.x = 0;
+        ag.y = 0;
+        ag.depth = 1;
+        ag.screenRadius = 7;
       });
-    }
 
-    document.getElementById('core').onclick = () => dispatchMission('saas');
+      /* =====================================================================
+         2. MISSION DEFINITIONS & COLLABORATION CHOREOGRAPHY
+      ===================================================================== */
+      const MISSIONS = {
+        saas: {
+          code: 'OP-01 · SAAS FLAGSHIP',
+          title: 'Build SaaS Flagship',
+          agents: [1, 3, 5, 7, 8, 11, 15, 21, 26],
+          links: [
+            [1, 21], [1, 7], [1, 8], [5, 21], [11, 15], [11, 1], [3, 1], [21, 26]
+          ],
+          loads: { engineering: 88, ai: 74, creative: 62 },
+          throughput: '14.6k tok/s',
+          logs: [
+            ['CORE', 'AG-01', 'Dispatching SaaS Flagship blueprint: multi-tenant Next.js + billing mesh.'],
+            ['AG-21', 'AG-05', 'Syncing dark-mode design tokens & spatial WebGL hero specs.'],
+            ['AG-07', 'AG-08', 'Provisioned sharded Postgres cluster + Stripe webhook gateway.'],
+            ['AG-11', 'AG-15', 'Wiring autonomous AI copilot with hybrid vector RAG index.'],
+            ['AG-03', 'AG-01', 'Edge preview deployment live on global CDN (11ms TTFB).']
+          ]
+        },
+        ad: {
+          code: 'OP-02 · COMMERCIAL AD',
+          title: 'Produce Commercial Ad',
+          agents: [5, 14, 16, 21, 22, 23, 24, 25, 26],
+          links: [
+            [23, 22], [23, 26], [22, 5], [23, 24], [14, 22], [16, 24], [25, 21]
+          ],
+          loads: { engineering: 46, ai: 68, creative: 94 },
+          throughput: '12.9k tok/s',
+          logs: [
+            ['CORE', 'AG-23', 'Initiating 4K flagship commercial production pipeline.'],
+            ['AG-26', 'AG-23', 'Locked 30-second high-retention hook script & CTA cadence.'],
+            ['AG-14', 'AG-22', 'Generated photorealistic storyboard keyframes & 3D camera paths.'],
+            ['AG-16', 'AG-24', 'Mastered spatial foley stem + studio voiceover at -14 LUFS.'],
+            ['AG-23', 'CORE', 'Final 16:9 + 9:16 commercial masters rendered and color-graded.']
+          ]
+        },
+        growth: {
+          code: 'OP-03 · GROWTH ENGINE',
+          title: 'Launch Growth Engine',
+          agents: [1, 10, 13, 18, 19, 26, 27, 28, 29, 30],
+          links: [
+            [27, 28], [27, 29], [26, 27], [13, 18], [18, 29], [19, 27], [10, 28], [30, 27]
+          ],
+          loads: { engineering: 54, ai: 82, creative: 91 },
+          throughput: '16.4k tok/s',
+          logs: [
+            ['CORE', 'AG-27', 'Deploying full-funnel autonomous acquisition & retention engine.'],
+            ['AG-28', 'AG-10', 'Shipped 140 programmatic landing pages scoring 99/100 CWV.'],
+            ['AG-13', 'AG-29', 'Identified top 3 high-ROAS creative angles via predictive cohorting.'],
+            ['AG-19', 'AG-27', 'Automated CRM lead scoring + instant personalized outreach flows.'],
+            ['AG-18', 'AG-30', 'Live attribution dashboard streaming conversion telemetry.']
+          ]
+        },
+        security: {
+          code: 'OP-04 · SECURITY AUDIT',
+          title: 'Run Security Audit',
+          agents: [3, 4, 6, 7, 8, 9, 17, 20],
+          links: [
+            [4, 3], [4, 8], [4, 20], [6, 4], [7, 4], [9, 4], [17, 20]
+          ],
+          loads: { engineering: 93, ai: 79, creative: 24 },
+          throughput: '11.8k tok/s',
+          logs: [
+            ['CORE', 'AG-04', 'Elevating perimeter defense: initiating full-stack zero-trust audit.'],
+            ['AG-04', 'AG-08', 'Fuzzed 64 API endpoints; verified JWT rotation & rate-limit guards.'],
+            ['AG-20', 'AG-17', 'Completed 1,200 adversarial prompt-injection red-team probes.'],
+            ['AG-09', 'AG-06', 'Validated memory safety, TLS 1.3 ciphers, and container isolation.'],
+            ['AG-04', 'CORE', 'Audit complete: 0 critical findings. Compliance seal issued.']
+          ]
+        }
+      };
 
-    addLog('[JARVIS Core]', 'Neural Bridge active · 30 specialist agents synced.', true);
-    addLog('[Webstract Studio]', 'Interactive HUD sandbox ready — click any mission button to test live orchestration.', false);
+      /* =====================================================================
+         3. STATE & DOM REFERENCES
+      ===================================================================== */
+      const state = {
+        paused: false,
+        filter: 'all',
+        selectedAgentId: 5,
+        hoveredAgentId: null,
+        activeMissionKey: null,
+        missionTimers: [],
+        beams: [],
+        shockwaves: [],
+        stars: [],
+        mouse: { x: 0, y: 0, normX: 0, normY: 0, inside: false },
+        time: 0,
+        lastFrame: performance.now(),
+        scopeEnergy: 1.0,
+        scopeBoost: 0,
+        corePulse: 0,
+        cx: 0,
+        cy: 0,
+        baseRadius: 200
+      };
+
+      const canvas = document.getElementById('orbital-canvas');
+      const ctx = canvas.getContext('2d');
+      const scopeCanvas = document.getElementById('scope-canvas');
+      const scopeCtx = scopeCanvas.getContext('2d');
+
+      const tooltipEl = document.getElementById('node-tooltip');
+      const commsFeedEl = document.getElementById('comms-feed');
+      const statusBadgeEl = document.getElementById('system-status-badge');
+      const statusTextEl = document.getElementById('system-status-text');
+      const centerBannerTextEl = document.getElementById('center-banner-text');
+      const activeMissionCodeEl = document.getElementById('active-mission-code');
+
+      /* =====================================================================
+         4. STARFIELD & CANVAS RESIZING (HiDPI)
+      ===================================================================== */
+      function initStars() {
+        state.stars = [];
+        for (let i = 0; i < 110; i++) {
+          state.stars.push({
+            x: Math.random(),
+            y: Math.random(),
+            r: Math.random() * 1.3 + 0.3,
+            a: Math.random() * 0.45 + 0.1,
+            twinkle: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function resizeCanvases() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        canvas.style.width = w + 'px';
+        canvas.style.height = h + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Compute ideal orbital center so it sits cleanly between floating panels on desktop
+        if (w > 1120) {
+          const leftEdge = 316;
+          const rightEdge = w - 364;
+          state.cx = (leftEdge + rightEdge) * 0.5;
+          state.cy = (h + 58) * 0.5;
+          const availW = rightEdge - leftEdge;
+          const availH = h - 96;
+          state.baseRadius = Math.max(135, Math.min(availW, availH) * 0.41);
+        } else {
+          state.cx = w * 0.5;
+          state.cy = Math.min(h * 0.42, 310);
+          state.baseRadius = Math.max(108, Math.min(w * 0.4, 185));
+        }
+
+        // Resize oscilloscope canvas
+        const sRect = scopeCanvas.getBoundingClientRect();
+        if (sRect.width > 0 && sRect.height > 0) {
+          scopeCanvas.width = Math.floor(sRect.width * dpr);
+          scopeCanvas.height = Math.floor(sRect.height * dpr);
+          scopeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+      }
+
+      /* =====================================================================
+         5. NEURAL BEAMS & SHOCKWAVES ENGINE
+      ===================================================================== */
+      function spawnBeam(fromAgentOrCore, toAgentId, options) {
+        const opts = options || {};
+        const target = AGENTS.find(function (a) { return a.id === toAgentId; });
+        if (!target) return;
+
+        const color = opts.color || DIVISIONS[target.division].color;
+        const rgb = opts.rgb || DIVISIONS[target.division].rgb;
+        state.beams.push({
+          fromId: fromAgentOrCore, // 'CORE' or agent numeric id
+          toId: toAgentId,
+          color: color,
+          rgb: rgb,
+          progress: 0,
+          speed: opts.speed || (0.65 + Math.random() * 0.35),
+          life: 1.0,
+          decay: opts.decay || 0.28,
+          curveSign: (Math.random() > 0.5 ? 1 : -1) * (0.18 + Math.random() * 0.22),
+          width: opts.width || 2.2,
+          persistent: Boolean(opts.persistent)
+        });
+
+        target.energy = Math.min(1, target.energy + 0.65);
+        target.pulseRing = 0.01;
+        state.scopeBoost = Math.min(2.6, state.scopeBoost + 0.42);
+      }
+
+      function spawnShockwave(x, y, rgb, maxRadius) {
+        state.shockwaves.push({
+          x: x,
+          y: y,
+          rgb: rgb || '56, 189, 248',
+          radius: 18,
+          maxRadius: maxRadius || state.baseRadius * 1.12,
+          alpha: 0.72
+        });
+      }
+
+      /* =====================================================================
+         6. COMMS STREAM & UI UPDATERS
+      ===================================================================== */
+      function formatTime(date) {
+        const hh = String(date.getHours()).padStart(2, '0');
+        const mm = String(date.getMinutes()).padStart(2, '0');
+        const ss = String(date.getSeconds()).padStart(2, '0');
+        return hh + ':' + mm + ':' + ss;
+      }
+
+      function pushLog(fromCode, toCode, message, colorHex) {
+        const row = document.createElement('div');
+        row.className = 'log-entry';
+        const ts = formatTime(new Date());
+        const col = colorHex || '#38BDF8';
+        row.innerHTML =
+          '<span class="log-ts">' + ts + '</span>' +
+          '<span class="log-route" style="color:' + col + ';">' + fromCode + ' &rarr; ' + toCode + '</span>' +
+          '<span class="log-msg">' + message + '</span>';
+        commsFeedEl.prepend(row);
+
+        while (commsFeedEl.children.length > 36) {
+          commsFeedEl.removeChild(commsFeedEl.lastChild);
+        }
+      }
+
+      function updateInspector(agentId) {
+        const ag = AGENTS.find(function (a) { return a.id === agentId; });
+        if (!ag) return;
+        state.selectedAgentId = ag.id;
+        const div = DIVISIONS[ag.division];
+
+        const idEl = document.getElementById('insp-id');
+        idEl.textContent = ag.code;
+        idEl.style.color = div.color;
+        idEl.style.background = 'rgba(' + div.rgb + ', 0.16)';
+
+        document.getElementById('insp-name').textContent = ag.name;
+        document.getElementById('insp-spec').textContent = ag.spec;
+
+        const divBadge = document.getElementById('insp-div');
+        divBadge.textContent = div.label;
+        divBadge.style.color = div.color;
+        divBadge.style.borderColor = 'rgba(' + div.rgb + ', 0.35)';
+
+        document.getElementById('insp-ring').textContent = div.short;
+        document.getElementById('insp-load').textContent = Math.round(ag.load) + '%';
+        document.getElementById('insp-rtt').textContent = ag.rtt + 'ms';
+
+        const statusEl = document.getElementById('insp-status');
+        const statusText = document.getElementById('insp-status-text');
+        if (ag.active) {
+          statusEl.style.color = '#FBBF24';
+          statusText.textContent = 'EXECUTING';
+        } else {
+          statusEl.style.color = '#34D399';
+          statusText.textContent = 'ONLINE';
+        }
+
+        const card = document.getElementById('inspector-card');
+        card.style.borderColor = 'rgba(' + div.rgb + ', 0.35)';
+      }
+
+      function setDivisionLoads(eng, ai, creative) {
+        document.getElementById('load-eng-pct').textContent = eng + '%';
+        document.getElementById('load-eng-bar').style.width = eng + '%';
+        document.getElementById('load-ai-pct').textContent = ai + '%';
+        document.getElementById('load-ai-bar').style.width = ai + '%';
+        document.getElementById('load-creative-pct').textContent = creative + '%';
+        document.getElementById('load-creative-bar').style.width = creative + '%';
+      }
+
+      /* =====================================================================
+         7. MISSION DISPATCH & CORE DIAGNOSTICS
+      ===================================================================== */
+      function clearMissionTimers() {
+        state.missionTimers.forEach(function (t) { clearTimeout(t); });
+        state.missionTimers = [];
+      }
+
+      function resetToStandby(silent) {
+        clearMissionTimers();
+        state.activeMissionKey = null;
+        AGENTS.forEach(function (a) {
+          a.active = false;
+          a.load = a.baseLoad;
+        });
+        state.beams = state.beams.filter(function (b) { return !b.persistent; });
+
+        document.querySelectorAll('.mission-btn').forEach(function (btn) {
+          btn.classList.remove('active');
+        });
+        statusBadgeEl.classList.remove('active-mission');
+        statusTextEl.textContent = 'MESH NOMINAL';
+        activeMissionCodeEl.textContent = 'READY';
+        document.getElementById('kpi-throughput').textContent = '4.2k tok/s';
+        document.getElementById('kpi-throughput-sub').textContent = 'STANDBY STREAM';
+        centerBannerTextEl.textContent = 'HOVER ANY NODE TO SCAN · CLICK TO INSPECT · CLICK CORE TO PULSE SWARM';
+        setDivisionLoads(34, 41, 28);
+        updateInspector(state.selectedAgentId);
+
+        if (!silent) {
+          pushLog('CORE', 'SWARM', 'All 30 specialist agents returned to nominal standby orbit.', '#34D399');
+        }
+      }
+
+      function launchMission(missionKey) {
+        const mission = MISSIONS[missionKey];
+        if (!mission) return;
+
+        clearMissionTimers();
+        state.activeMissionKey = missionKey;
+        state.corePulse = 1.0;
+        state.scopeBoost = 2.2;
+
+        // Reset previous active flags
+        AGENTS.forEach(function (a) {
+          a.active = mission.agents.indexOf(a.id) !== -1;
+          a.load = a.active ? Math.min(96, a.baseLoad + 46) : a.baseLoad;
+          if (a.active) {
+            a.energy = 1.0;
+            a.pulseRing = 0.01;
+          }
+        });
+
+        // Clear old persistent beams
+        state.beams = [];
+
+        // Update UI states
+        document.querySelectorAll('.mission-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.mission === missionKey);
+        });
+        statusBadgeEl.classList.add('active-mission');
+        statusTextEl.textContent = 'MISSION ACTIVE';
+        activeMissionCodeEl.textContent = mission.code;
+        document.getElementById('kpi-throughput').textContent = mission.throughput;
+        document.getElementById('kpi-throughput-sub').textContent = mission.agents.length + ' AGENTS LOCKED';
+        centerBannerTextEl.textContent = 'ACTIVE OPERATION: ' + mission.title.toUpperCase() + ' · ' + mission.agents.length + ' SPECIALISTS COLLABORATING';
+        setDivisionLoads(mission.loads.engineering, mission.loads.ai, mission.loads.creative);
+
+        // Focus inspector on the mission lead agent
+        updateInspector(mission.agents[0]);
+
+        // Fire Core shockwave
+        spawnShockwave(state.cx, state.cy, '251, 191, 36', state.baseRadius * 1.15);
+
+        // Fire Core -> Active Specialist persistent neural beams
+        mission.agents.forEach(function (agId, idx) {
+          const t = setTimeout(function () {
+            spawnBeam('CORE', agId, { persistent: true, speed: 0.72, width: 2.3 });
+          }, idx * 85);
+          state.missionTimers.push(t);
+        });
+
+        // Fire Inter-Agent collaborative beams
+        mission.links.forEach(function (pair, idx) {
+          const t = setTimeout(function () {
+            const target = AGENTS.find(function (a) { return a.id === pair[1]; });
+            const div = target ? DIVISIONS[target.division] : DIVISIONS.engineering;
+            spawnBeam(pair[0], pair[1], {
+              persistent: true,
+              speed: 0.58,
+              width: 1.7,
+              color: div.color,
+              rgb: div.rgb
+            });
+          }, 420 + idx * 140);
+          state.missionTimers.push(t);
+        });
+
+        // Stream choreographed comms logs
+        mission.logs.forEach(function (entry, idx) {
+          const t = setTimeout(function () {
+            const color = entry[0] === 'CORE' ? '#FBBF24' : '#38BDF8';
+            pushLog(entry[0], entry[1], entry[2], color);
+            state.scopeBoost = Math.min(2.5, state.scopeBoost + 0.55);
+          }, idx * 650);
+          state.missionTimers.push(t);
+        });
+      }
+
+      function pulseCoreAll() {
+        state.corePulse = 1.0;
+        state.scopeBoost = 2.4;
+        spawnShockwave(state.cx, state.cy, '56, 189, 248', state.baseRadius * 1.25);
+        pushLog('CORE', 'ALL-30', 'Executing full-spectrum Arc-Reactor diagnostic sweep across 3 orbital rings.', '#38BDF8');
+
+        AGENTS.forEach(function (ag, i) {
+          setTimeout(function () {
+            spawnBeam('CORE', ag.id, { persistent: false, speed: 1.15, decay: 0.7, width: 1.6 });
+          }, (i % 10) * 45);
+        });
+      }
+
+      function pingSelectedAgent() {
+        const ag = AGENTS.find(function (a) { return a.id === state.selectedAgentId; });
+        if (!ag) return;
+        const div = DIVISIONS[ag.division];
+        state.corePulse = 0.85;
+        spawnBeam('CORE', ag.id, {
+          persistent: false,
+          speed: 1.1,
+          decay: 0.45,
+          width: 2.8,
+          color: div.color,
+          rgb: div.rgb
+        });
+        spawnShockwave(ag.x, ag.y, div.rgb, 52);
+        ag.rtt = 8 + Math.floor(Math.random() * 6);
+        document.getElementById('insp-rtt').textContent = ag.rtt + 'ms';
+        pushLog('CORE', ag.code, 'Direct neural ping acknowledged by ' + ag.name + ' (' + ag.rtt + 'ms RTT).', div.color);
+      }
+
+      /* =====================================================================
+         8. MAIN 60FPS ORBITAL CANVAS RENDERER
+      ===================================================================== */
+      function getAgentCoords(id) {
+        if (id === 'CORE') return { x: state.cx, y: state.cy };
+        const a = AGENTS.find(function (item) { return item.id === id; });
+        return a ? { x: a.x, y: a.y } : { x: state.cx, y: state.cy };
+      }
+
+      function drawOrbitalScene(dt) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const t = state.time;
+
+        // Deep obsidian void clear
+        ctx.fillStyle = '#04060B';
+        ctx.fillRect(0, 0, w, h);
+
+        // Parallax offset from pointer
+        const px = state.mouse.normX * 14;
+        const py = state.mouse.normY * 10;
+        const cx = state.cx + px;
+        const cy = state.cy + py;
+        const R = state.baseRadius;
+
+        // Ambient radial reactor aura
+        const bgGrad = ctx.createRadialGradient(cx, cy, 8, cx, cy, R * 1.45);
+        bgGrad.addColorStop(0, 'rgba(56, 189, 248, 0.14)');
+        bgGrad.addColorStop(0.38, 'rgba(15, 23, 42, 0.28)');
+        bgGrad.addColorStop(0.75, 'rgba(4, 6, 11, 0.06)');
+        bgGrad.addColorStop(1, 'rgba(4, 6, 11, 0)');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Starfield dust
+        for (let i = 0; i < state.stars.length; i++) {
+          const s = state.stars[i];
+          const tw = 0.55 + 0.45 * Math.sin(t * 1.4 + s.twinkle);
+          ctx.fillStyle = 'rgba(186, 230, 253, ' + (s.a * tw).toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(s.x * w + px * 0.25, s.y * h + py * 0.25, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Subtle radar sweep cone
+        const sweepAngle = (t * 0.42) % (Math.PI * 2);
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(sweepAngle);
+        const sweepGrad = ctx.createLinearGradient(0, 0, R * 1.15, 0);
+        sweepGrad.addColorStop(0, 'rgba(56, 189, 248, 0.10)');
+        sweepGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = sweepGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, R * 1.12, -0.22, 0.02);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Tactical crosshairs
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.06)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(cx - R * 1.24, cy);
+        ctx.lineTo(cx + R * 1.24, cy);
+        ctx.moveTo(cx, cy - R * 1.24);
+        ctx.lineTo(cx, cy + R * 1.24);
+        ctx.stroke();
+
+        // Precision Outer Compass Ring & Rotating Degree Ticks
+        const compassR = R * 1.13;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(0, 0, compassR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.rotate(t * 0.03);
+        for (let deg = 0; deg < 360; deg += 5) {
+          const rad = (deg * Math.PI) / 180;
+          const isMajor = deg % 30 === 0;
+          const isMid = deg % 15 === 0;
+          const len = isMajor ? 10 : (isMid ? 6 : 3);
+          ctx.strokeStyle = isMajor ? 'rgba(56, 189, 248, 0.42)' : 'rgba(148, 163, 184, 0.16)';
+          ctx.lineWidth = isMajor ? 1.4 : 0.8;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(rad) * compassR, Math.sin(rad) * compassR);
+          ctx.lineTo(Math.cos(rad) * (compassR + len), Math.sin(rad) * (compassR + len));
+          ctx.stroke();
+
+          if (isMajor && R > 130) {
+            ctx.save();
+            ctx.translate(Math.cos(rad) * (compassR + 20), Math.sin(rad) * (compassR + 20));
+            ctx.rotate(rad + Math.PI / 2);
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.42)';
+            ctx.font = '600 9px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(deg).padStart(3, '0'), 0, 0);
+            ctx.restore();
+          }
+        }
+        ctx.restore();
+
+        // 3 Concentric Division Orbital Rings (subtle 3D perspective ellipse tilt)
+        const tiltY = 0.88;
+        const ringRadii = [R * 0.48, R * 0.74, R * 1.0];
+        const ringDivKeys = ['engineering', 'ai', 'creative'];
+
+        ringDivKeys.forEach(function (key, i) {
+          const div = DIVISIONS[key];
+          const rad = ringRadii[i];
+          const dimmed = state.filter !== 'all' && state.filter !== key;
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.scale(1, tiltY);
+
+          // Main orbital track
+          ctx.strokeStyle = 'rgba(' + div.rgb + ', ' + (dimmed ? '0.07' : '0.24') + ')';
+          ctx.lineWidth = dimmed ? 1 : 1.3;
+          ctx.beginPath();
+          ctx.arc(0, 0, rad, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Rotating dashed telemetry arc
+          ctx.save();
+          ctx.rotate(t * div.speed * 1.4);
+          ctx.setLineDash([14, 24]);
+          ctx.strokeStyle = 'rgba(' + div.rgb + ', ' + (dimmed ? '0.06' : '0.32') + ')';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(0, 0, rad + 4, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.restore();
+        });
+
+        // Update all 30 agent positions
+        AGENTS.forEach(function (ag) {
+          const div = DIVISIONS[ag.division];
+          if (!state.paused) {
+            const speedBoost = ag.active ? 1.55 : 1.0;
+            ag.angle += div.speed * speedBoost * dt;
+          }
+          const rad = ringRadii[div.ringIndex];
+          ag.x = cx + Math.cos(ag.angle) * rad;
+          ag.y = cy + Math.sin(ag.angle) * rad * tiltY;
+          // Depth factor for subtle 3D scale (front nodes slightly larger/brighter)
+          ag.depth = 0.88 + 0.24 * ((Math.sin(ag.angle) + 1) * 0.5);
+          ag.screenRadius = (ag.active ? 7.8 : 6.0) * ag.depth;
+
+          // Smooth energy & halo decay
+          if (!ag.active) {
+            ag.energy = Math.max(0, ag.energy - dt * 0.45);
+          } else {
+            ag.energy = 0.78 + 0.22 * Math.sin(t * 4.5 + ag.id);
+          }
+
+          if (ag.pulseRing > 0) {
+            ag.pulseRing += dt * 1.15;
+            if (ag.pulseRing >= 1) ag.pulseRing = ag.active ? 0.01 : 0;
+          }
+        });
+
+        // Draw Shockwaves
+        for (let i = state.shockwaves.length - 1; i >= 0; i--) {
+          const sw = state.shockwaves[i];
+          sw.radius += dt * 360;
+          sw.alpha -= dt * 0.85;
+          if (sw.alpha <= 0 || sw.radius >= sw.maxRadius) {
+            state.shockwaves.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.strokeStyle = 'rgba(' + sw.rgb + ', ' + sw.alpha.toFixed(3) + ')';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Draw Live Curved Neural Data Beams
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (let i = state.beams.length - 1; i >= 0; i--) {
+          const b = state.beams[i];
+          const from = getAgentCoords(b.fromId);
+          const to = getAgentCoords(b.toId);
+
+          b.progress += dt * b.speed;
+          if (b.persistent) {
+            if (b.progress > 1) b.progress -= 1;
+          } else {
+            if (b.progress > 1) b.progress = 1;
+            b.life -= dt * b.decay;
+            if (b.life <= 0) {
+              state.beams.splice(i, 1);
+              continue;
+            }
+          }
+
+          const mx = (from.x + to.x) * 0.5;
+          const my = (from.y + to.y) * 0.5;
+          const dx = to.x - from.x;
+          const dy = to.y - from.y;
+          const cpx = mx - dy * b.curveSign;
+          const cpy = my + dx * b.curveSign;
+
+          // Base glowing energy curve
+          const alpha = (b.persistent ? 0.42 : 0.62 * b.life);
+          ctx.strokeStyle = 'rgba(' + b.rgb + ', ' + alpha.toFixed(3) + ')';
+          ctx.lineWidth = b.width;
+          ctx.beginPath();
+          ctx.moveTo(from.x, from.y);
+          ctx.quadraticCurveTo(cpx, cpy, to.x, to.y);
+          ctx.stroke();
+
+          // High-speed traveling neural packet along quadratic Bezier
+          const u = b.progress;
+          const inv = 1 - u;
+          const pxDot = inv * inv * from.x + 2 * inv * u * cpx + u * u * to.x;
+          const pyDot = inv * inv * from.y + 2 * inv * u * cpy + u * u * to.y;
+
+          const pGrad = ctx.createRadialGradient(pxDot, pyDot, 0, pxDot, pyDot, 11);
+          pGrad.addColorStop(0, 'rgba(255, 255, 255, ' + (0.95 * b.life).toFixed(3) + ')');
+          pGrad.addColorStop(0.35, 'rgba(' + b.rgb + ', ' + (0.85 * b.life).toFixed(3) + ')');
+          pGrad.addColorStop(1, 'rgba(' + b.rgb + ', 0)');
+          ctx.fillStyle = pGrad;
+          ctx.beginPath();
+          ctx.arc(pxDot, pyDot, 11, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Draw Arc-Reactor Core ("JARVIS CORE v2.2")
+        drawArcReactorCore(cx, cy, t);
+
+        // Draw All 30 Specialist Nodes (sorted by Y for clean 3D layering)
+        const sortedAgents = AGENTS.slice().sort(function (a, b) { return a.y - b.y; });
+        sortedAgents.forEach(function (ag) {
+          drawAgentNode(ag, t);
+        });
+      }
+
+      function drawArcReactorCore(cx, cy, t) {
+        const pulse = 1 + 0.055 * Math.sin(t * 3.1) + state.corePulse * 0.14;
+        state.corePulse = Math.max(0, state.corePulse - 0.025);
+
+        const coreR = Math.max(36, Math.min(50, state.baseRadius * 0.22)) * pulse;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        // Outer plasma halo
+        const halo = ctx.createRadialGradient(0, 0, coreR * 0.4, 0, 0, coreR * 2.1);
+        halo.addColorStop(0, 'rgba(56, 189, 248, 0.38)');
+        halo.addColorStop(0.5, 'rgba(56, 189, 248, 0.11)');
+        halo.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(0, 0, coreR * 2.1, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Counter-rotating segmented Stark rings
+        ctx.save();
+        ctx.rotate(t * 0.65);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
+        ctx.lineWidth = 2.4;
+        for (let s = 0; s < 6; s++) {
+          const a0 = (s * Math.PI) / 3;
+          ctx.beginPath();
+          ctx.arc(0, 0, coreR * 1.22, a0, a0 + 0.62);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        ctx.save();
+        ctx.rotate(-t * 0.9);
+        ctx.strokeStyle = state.activeMissionKey ? 'rgba(251, 191, 36, 0.85)' : 'rgba(186, 230, 253, 0.55)';
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([6, 8]);
+        ctx.beginPath();
+        ctx.arc(0, 0, coreR * 1.05, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // Core sphere body
+        const bodyGrad = ctx.createRadialGradient(-coreR * 0.22, -coreR * 0.22, 4, 0, 0, coreR);
+        bodyGrad.addColorStop(0, '#E0F2FE');
+        bodyGrad.addColorStop(0.28, '#38BDF8');
+        bodyGrad.addColorStop(0.72, '#0C2D57');
+        bodyGrad.addColorStop(1, '#040814');
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath();
+        ctx.arc(0, 0, coreR * 0.9, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(224, 242, 254, 0.65)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Core Typography
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '700 11px "Space Grotesk", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('JARVIS', 0, -5);
+
+        ctx.fillStyle = '#BAE6FD';
+        ctx.font = '600 8px "JetBrains Mono", monospace';
+        ctx.fillText('CORE v2.2', 0, 8);
+
+        ctx.restore();
+      }
+
+      function drawAgentNode(ag, t) {
+        const div = DIVISIONS[ag.division];
+        const isSelected = ag.id === state.selectedAgentId;
+        const isHovered = ag.id === state.hoveredAgentId;
+        const isDimmed = state.filter !== 'all' && state.filter !== ag.division && !ag.active;
+
+        const r = ag.screenRadius + (isHovered ? 2.2 : 0) + (isSelected ? 1.4 : 0);
+        const alpha = isDimmed ? 0.22 : 1.0;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        // Expanding pulse halo when active or pinged
+        if (ag.pulseRing > 0) {
+          const haloR = r + ag.pulseRing * 22;
+          const haloA = (1 - ag.pulseRing) * 0.65;
+          ctx.strokeStyle = 'rgba(' + div.rgb + ', ' + haloA.toFixed(3) + ')';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(ag.x, ag.y, haloR, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Glow aura
+        const glowR = r * (ag.active || isSelected || isHovered ? 3.4 : 2.1);
+        const g = ctx.createRadialGradient(ag.x, ag.y, 0, ag.x, ag.y, glowR);
+        g.addColorStop(0, 'rgba(' + div.rgb + ', ' + (ag.active ? '0.68' : '0.32') + ')');
+        g.addColorStop(1, 'rgba(' + div.rgb + ', 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(ag.x, ag.y, glowR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Outer node shell
+        ctx.fillStyle = '#070B14';
+        ctx.beginPath();
+        ctx.arc(ag.x, ag.y, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = ag.active || isSelected || isHovered ? '#FFFFFF' : div.color;
+        ctx.lineWidth = ag.active || isSelected ? 2 : 1.35;
+        ctx.stroke();
+
+        // Inner energetic core
+        ctx.fillStyle = div.color;
+        ctx.beginPath();
+        ctx.arc(ag.x, ag.y, r * (ag.active ? 0.56 : 0.44), 0, Math.PI * 2);
+        ctx.fill();
+
+        // Targeting lock reticle for selected or hovered node
+        if (isSelected || isHovered) {
+          const lockR = r + 7;
+          ctx.save();
+          ctx.translate(ag.x, ag.y);
+          ctx.rotate(t * (isSelected ? 1.1 : -1.4));
+          ctx.strokeStyle = isSelected ? '#FBBF24' : '#E0F2FE';
+          ctx.lineWidth = 1.4;
+          for (let q = 0; q < 4; q++) {
+            const a0 = (q * Math.PI) / 2 + 0.25;
+            ctx.beginPath();
+            ctx.arc(0, 0, lockR, a0, a0 + 0.55);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // Compact numeric label next to active, hovered, or selected nodes
+        if (ag.active || isSelected || isHovered) {
+          ctx.font = '600 9px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#F8FAFC';
+          ctx.textAlign = 'center';
+          ctx.fillText(String(ag.id).padStart(2, '0'), ag.x, ag.y - r - 7);
+        }
+
+        ctx.restore();
+      }
+
+      /* =====================================================================
+         9. LIVE NEURAL TELEMETRY OSCILLOSCOPE RENDERER
+      ===================================================================== */
+      function drawOscilloscope(dt) {
+        const w = scopeCanvas.clientWidth;
+        const h = scopeCanvas.clientHeight;
+        if (w <= 0 || h <= 0) return;
+
+        state.scopeBoost = Math.max(0, state.scopeBoost - dt * 1.1);
+        const amp = (state.activeMissionKey ? 1.55 : 0.85) + state.scopeBoost * 0.55;
+        const t = state.time;
+
+        scopeCtx.fillStyle = '#04060B';
+        scopeCtx.fillRect(0, 0, w, h);
+
+        // Grid lines
+        scopeCtx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+        scopeCtx.lineWidth = 1;
+        for (let gx = 0; gx < w; gx += 28) {
+          scopeCtx.beginPath();
+          scopeCtx.moveTo(gx, 0);
+          scopeCtx.lineTo(gx, h);
+          scopeCtx.stroke();
+        }
+        scopeCtx.beginPath();
+        scopeCtx.moveTo(0, h * 0.5);
+        scopeCtx.lineTo(w, h * 0.5);
+        scopeCtx.stroke();
+
+        // Subtle FFT micro-bars along bottom
+        const barCount = 26;
+        const barW = w / barCount;
+        for (let i = 0; i < barCount; i++) {
+          const v = Math.abs(Math.sin(t * 4.2 + i * 0.55) * Math.cos(t * 1.9 - i * 0.25));
+          const bh = Math.min(h * 0.34, v * 16 * amp);
+          scopeCtx.fillStyle = 'rgba(56, 189, 248, 0.16)';
+          scopeCtx.fillRect(i * barW + 2, h - bh, barW - 4, bh);
+        }
+
+        // Secondary harmonic channel (Gold)
+        scopeCtx.beginPath();
+        for (let x = 0; x <= w; x += 3) {
+          const nx = x / w;
+          const env = Math.sin(nx * Math.PI);
+          const y = h * 0.5 +
+            Math.sin(nx * 14 - t * 5.2) * 10 * amp * env +
+            Math.cos(nx * 29 + t * 8.1) * 4 * amp * env;
+          if (x === 0) scopeCtx.moveTo(x, y);
+          else scopeCtx.lineTo(x, y);
+        }
+        scopeCtx.strokeStyle = 'rgba(251, 191, 36, 0.5)';
+        scopeCtx.lineWidth = 1.2;
+        scopeCtx.stroke();
+
+        // Primary synaptic channel (Cyan)
+        scopeCtx.beginPath();
+        for (let x = 0; x <= w; x += 2) {
+          const nx = x / w;
+          const env = Math.sin(nx * Math.PI);
+          const y = h * 0.5 +
+            Math.sin(nx * 11 + t * 6.8) * 14 * amp * env +
+            Math.sin(nx * 24 - t * 11.4) * 5.5 * amp * env;
+          if (x === 0) scopeCtx.moveTo(x, y);
+          else scopeCtx.lineTo(x, y);
+        }
+        scopeCtx.strokeStyle = '#38BDF8';
+        scopeCtx.lineWidth = 2;
+        scopeCtx.shadowColor = '#38BDF8';
+        scopeCtx.shadowBlur = 10;
+        scopeCtx.stroke();
+        scopeCtx.shadowBlur = 0;
+      }
+
+      /* =====================================================================
+         10. INTERACTION HANDLERS (HOVER, CLICK, TOUCH, BUTTONS)
+      ===================================================================== */
+      function hitTestAgent(mx, my) {
+        let best = null;
+        let bestDist = 20;
+        for (let i = 0; i < AGENTS.length; i++) {
+          const ag = AGENTS[i];
+          const d = Math.hypot(mx - ag.x, my - ag.y);
+          if (d < bestDist) {
+            bestDist = d;
+            best = ag;
+          }
+        }
+        return best;
+      }
+
+      function hitTestCore(mx, my) {
+        const px = state.mouse.normX * 14;
+        const py = state.mouse.normY * 10;
+        const d = Math.hypot(mx - (state.cx + px), my - (state.cy + py));
+        return d < Math.max(40, state.baseRadius * 0.25);
+      }
+
+      function showTooltip(ag, mx, my) {
+        const div = DIVISIONS[ag.division];
+        const ttId = document.getElementById('tt-id');
+        ttId.textContent = ag.code;
+        ttId.style.color = div.color;
+        ttId.style.background = 'rgba(' + div.rgb + ', 0.16)';
+        document.getElementById('tt-div').textContent = div.label;
+        document.getElementById('tt-name').textContent = ag.name;
+        document.getElementById('tt-spec').textContent = ag.spec;
+        document.getElementById('tt-load').textContent = Math.round(ag.load) + '%';
+        document.getElementById('tt-ping').textContent = ag.rtt + 'ms';
+        tooltipEl.style.borderColor = 'rgba(' + div.rgb + ', 0.45)';
+
+        const pad = 16;
+        let left = mx + 12;
+        if (left + 240 > window.innerWidth) {
+          left = mx - 245;
+        }
+        const top = Math.max(76, Math.min(window.innerHeight - 90, my));
+        tooltipEl.style.left = left + 'px';
+        tooltipEl.style.top = top + 'px';
+        tooltipEl.classList.add('visible');
+      }
+
+      function hideTooltip() {
+        tooltipEl.classList.remove('visible');
+      }
+
+      canvas.addEventListener('mousemove', function (e) {
+        const mx = e.clientX;
+        const my = e.clientY;
+        state.mouse.x = mx;
+        state.mouse.y = my;
+        state.mouse.normX = (mx / window.innerWidth - 0.5) * 2;
+        state.mouse.normY = (my / window.innerHeight - 0.5) * 2;
+        state.mouse.inside = true;
+
+        const hit = hitTestAgent(mx, my);
+        if (hit) {
+          state.hoveredAgentId = hit.id;
+          canvas.style.cursor = 'pointer';
+          showTooltip(hit, mx, my);
+        } else if (hitTestCore(mx, my)) {
+          state.hoveredAgentId = null;
+          canvas.style.cursor = 'pointer';
+          hideTooltip();
+        } else {
+          state.hoveredAgentId = null;
+          canvas.style.cursor = 'crosshair';
+          hideTooltip();
+        }
+      });
+
+      canvas.addEventListener('mouseleave', function () {
+        state.mouse.inside = false;
+        state.hoveredAgentId = null;
+        hideTooltip();
+      });
+
+      canvas.addEventListener('click', function (e) {
+        const mx = e.clientX;
+        const my = e.clientY;
+        const hit = hitTestAgent(mx, my);
+        if (hit) {
+          updateInspector(hit.id);
+          const div = DIVISIONS[hit.division];
+          spawnBeam('CORE', hit.id, {
+            persistent: false,
+            speed: 1.05,
+            decay: 0.55,
+            width: 2.2,
+            color: div.color,
+            rgb: div.rgb
+          });
+          spawnShockwave(hit.x, hit.y, div.rgb, 42);
+          pushLog('HUD', hit.code, 'Inspector locked onto ' + hit.name + ' (' + div.label + ').', div.color);
+          return;
+        }
+        if (hitTestCore(mx, my)) {
+          pulseCoreAll();
+        }
+      });
+
+      // Touch support for mobile
+      canvas.addEventListener('touchstart', function (e) {
+        if (!e.touches || !e.touches.length) return;
+        const touch = e.touches[0];
+        const hit = hitTestAgent(touch.clientX, touch.clientY);
+        if (hit) {
+          updateInspector(hit.id);
+          const div = DIVISIONS[hit.division];
+          spawnBeam('CORE', hit.id, { persistent: false, speed: 1.05, decay: 0.55, width: 2.2, color: div.color, rgb: div.rgb });
+          spawnShockwave(hit.x, hit.y, div.rgb, 42);
+        } else if (hitTestCore(touch.clientX, touch.clientY)) {
+          pulseCoreAll();
+        }
+      }, { passive: true });
+
+      // Mission buttons
+      document.querySelectorAll('.mission-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          launchMission(btn.dataset.mission);
+        });
+      });
+
+      // Division filter pills
+      document.querySelectorAll('.div-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          state.filter = pill.dataset.filter;
+          document.querySelectorAll('.div-pill').forEach(function (p) {
+            p.classList.toggle('active', p === pill);
+          });
+        });
+      });
+
+      // Orbit pause/resume
+      document.getElementById('toggle-orbit-btn').addEventListener('click', function () {
+        state.paused = !state.paused;
+        document.getElementById('orbit-icon-pause').style.display = state.paused ? 'none' : 'block';
+        document.getElementById('orbit-icon-play').style.display = state.paused ? 'block' : 'none';
+      });
+
+      // Core pulse & Standby reset
+      document.getElementById('core-sweep-btn').addEventListener('click', pulseCoreAll);
+      document.getElementById('reset-standby-btn').addEventListener('click', function () {
+        resetToStandby(false);
+      });
+
+      // Inspector Ping & Cycle buttons
+      document.getElementById('ping-agent-btn').addEventListener('click', pingSelectedAgent);
+      document.getElementById('next-agent-btn').addEventListener('click', function () {
+        const nextId = (state.selectedAgentId % AGENTS.length) + 1;
+        updateInspector(nextId);
+        const ag = AGENTS[nextId - 1];
+        const div = DIVISIONS[ag.division];
+        spawnBeam('CORE', nextId, { persistent: false, speed: 1.15, decay: 0.65, width: 2.0, color: div.color, rgb: div.rgb });
+      });
+
+      /* =====================================================================
+         11. AMBIENT HEARTBEAT & MAIN ANIMATION LOOP
+      ===================================================================== */
+      let telemetryTick = 0;
+      let ambientBeamTimer = 0;
+
+      function updateTelemetryUI(dt) {
+        telemetryTick += dt;
+        ambientBeamTimer += dt;
+
+        // Ambient synaptic pulse in standby so canvas always feels alive
+        if (!state.activeMissionKey && ambientBeamTimer > 1.35) {
+          ambientBeamTimer = 0;
+          const randAg = AGENTS[Math.floor(Math.random() * AGENTS.length)];
+          spawnBeam('CORE', randAg.id, { persistent: false, speed: 0.85, decay: 0.72, width: 1.4 });
+        }
+
+        if (telemetryTick >= 0.75) {
+          telemetryTick = 0;
+          const now = new Date();
+          document.getElementById('sys-clock').textContent =
+            String(now.getUTCHours()).padStart(2, '0') + ':' +
+            String(now.getUTCMinutes()).padStart(2, '0') + ':' +
+            String(now.getUTCSeconds()).padStart(2, '0') + ' UTC';
+
+          const lat = 9 + Math.floor(Math.random() * 5);
+          document.getElementById('kpi-latency').textContent = lat + 'ms';
+          document.getElementById('kpi-beams').textContent = String(state.beams.length).padStart(2, '0');
+          document.getElementById('scope-amp').textContent =
+            'AMP ' + (1.0 + state.scopeBoost * 0.45 + Math.random() * 0.12).toFixed(2) + 'x';
+        }
+      }
+
+      function animate(now) {
+        const dt = Math.min(0.05, (now - state.lastFrame) / 1000);
+        state.lastFrame = now;
+        state.time += dt;
+
+        drawOrbitalScene(dt);
+        drawOscilloscope(dt);
+        updateTelemetryUI(dt);
+
+        requestAnimationFrame(animate);
+      }
+
+      /* =====================================================================
+         12. BOOT SEQUENCE
+      ===================================================================== */
+      initStars();
+      resizeCanvases();
+      window.addEventListener('resize', resizeCanvases);
+
+      updateInspector(5);
+      pushLog('CORE', 'SWARM', 'JARVIS NEURAL OS v2.2 initialized. 30 specialist nodes locked across 3 rings.', '#38BDF8');
+      pushLog('AG-05', 'AG-21', 'HiDPI orbital telemetry engine online at 60fps. Awaiting mission dispatch.', '#34D399');
+
+      // Initial boot pulse wave
+      setTimeout(function () {
+        spawnShockwave(state.cx, state.cy, '56, 189, 248', state.baseRadius * 1.15);
+        [1, 5, 11, 15, 21, 23].forEach(function (id, idx) {
+          setTimeout(function () {
+            spawnBeam('CORE', id, { persistent: false, speed: 0.95, decay: 0.65, width: 1.8 });
+          }, idx * 70);
+        });
+      }, 280);
+
+      requestAnimationFrame(animate);
+    })();
   </script>
 </body>
 </html>
