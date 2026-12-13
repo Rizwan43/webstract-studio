@@ -2052,6 +2052,199 @@
       border-radius: 0 0 10px 10px;
     }
 
+    /* ================= SECTION: OUR WORK (PORTFOLIO SHOWCASE) ================= */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.28s var(--ease), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(253, 230, 138, 0.32);
+    }
+
+    .work-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0D1220 0%, #131B31 55%, #090C15 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s var(--ease);
+    }
+
+    .work-card:hover .work-thumb img {
+      transform: scale(1.05);
+    }
+
+    .work-thumb-art {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      text-align: center;
+      background:
+        radial-gradient(240px circle at 30% 25%, rgba(96, 165, 250, 0.22), transparent 65%),
+        radial-gradient(220px circle at 78% 80%, rgba(253, 230, 138, 0.16), transparent 65%),
+        linear-gradient(145deg, #0B101D 0%, #121A30 100%);
+    }
+
+    .work-thumb-code {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #FDE68A;
+      margin-bottom: 8px;
+    }
+
+    .work-thumb-big {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .work-metric-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(7, 8, 13, 0.84);
+      border: 1px solid rgba(253, 230, 138, 0.28);
+      color: #FDE68A;
+    }
+
+    .work-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .work-cat {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+    }
+
+    .work-title {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-top: 6px;
+      color: var(--text-primary);
+    }
+
+    .work-desc {
+      font-size: 0.865rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    .work-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .work-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+    }
+
+    .work-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .work-modal-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .work-case-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .work-case-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+
+    .work-case-label {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FDE68A;
+      margin-bottom: 4px;
+    }
+
+    .work-case-text {
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 1024px) {
+      .work-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .work-grid { grid-template-columns: 1fr; }
+    }
+
     /* Subtle Scroll Reveal */
     .reveal {
       opacity: 0;
@@ -2169,6 +2362,7 @@
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
           <li><a href="#solution">Solution</a></li>
+          <li><a href="#work">Our Work</a></li>
           <li><a href="#workflow">Workflow</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#pricing">Pricing</a></li>
@@ -2191,6 +2385,7 @@
 
   <div class="mobile-drawer" id="mobile-drawer">
     <a href="#solution">Solution</a>
+    <a href="#work">Our Work</a>
     <a href="#workflow">Workflow</a>
     <a href="#services">Services</a>
     <a href="#pricing">Pricing</a>
@@ -2443,6 +2638,29 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 2B: OUR WORK (PORTFOLIO GEMS) ================= -->
+    <section class="section section-divider" id="work">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="mono-label">Our Work · Live Shipped Proof</div>
+          <h2 class="section-title">Real systems &amp; creative gems we have <span class="serif-accent">shipped.</span></h2>
+          <p class="section-subtitle">
+            Not mockups or theory—explore production AI engines, native mobile apps, remote streaming systems, 3D WebGL platforms, and commercial media engineered in-house. Click any gem to inspect the full build.
+          </p>
+        </div>
+
+        <div class="division-tabs reveal" id="work-tabs" role="tablist" aria-label="Portfolio categories" style="margin-bottom: 28px;">
+          <button type="button" class="div-tab active" data-work-cat="All">All Gems (6)</button>
+          <button type="button" class="div-tab" data-work-cat="AI & Systems">AI &amp; Systems</button>
+          <button type="button" class="div-tab" data-work-cat="Mobile & Web">Mobile &amp; Web</button>
+          <button type="button" class="div-tab" data-work-cat="Video, 3D & Audio">Video, 3D &amp; Audio</button>
+          <button type="button" class="div-tab" data-work-cat="Design & Products">Design &amp; Products</button>
+        </div>
+
+        <div class="work-grid reveal" id="work-grid"></div>
       </div>
     </section>
 
@@ -2749,6 +2967,44 @@
     </footer>
   </div>
 
+  <!-- ================= CASE STUDY MODAL (OUR WORK) ================= -->
+  <div class="modal-backdrop" id="work-modal" role="dialog" aria-modal="true" aria-labelledby="work-modal-title">
+    <div class="modal-dialog" data-lenis-prevent>
+      <div class="modal-head">
+        <div>
+          <div class="work-cat" id="work-modal-cat">AI &amp; SYSTEMS</div>
+          <h3 class="modal-title" id="work-modal-title" style="margin-top:4px;">Case Study</h3>
+          <p class="modal-sub" id="work-modal-metric"></p>
+        </div>
+        <button type="button" class="modal-close" id="work-modal-close" aria-label="Close case study">×</button>
+      </div>
+
+      <img id="work-modal-img" class="work-modal-img" src="" alt="" style="display:none;" />
+
+      <div class="work-case-grid">
+        <div class="work-case-box">
+          <div class="work-case-label">The Challenge</div>
+          <div class="work-case-text" id="work-modal-challenge"></div>
+        </div>
+        <div class="work-case-box">
+          <div class="work-case-label">What We Built</div>
+          <div class="work-case-text" id="work-modal-built"></div>
+        </div>
+        <div class="work-case-box">
+          <div class="work-case-label">Live Outcome</div>
+          <div class="work-case-text" id="work-modal-outcome"></div>
+        </div>
+      </div>
+
+      <div class="work-tags" id="work-modal-tags" style="margin-bottom: 20px;"></div>
+
+      <div class="receipt-actions">
+        <button type="button" class="btn-primary" id="work-modal-cta" style="flex:1;">Build Something Like This →</button>
+        <button type="button" class="btn-secondary" id="work-modal-plan" style="height:48px;">View Matching Plan</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= PAYMENT & CHECKOUT MODAL ================= -->
   <div class="modal-backdrop" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
     <div class="modal-dialog" data-lenis-prevent>
@@ -3023,7 +3279,7 @@
           const progressBarEl = document.getElementById('scroll-progress');
           const heroParEl = document.getElementById('hero-parallax');
           const heroWmEl = document.getElementById('hero-watermark');
-          const navSectionIds = ['solution', 'workflow', 'services', 'pricing', 'contact'];
+          const navSectionIds = ['solution', 'work', 'workflow', 'services', 'pricing', 'contact'];
           const navAnchorMap = {};
           let sectionOffsets = [];
           let cachedDocH = 1;
@@ -4126,9 +4382,193 @@
         reveals.forEach((el) => el.classList.add('visible'));
       }
 
+      const PORTFOLIO_GEMS = [
+        {
+          id: 'jarvis-os',
+          cat: 'AI & Systems',
+          metric: '30 AI Agents · Live Voice',
+          title: 'J.A.R.V.I.S Autonomous AI OS & 3D Neural HUD',
+          desc: 'Real-time 30-specialist multi-agent orchestration engine with native speech-to-speech voice HUD, 13-platform automation, and universal Telegram control.',
+          img: 'assets/work_jarvis_hud.png',
+          tags: ['Python', 'Gemini Live', 'Three.js HUD', 'SQLite', 'Telegram API'],
+          audience: 'ai',
+          challenge: 'Founders and power operators juggle dozens of disconnected tools, bots, and background jobs without a single unified command layer.',
+          built: 'Engineered a persistent 30-agent AI command center with a 60fps 3D Neural HUD, live inter-agent telemetry, background job queue, watchdog recovery, and 13-platform API orchestration.',
+          outcome: 'Turns complex multi-hour workflows (research, coding, video rendering, social publishing) into single voice or Telegram commands.'
+        },
+        {
+          id: 'jarvis-android',
+          cat: 'Mobile & Web',
+          metric: 'Flutter + Kotlin ARM64',
+          title: 'Native Android Remote Control & Companion App',
+          desc: '100% native Flutter + Kotlin ARM64 mobile app featuring encrypted 2-way background sync, live screen vision, notification replies, and zero-reinstall live HUD.',
+          img: '',
+          artCode: 'FLUTTER · KOTLIN · TAILSCALE',
+          artTitle: 'Native Android 2-Way Control App',
+          tags: ['Flutter', 'Kotlin', 'Android SDK', 'Tailscale', 'Foreground Service'],
+          audience: 'saas',
+          challenge: 'Standard mobile apps are isolated wrappers that cannot reliably bridge phone hardware controls with a remote desktop AI brain.',
+          built: 'Architected a 3-tier native Kotlin + Flutter Android app with encrypted Tailscale mesh transport, 2-way background polling, live notification reply hooks, and instant remote control.',
+          outcome: 'Compiled cleanly to a 17.7 MB native ARM64 APK with sub-second PC ↔ Phone command execution from anywhere in the world.'
+        },
+        {
+          id: 'personaldesk',
+          cat: 'AI & Systems',
+          metric: 'Low-Latency WebSocket',
+          title: 'PersonalDesk v2 — Real-Time Remote Desktop Engine',
+          desc: 'Lightweight low-latency remote desktop streaming platform using raw WebSockets, native Win32 input injection, and automatic Cloudflare Tunnel routing.',
+          img: '',
+          artCode: 'WEBSOCKETS · WIN32 · CLOUDFLARE',
+          artTitle: 'PersonalDesk v2 Streaming Engine',
+          tags: ['WebSockets', 'Win32 API', 'Cloudflare Tunnel', 'Tailscale', 'Systems'],
+          audience: 'saas',
+          challenge: 'Commercial remote desktop tools are bloated, subscription-locked, or throttled over unstable networks.',
+          built: 'Built a lightweight real-time streaming host with direct Win32 mouse/keyboard injection, adaptive frame acknowledgement, and zero-port-forwarding Cloudflare & Tailscale tunnels.',
+          outcome: 'Delivers crisp, responsive remote workstation access across networks with zero third-party monthly licensing.'
+        },
+        {
+          id: 'webstract-webgl',
+          cat: 'Mobile & Web',
+          metric: 'Custom GLSL · 54 Plans',
+          title: 'Webstract Studio Flagship 3D WebGL Platform',
+          desc: 'Luxury dark-editorial studio platform featuring a custom liquid-chrome GLSL Three.js centerpiece, 18 audience suites (54 plans), USD/BDT 50/50 checkout & AI concierge.',
+          img: 'assets/work_webstract_webgl.png',
+          tags: ['Three.js', 'GLSL Shaders', 'Conversion UX', 'Multi-Currency', '60fps'],
+          audience: 'business',
+          challenge: 'Most agencies look like generic templates and confuse visitors with vague pricing and slow, bloated pages.',
+          built: 'Designed and engineered a fast, zero-lag flagship site with bespoke GLSL 3D visuals, interactive ROI & 5-stage workflow simulators, 54 fixed-scope plans, and instant 50/50 checkout.',
+          outcome: 'Positions the studio at global flagship caliber while allowing any buyer to scope and reserve a project in under 60 seconds.'
+        },
+        {
+          id: 'explainer-audio',
+          cat: 'Video, 3D & Audio',
+          metric: '1080×1920 + Pro DSP Audio',
+          title: 'Commercial Explainer Reels, 2D Animation & Audio Mastering',
+          desc: 'End-to-end automated & studio-grade video production combining kinetic motion graphics, 2D character animation, Edge/studio voiceovers, and Spotify pedalboard audio mastering.',
+          img: 'assets/work_explainer_reel.jpg',
+          tags: ['FFmpeg', 'Blender 3D', 'Pedalboard DSP', 'Motion Graphics', 'Reels'],
+          audience: 'creators',
+          challenge: 'Creators and brands struggle to ship high-retention vertical videos and broadcast-loudness audio consistently without hiring 4 separate freelancers.',
+          built: 'Assembled an integrated scripting, 2D/3D animation, kinetic captioning, and -14 LUFS DSP audio mastering pipeline delivering 16:9 and 9:16 commercial masters.',
+          outcome: 'Produces studio-polished vertical explainer reels, animated shorts, and streaming-ready audio masters in 24–72 hours.'
+        },
+        {
+          id: 'brand-kdp',
+          cat: 'Design & Products',
+          metric: 'Brand + KDP Publishing',
+          title: 'Commercial Brand Identity & KDP Digital Product Studio',
+          desc: 'Complete brand visual systems, high-converting social banners & promo posters, plus print-ready Amazon KDP book and digital product launch engines.',
+          img: 'assets/webstract_social_banner.jpg',
+          tags: ['Brand Identity', 'Ad Creatives', 'Amazon KDP', 'Conversion Copy', 'Design'],
+          audience: 'branding',
+          challenge: 'New brands, authors, and product founders lose trust instantly when their covers, social banners, and ad creatives look amateur.',
+          built: 'Crafted cohesive dark-luxury brand suites, high-CTR commercial posters, social launch packs, and print-verified KDP/digital product funnels ready for immediate monetization.',
+          outcome: 'Elevates perceived brand value overnight so founders can command higher prices and convert cold social traffic.'
+        }
+      ];
+
+      let activeWorkCat = 'All';
+      let activeWorkGem = PORTFOLIO_GEMS[0];
+      const workGrid = document.getElementById('work-grid');
+      const workModal = document.getElementById('work-modal');
+
+      function renderWork() {
+        const list = activeWorkCat === 'All'
+          ? PORTFOLIO_GEMS
+          : PORTFOLIO_GEMS.filter((g) => g.cat === activeWorkCat);
+
+        workGrid.innerHTML = list
+          .map((g) => {
+            const thumbHtml = g.img
+              ? '<img src="' + g.img + '" alt="' + g.title + '" loading="lazy" />'
+              : '<div class="work-thumb-art"><div class="work-thumb-code">' + g.artCode + '</div><div class="work-thumb-big">' + g.artTitle + '</div></div>';
+            const tagsHtml = g.tags.slice(0, 4).map((t) => '<span class="work-tag">' + t + '</span>').join('');
+            return (
+              '<article class="card work-card" data-work-id="' + g.id + '" tabindex="0" role="button">' +
+                '<div class="work-thumb">' + thumbHtml + '<span class="work-metric-badge">' + g.metric + '</span></div>' +
+                '<div class="work-body">' +
+                  '<div>' +
+                    '<div class="work-cat">' + g.cat + '</div>' +
+                    '<h3 class="work-title">' + g.title + '</h3>' +
+                    '<p class="work-desc">' + g.desc + '</p>' +
+                    '<div class="work-tags">' + tagsHtml + '</div>' +
+                  '</div>' +
+                  '<div class="work-foot"><span>Inspect Case Study</span><span>→</span></div>' +
+                '</div>' +
+              '</article>'
+            );
+          })
+          .join('');
+
+        workGrid.querySelectorAll('.work-card').forEach((card) => {
+          const openIt = () => {
+            const gem = PORTFOLIO_GEMS.find((x) => x.id === card.getAttribute('data-work-id'));
+            if (gem) openWorkModal(gem);
+          };
+          card.addEventListener('click', openIt);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openIt(); }
+          });
+        });
+      }
+
+      function openWorkModal(gem) {
+        activeWorkGem = gem;
+        document.getElementById('work-modal-cat').textContent = gem.cat;
+        document.getElementById('work-modal-title').textContent = gem.title;
+        document.getElementById('work-modal-metric').textContent = gem.metric;
+        const imgEl = document.getElementById('work-modal-img');
+        if (gem.img) {
+          imgEl.src = gem.img;
+          imgEl.alt = gem.title;
+          imgEl.style.display = 'block';
+        } else {
+          imgEl.style.display = 'none';
+        }
+        document.getElementById('work-modal-challenge').textContent = gem.challenge;
+        document.getElementById('work-modal-built').textContent = gem.built;
+        document.getElementById('work-modal-outcome').textContent = gem.outcome;
+        document.getElementById('work-modal-tags').innerHTML = gem.tags.map((t) => '<span class="work-tag">' + t + '</span>').join('');
+        workModal.classList.add('open');
+      }
+
+      function closeWorkModal() {
+        workModal.classList.remove('open');
+      }
+
+      document.getElementById('work-modal-close').addEventListener('click', closeWorkModal);
+      workModal.addEventListener('click', (e) => { if (e.target === workModal) closeWorkModal(); });
+
+      document.getElementById('work-modal-cta').addEventListener('click', () => {
+        closeWorkModal();
+        const detailsEl = document.getElementById('brief-details');
+        if (detailsEl) detailsEl.value = 'Interested in a custom build similar to: ' + activeWorkGem.title + '.';
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.getElementById('work-modal-plan').addEventListener('click', () => {
+        closeWorkModal();
+        activeAudience = activeWorkGem.audience || 'business';
+        document.querySelectorAll('#audience-tabs .div-tab').forEach((t) => {
+          t.classList.toggle('active', t.getAttribute('data-audience') === activeAudience);
+        });
+        renderPricing();
+        document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.querySelectorAll('#work-tabs .div-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('#work-tabs .div-tab').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          activeWorkCat = tab.getAttribute('data-work-cat');
+          renderWork();
+        });
+      });
+
       document.getElementById('footer-year').textContent = String(new Date().getFullYear());
       populateServiceSelect();
       renderROI('starter');
+      renderWork();
       renderWorkflow();
       renderServices();
       renderPricing();
